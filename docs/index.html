@@ -26,7 +26,7 @@
   {"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":"https://proxyfox.io/#organization","name":"ProxyFox","url":"https://proxyfox.io/","logo":"https://proxyfox.io/images/proxyfox-logo-128.png","sameAs":["https://github.com/wzfukui/ProxyFox","https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci"]},
     {"@type":"WebSite","@id":"https://proxyfox.io/#website","url":"https://proxyfox.io/","name":"ProxyFox","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://proxyfox.io/#organization"}},
-    {"@type":"SoftwareApplication","@id":"https://proxyfox.io/#software","name":"ProxyFox","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 114+","softwareVersion":"1.4.4","description":"面向开发、测试和企业网络的开源 Chrome 代理切换器。","url":"https://proxyfox.io/","downloadUrl":"https://proxyfox.io/download/proxyfox-v1.4.4.zip","codeRepository":"https://github.com/wzfukui/ProxyFox","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://proxyfox.io/#organization"},"featureList":["HTTP and HTTPS proxy profiles","SOCKS4 and SOCKS5 proxy profiles","HTTP and HTTPS proxy authentication","Proxy bypass rules","Connection test with rollback","Local import and export"]}
+    {"@type":"SoftwareApplication","@id":"https://proxyfox.io/#software","name":"ProxyFox","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 114+","softwareVersion":"1.4.5","description":"面向开发、测试和企业网络的开源 Chrome 代理切换器。","url":"https://proxyfox.io/","downloadUrl":"https://proxyfox.io/download/proxyfox-v1.4.5.zip","codeRepository":"https://github.com/wzfukui/ProxyFox","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://proxyfox.io/#organization"},"featureList":["HTTP and HTTPS proxy profiles","SOCKS4 and SOCKS5 proxy profiles","HTTP and HTTPS proxy authentication","Proxy bypass rules","Connection test with rollback","Local import and export"]}
   ]}
   </script>
 </head>
@@ -82,7 +82,7 @@
     <section class="section section-muted">
       <div class="container product-showcase">
         <div class="product-copy"><p class="eyebrow">The actual product</p><h2>把常用动作留在一屏内</h2><p>Popup 用于快速切换，管理页集中处理配置、白名单、连接测试和导入导出。没有账号、订阅或远程控制台。</p><ul class="check-list"><li>HTTP、HTTPS、SOCKS4、SOCKS5</li><li>全局和配置级绕过规则</li><li>自定义测试地址与超时</li><li>默认导出不包含用户名和密码</li></ul></div>
-        <figure class="product-frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="images/proxyfox-product-cn.png" width="1280" height="800" alt="ProxyFox 代理配置管理界面"><figcaption>v1.4.4 候选版的首次安装示例。商店版 v1.4.3 需手动添加配置。</figcaption></figure>
+        <figure class="product-frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="images/proxyfox-product-cn.png" width="1280" height="800" alt="ProxyFox 代理配置管理界面"><figcaption>v1.4.5 候选版的首次安装示例。商店版 v1.4.3 需手动添加配置。</figcaption></figure>
       </div>
     </section>
 
@@ -91,7 +91,7 @@
         <div class="section-heading"><p class="eyebrow">Built for controlled networks</p><h2>为开发与测试场景准备的细节</h2></div>
         <div class="feature-grid">
           <article class="feature-card"><span class="feature-mark">AUTH</span><h3>认证代理</h3><p>HTTP/HTTPS 代理凭据保存在当前 Chrome 配置文件中。Chrome 不支持 SOCKS4/5 代理认证。</p></article>
-          <article class="feature-card"><span class="feature-mark">TEST</span><h3>保存前测试</h3><p>候选版 v1.4.4 分别报告设置应用、目标可达和恢复情况。命中直连时跳过请求，测试不跟随重定向，也不验证出口 IP。</p></article>
+          <article class="feature-card"><span class="feature-mark">TEST</span><h3>保存前测试</h3><p>候选版 v1.4.5 分别报告设置应用、目标可达和恢复情况。命中直连时跳过请求，测试不跟随重定向，也不验证出口 IP。</p></article>
           <article class="feature-card"><span class="feature-mark">RULE</span><h3>可读白名单</h3><p>支持域名、通配符、IP、CIDR、IPv6，以及整行和行内注释。</p></article>
           <article class="feature-card"><span class="feature-mark">JSON</span><h3>可控导入导出</h3><p>导出默认移除凭据；明确启用后才会把明文认证信息写入 JSON。</p></article>
           <article class="feature-card"><span class="feature-mark">MV3</span><h3>Manifest V3</h3><p>使用 Service Worker，兼容 Chrome 114 及更高版本，不加载远程代码。</p></article>
@@ -141,7 +141,7 @@
     </section>
 
     <section class="cta-band" id="download">
-      <div class="container cta-grid"><div><h2>从可信配置开始切换。</h2><p class="release-note"><a href="download/proxyfox-v1.4.4.zip" download>下载 v1.4.4 候选版 ZIP</a> · 321,786 bytes · SHA-256 <code title="9d6ee7ae840fb216b7031ad351d1118da35058a6a330e018a10a4efe6083f567">9d6ee7ae…6083f567</code></p><p class="release-note">v1.4.4 候选版新增 7 种语言。首次安装时提供三个可编辑的本地示例，不自动启用。导入前可预览冲突并取消。</p></div><div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh">在电脑上安装商店版 v1.4.3 ↗</a></div></div>
+      <div class="container cta-grid"><div><h2>从可信配置开始切换。</h2><p class="release-note"><a href="download/proxyfox-v1.4.5.zip" download>下载 v1.4.5 候选版 ZIP</a> · 324,775 bytes · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p><p class="release-note">v1.4.5 候选版新增 7 种语言。首次安装时提供三个可编辑的本地示例，不自动启用。导入前可预览冲突并取消。</p></div><div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh">在电脑上安装商店版 v1.4.3 ↗</a></div></div>
     </section>
   </main>
 

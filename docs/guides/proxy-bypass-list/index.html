@@ -70,7 +70,7 @@ wiki.example.com
 <ol><li><strong>选一对地址。</strong>在获准测试的环境中，选一个应直连的内网站点，以及一个应经过代理的对照站点。确认对照站点不在两份白名单内。使用你有权限查看日志的服务。</li>
 <li><strong>对照日志。</strong>启用目标配置，分别打开两页并确认服务端收到新请求。对照站点应出现在代理记录中，直连站点应只在目标服务端留下对应记录。仅凭页面打开或某条日志缺失，无法确认实际路径。</li>
 <li><strong>查看实际跳转。</strong>如果文档站打开后跳到另一台登录服务器，Chrome 会对新主机重新匹配。请先确认登录服务是否也应直连，再决定是否另加精确规则。</li></ol>
-<div class="callout"><strong>商店版 v1.4.3 与候选版 v1.4.4</strong><p>商店版的连接测试即使成功，请求也可能走了直连。使用 v1.4.4 候选版时，可以在“测试设置”里临时把目标改为 <code>http://localhost/</code>。默认规则下应提示跳过，不切换代理、不发测试请求，也无法验证代理。试完请恢复原测试地址。</p>
+<div class="callout"><strong>商店版 v1.4.3 与候选版 v1.4.5</strong><p>商店版的连接测试即使成功，请求也可能走了直连。使用 v1.4.5 候选版时，可以在“测试设置”里临时把目标改为 <code>http://localhost/</code>。默认规则下应提示跳过，不切换代理、不发测试请求，也无法验证代理。试完请恢复原测试地址。</p>
 <p>候选版测试未命中直连规则时，会临时应用配置，且不跟随重定向。设置已应用、目标可达、设置已恢复是三项独立结果，均不能证明代理出口。</p></div>
 <h2 id="next">相关排查</h2>
 <p>先核对<a href="/guides/chrome-local-proxy/">本地代理的地址、协议和端口</a>。使用 SOCKS 时，可查看 <a href="/guides/socks5-proxy-chrome/">Chrome SOCKS5 设置与认证限制</a>。如果对照站点也无法访问，继续<a href="/guides/chrome-proxy-not-working/">排查 Chrome 代理未生效</a>。看到 407 时，请检查<a href="/guides/chrome-proxy-authentication-407/">代理认证</a>。</p>

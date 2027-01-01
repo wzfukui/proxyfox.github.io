@@ -57,7 +57,7 @@
   <li>Review the profile’s bypass list. If <strong>Use global whitelist</strong> is checked, Chrome also connects directly to matching hosts on that list.</li>
   <li>Test the profile as described below. Choose <strong>Save</strong> to keep it for later or <strong>Save and use</strong> to switch Chrome now.</li>
 </ol>
-<div class="callout"><strong>Which version are you using?</strong>The Chrome Web Store version, v1.4.3, shows credential fields even for SOCKS. Leave them empty. The v1.4.4 release candidate disables those fields for SOCKS4 and SOCKS5. Its first-install examples include a local SOCKS5 profile on port 1080. It stays inactive until selected.</div>
+<div class="callout"><strong>Which version are you using?</strong>The Chrome Web Store version, v1.4.3, shows credential fields even for SOCKS. Leave them empty. The v1.4.5 release candidate disables those fields for SOCKS4 and SOCKS5. Its first-install examples include a local SOCKS5 profile on port 1080. It stays inactive until selected.</div>
 
 <h2 id="auth">Why a SOCKS5 username and password fail</h2>
 <p>SOCKS5 allows authentication, but Chrome’s SOCKS implementation does not support it. This limitation also applies to SOCKS4. The <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium proxy documentation</a> describes the supported methods for each protocol.</p>
@@ -65,7 +65,7 @@
 
 <h2 id="verify">Check what the test proves</h2>
 <p>In <strong>Test settings</strong>, choose a trusted HTTPS address that responds directly with a successful status, such as 200 or 204. Avoid login pages, redirects and addresses on your bypass lists. Select <strong>Test connection</strong> when a brief change to the proxy settings for your Chrome profile will not disrupt other tabs.</p>
-<p>In v1.4.3, a successful request can still have gone directly to the target. The v1.4.4 candidate skips the request if it detects a direct route and does not follow redirects. It reports three separate results when testing a profile.</p>
+<p>In v1.4.3, a successful request can still have gone directly to the target. The v1.4.5 candidate skips the request if it detects a direct route and does not follow redirects. It reports three separate results when testing a profile.</p>
 <ul>
   <li><strong>Settings applied</strong> means Chrome accepted the temporary settings.</li>
   <li><strong>Target reachable</strong> means the test URL returned a successful HTTP response. This alone does not verify the exit IP.</li>

@@ -18,13 +18,13 @@
 <li>起一个便于识别的名称，例如「本地 HTTP 8080」。按表选择代理类型，主机和端口分开填写，主机里不要加 <code>http://</code> 或路径。</li>
 <li>仅在本地 HTTP/HTTPS 入口要求认证时填写对应的用户名和密码。Chrome 不支持 SOCKS4 或 SOCKS5 代理认证。详见 <a href="/guides/socks5-proxy-chrome/">Chrome 的 SOCKS5 设置和限制</a>。</li>
 <li>点击「保存」后可以先测试。准备好让 Chrome 使用这份配置时，在扩展弹窗中选择它。工作结束后，切回之前的模式再关闭本机软件。</li></ol>
-<div class="callout"><strong>候选版 v1.4.4 的示例。</strong>首次安装且没有自定义配置时，才会出现上面三份可编辑的示例。它们不会自动启用，升级不会补加，删除后也不会重新生成。</div>
+<div class="callout"><strong>候选版 v1.4.5 的示例。</strong>首次安装且没有自定义配置时，才会出现上面三份可编辑的示例。它们不会自动启用，升级不会补加，删除后也不会重新生成。</div>
 <h2 id="verify">怎样确认请求到了本机代理</h2>
 <p><code>127.0.0.1</code> 作为代理主机，告诉 Chrome 去哪里连接代理。在地址栏打开 <code>http://127.0.0.1:8080/</code> 则会把本机当成访问目标。<a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 的代理规则</a>通常让回环目标直接连接。打开这个地址不能验证代理转发。</p>
 <ol><li>选一个你信任、无需跳转就能响应的外部 HTTPS 地址。确认它没有命中全局或当前配置的<a href="/guides/proxy-bypass-list/">直连规则</a>。</li>
 <li>点击「测试连接」。测试会短暂调整 Chrome 的代理设置，其他标签页也可能受影响。测试结束后请确认原设置已恢复。</li>
 <li>在本机软件的连接记录中核对测试时间和目标主机。如果看到匹配的请求，就说明它到达了本地入口。客户端接下来如何转发，取决于它自己的规则。</li></ol>
-<p>目标可达本身不能证明请求经过代理。商店版 v1.4.3 即使走了直连，也可能显示成功。候选版 v1.4.4 遇到已识别的直连目标会跳过测试，不发送请求，测试也不会跟随重定向。</p>
+<p>目标可达本身不能证明请求经过代理。商店版 v1.4.3 即使走了直连，也可能显示成功。候选版 v1.4.5 遇到已识别的直连目标会跳过测试，不发送请求，测试也不会跟随重定向。</p>
 <h2 id="errors">连接失败时先查什么</h2>
 <ul><li><strong>出现 <code>ERR_PROXY_CONNECTION_FAILED</code>。</strong>确认客户端仍在运行，监听地址包含 <code>127.0.0.1</code>，且端口没有随重启而变化。</li>
 <li><strong>出现 HTTP 407 或反复要求登录。</strong>核对本地入口的认证要求，按<a href="/guides/chrome-proxy-authentication-407/">代理认证与 407 排查指南</a>检查。</li>
