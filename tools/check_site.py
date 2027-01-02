@@ -27,6 +27,7 @@ ROUTES = [
 PUBLIC, CANDIDATE = "1.4.3", "1.4.5"
 ZIP = f"/download/proxyfox-v{CANDIDATE}.zip"
 ERROR_PAGE = "404.html"
+READER = {"/gsc-reader/", "/gsc-reader/privacy/", "/gsc-reader/terms/"}
 ERRORS = []
 
 
@@ -167,6 +168,26 @@ def check_page(pages, lang, route, checksum, store_locales):
         require(len(graph.get("FAQPage", {}).get("mainEntity", [])) == 4, here, "FAQ")
 
 
+def check_reader(pages):
+    """OAuth disclosures are standalone and must stay outside the product site."""
+    for here, page in pages.items():
+        for _, _, href in page.links():
+            target = urlsplit(urljoin(ORIGIN + here, href))
+            if target.hostname == "proxyfox.io":
+                require(not target.path.startswith("/gsc-reader/"), here, "unexpected Reader link")
+    for here in sorted(READER):
+        page = Page(local(here))
+        robots = [m.get("content") for m in page.tags["meta"] if m.get("name") == "robots"]
+        require(robots == ["noindex"], here, "expected noindex")
+        require(not page.tags["script"] and not page.tags["nav"], here, "unexpected script or nav")
+        links = {a["href"] for a in page.tags["a"]}
+        require(READER - {here} <= links, here, "missing Reader disclosure link")
+        for _, _, href in page.links():
+            target = urlsplit(urljoin(ORIGIN + here, href))
+            if target.hostname == "proxyfox.io":
+                require(local(target.path).is_file(), here, f"missing {href}")
+
+
 def check_sitemap():
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
           "x": "http://www.w3.org/1999/xhtml"}
@@ -197,8 +218,9 @@ def main():
     paths = ROUTES + [ERROR_PAGE]
     files = {path(l, r): local(path(l, r)) for r in paths for l in LANGS}
     actual = {f for f in DOCS.rglob("*.html") if not re.fullmatch(r"google[0-9a-f]+\.html", f.name)}
-    if actual != set(files.values()):
-        raise SystemExit(f"Unexpected or missing HTML files: {actual ^ set(files.values())}")
+    expected = set(files.values()) | {local(p) for p in READER}
+    if actual != expected:
+        raise SystemExit(f"Unexpected or missing HTML files: {actual ^ expected}")
     pages = {p: Page(f) for p, f in files.items()}
     sha = hashlib.sha256(local(ZIP).read_bytes()).hexdigest()
 
@@ -212,6 +234,7 @@ def main():
     for r in paths:
         for l in LANGS:
             check_page(pages, l, r, sha, public)
+    check_reader(pages)
     check_sitemap()
     if args.since:
         check_diff(args.since, paths)
@@ -219,7 +242,7 @@ def main():
         raise SystemExit("\n".join(ERRORS))
     counts = Counter(tag for page in pages.values() for tag, _, _ in page.links())
     print(f"OK: {len(LANGS)} languages, {len(ROUTES)*len(LANGS)} canonical pages, "
-          f"{len(LANGS)} error pages, {sum(counts.values())} references, sitemap and JSON-LD")
+          f"{len(LANGS)} error pages, {len(READER)} Reader notices, {sum(counts.values())} site references, sitemap and JSON-LD")
 
 
 if __name__ == "__main__":
