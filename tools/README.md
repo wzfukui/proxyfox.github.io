@@ -20,8 +20,27 @@ PY="$HOME/.config/proxyfox-gsc/venv/bin/python"
 请在 15 分钟内选中有站点访问权的 Google 账号，只同意查看 Search Console 数据。
 脚本确认有刷新令牌且可访问属性后才替换本地凭据。日常命令会自动兑换短期访问令牌，
 无需打开浏览器。授权撤销或令牌失效时重新运行 `login`。
-Google 的外部应用处于 Testing 时，此类刷新令牌通常只有
-[7 天有效期](https://developers.google.com/identity/protocols/oauth2#expiration)。
+
+## OAuth 生产状态与令牌寿命
+
+2027-01-02，Google Cloud 项目 `proxyfox-gsc` 的 **ProxyFox GSC Reader**
+已从 Testing 切换为 **In production**。类型为 External，使用 Desktop app 客户端，
+仅请求 `webmasters.readonly`。每位授权者只能查询其 Google 账号有权访问的属性。
+[发布状态](https://support.google.com/cloud/answer/15549945)和 Google 的应用验证是两件事。
+
+从 Testing 转生产后，由账号持有人重新运行一次上面的 `login` 并确认授权。
+生产环境新签发的刷新令牌可长期使用，不再受 Testing 阶段的 7 天限制。
+这不保证永久有效。撤销授权、长期未使用、账号策略变化等情况都可能导致令牌失效。
+如遇授权失效，先检查 Google 账号的授权和属性权限，再按上面的流程重新登录。
+参考 [Google 刷新令牌失效条件](https://developers.google.com/identity/protocols/oauth2#expiration)。
+
+Google Auth Platform 的 Branding 使用以下三个公开页面。
+它们独立于插件网站的导航和 sitemap，均设置了 `noindex`。
+保持地址稳定，禁止在其中写入账号、凭据、属性列表或查询结果。
+
+- [工具说明](https://proxyfox.io/gsc-reader/)
+- [隐私政策](https://proxyfox.io/gsc-reader/privacy/)
+- [使用条款](https://proxyfox.io/gsc-reader/terms/)
 
 ## 日常查询
 
