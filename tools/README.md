@@ -1,8 +1,27 @@
-# ProxyFox 搜索表现查询
+# Google Search Console 只读查询
 
-在 m4-shanghai 的本机用户环境运行 `tools/gsc_query.py`。脚本只请求
-`webmasters.readonly`，统计对象固定为 `sc-domain:proxyfox.io` 的 Web 搜索。
-`sites` 只列出该服务账号能访问的属性。网站部署不依赖这个工具。
+在 m4-shanghai 上运行 `tools/gsc_query.py`。默认使用桌面 OAuth 和
+`sc-domain:proxyfox.io`。Google 的 `webmasters.readonly` 授权覆盖所选账号
+能看到的全部 GSC 属性。查询单个站点时只向 Google 请求该属性的数据。
+网站部署不依赖这个工具。
+
+## 首次授权或重新授权
+
+在已配置的机器上，日常查询可跳过本节。需要重新授权时由账号持有人在本地桌面浏览器完成。
+
+```sh
+cd ~/code/proxyfox.github.io
+PY="$HOME/.config/proxyfox-gsc/venv/bin/python"
+"$PY" tools/gsc_query.py login
+"$PY" tools/gsc_query.py sites
+```
+
+`login` 在随机端口监听 127.0.0.1，使用 PKCE，并打开 Google 授权页。
+请在 15 分钟内选中有站点访问权的 Google 账号，只同意查看 Search Console 数据。
+脚本确认有刷新令牌且可访问属性后才替换本地凭据。日常命令会自动兑换短期访问令牌，
+无需打开浏览器。授权撤销或令牌失效时重新运行 `login`。
+Google 的外部应用处于 Testing 时，此类刷新令牌通常只有
+[7 天有效期](https://developers.google.com/identity/protocols/oauth2#expiration)。
 
 ## 日常查询
 
@@ -17,8 +36,18 @@ PY="$HOME/.config/proxyfox-gsc/venv/bin/python"
 "$PY" tools/gsc_query.py device --days 28 --format json
 ```
 
-先检查 `sites` 是否包含目标属性和 `siteRestrictedUser`。如果只返回空数组，
-说明当前凭据没有可见属性，不能把它解读为零流量。用 `total` 确认实际读取成功。
+`sites` 列出当前凭据可见的全部属性和权限。空列表表示没有可见属性。
+把 `siteUrl` 原样传给 `--site`。域名属性保留 `sc-domain:`，网址前缀属性保留协议和末尾的斜杠。
+例如下列命令中的 example.com 需要替换成已授权的属性。
+
+```sh
+"$PY" tools/gsc_query.py total --site 'sc-domain:example.com' --days 28
+"$PY" tools/gsc_query.py page --site 'https://example.com/' --limit 10
+"$PY" tools/gsc_query.py sites --auth service-account
+```
+
+相同网站的域名与网址前缀属性可能覆盖相同流量，不能直接相加。
+跨站对照时用相同的 `--end-date`，避免无流量站点的结束日不同。
 
 如需与后台或手工导出对照，固定同一个截止日期。以下示例生成四份 CSV 和总量 JSON。
 输出文件默认仅当前用户可读，已有文件不会被覆盖。
@@ -47,13 +76,23 @@ GSC="$HOME/.config/proxyfox-gsc"
 umask 077
 mkdir -p "$GSC"
 python3 -m venv "$GSC/venv"
-"$GSC/venv/bin/python" -m pip install 'google-auth[requests]==2.63.7' 'requests==2.34.2'
+"$GSC/venv/bin/python" -m pip install 'google-auth[requests]==2.63.7' 'requests==2.34.2' 'google-auth-oauthlib==1.6.0'
 "$GSC/venv/bin/python" -m pip check
 ```
 
 使用 Python 3.10 或更新版本，本机测试环境为 3.13。Google Cloud 项目需要启用 Google Search Console API。
-密钥固定在 `~/.config/proxyfox-gsc/service-account.json`，父目录权限 700，文件权限 600。
-请使用服务账号密钥原件，不要复制到代码目录、日志、对话或 CI。不要给服务账号分配项目管理角色。
+凭据仅存本机 `~/.config/proxyfox-gsc/`，目录权限 700，文件权限 600。
+不要复制到代码目录、日志、对话或 CI，也不要提交任何站点的查询结果。
+
+| 文件 | 用途 |
+| --- | --- |
+| `oauth-client.json` | 在 Google Auth Platform 创建 Desktop app 客户端后下载的原始 JSON |
+| `oauth-token.json` | `login` 生成的 OAuth 凭据，包含刷新令牌 |
+| `service-account.json` | 可选，只有显式使用 `--auth service-account` 时才会读取 |
+
+### 可选的服务账号
+
+服务账号使用独立的权限，不会继承 OAuth 用户的权限。不要给它分配项目管理角色。
 
 属性所有者在 Search Console 的“设置 → 用户和权限”中将此服务账号添加为受限用户。
 若提示 `email not found`，先核对 Cloud 中的完整账号邮箱和启用状态，再检查 GSC 用户列表。
