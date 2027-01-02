@@ -1,0 +1,22 @@
+{
+  "name": "ProxyFox",
+  "short_name": "ProxyFox",
+  "description": "ProxyFox adalah ekstensi sumber terbuka untuk Chrome di komputer. Beralihlah di antara proksi HTTP, HTTPS, dan SOCKS milik Anda. ProxyFox bukan browser anti-blokir dan tidak menyediakan layanan proksi.",
+  "start_url": "/id/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0d2b3b",
+  "icons": [
+    {
+      "src": "/images/proxyfox-logo-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/proxyfox-logo-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ],
+  "lang": "id"
+}

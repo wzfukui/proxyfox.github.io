@@ -1,9 +1,171 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chrome 代理认证失败与 407 错误排查</title><meta name="description" content="排查 Chrome 代理用户名密码无效、重复弹窗和 HTTP 407 Proxy Authentication Required，理解认证匹配与安全边界。"><link rel="canonical" href="https://proxyfox.io/guides/chrome-proxy-authentication-407/"><link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/guides/chrome-proxy-authentication-407/"><link rel="alternate" hreflang="en" href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/"><link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/"><meta property="og:type" content="article"><meta property="og:title" content="Chrome 代理认证与 407 错误排查"><meta property="og:description" content="按挑战来源、协议、主机、端口和凭据逐步定位认证失败。"><meta property="og:url" content="https://proxyfox.io/guides/chrome-proxy-authentication-407/"><meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../../css/styles.css"><link rel="icon" href="../../favicon.ico"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chrome 代理认证失败与 407 错误排查","description":"排查 Chrome 代理用户名密码无效、重复弹窗和 HTTP 407 错误。","datePublished":"2026-10-03","dateModified":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Organization","name":"ProxyFox","url":"https://proxyfox.io/"},"mainEntityOfPage":"https://proxyfox.io/guides/chrome-proxy-authentication-407/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProxyFox","item":"https://proxyfox.io/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://proxyfox.io/#guides"},{"@type":"ListItem","position":3,"name":"代理认证与 407","item":"https://proxyfox.io/guides/chrome-proxy-authentication-407/"}]}]}</script></head><body>
-<a class="skip-link" href="#main">跳到主要内容</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/"><img src="../../images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="主导航" data-open="false"><a href="/#features">功能</a><a href="/#guides" aria-current="page">指南</a><a href="/product-facts/">产品事实</a><a href="/compare/switchyomega-alternative/">产品比较</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/en/guides/chrome-proxy-authentication-407/" hreflang="en">English</a><button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header>
-<main id="main"><section class="article-hero"><div class="container"><div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><a href="/#guides">指南</a><span>/</span><span>代理认证与 407</span></div><div class="article-header"><p class="eyebrow">Proxy authentication</p><h1>Chrome 代理认证失败与 407 错误排查</h1><p>HTTP 407 表示代理服务器要求认证。首次请求还未提供凭据时也可能收到 407。问题通常在代理协议、地址、端口、凭据或授权方式，而不是目标网站。</p><div class="article-meta"><span>发布：2026-10-03</span><span>技术指南 · 约 6 分钟</span></div></div></div></section>
-<div class="container article-layout"><article class="article-body"><div class="answer-block"><strong>先做这三步</strong><p>确认代理服务商给出的协议、主机和端口；重新输入用户名密码而不是复制带空格的文本；确认代理设置由哪个扩展或策略控制。仍然返回 407 时，确认服务商使用的是用户名密码认证，而不是 IP 白名单。</p></div>
-<h2 id="meaning">407 到底表示什么</h2><p><code>407 Proxy Authentication Required</code> 是代理服务器的响应。它与目标网站返回的 <code>401 Unauthorized</code> 不同：407 发生在 Chrome 与代理之间，401 发生在浏览器与网站之间。重复出现用户名密码弹窗，通常表示代理拒绝了已提供的凭据。</p>
-<h2 id="checklist">按顺序检查</h2><ol><li><strong>协议：</strong>请核对 HTTP 或 HTTPS 代理端口。Chrome 不支持 SOCKS4/5 代理认证。</li><li><strong>主机：</strong>只填写域名或 IP，不带 <code>http://</code>、路径或用户名。</li><li><strong>端口：</strong>确认不是管理端口、API 端口或已失效的临时端口。</li><li><strong>凭据：</strong>检查大小写、结尾空格、套餐前缀和地区参数。部分服务商把地区或会话信息编码在用户名中。</li><li><strong>授权模式：</strong>若服务商要求把当前公网 IP 加入白名单，用户名密码可能不会生效。</li><li><strong>冲突：</strong>Chrome 同一时刻只能由一个扩展有效控制代理设置。检查是否存在其他代理扩展或企业策略，受管设备请咨询管理员。</li></ol>
-<h2 id="proxyfox">ProxyFox 如何处理凭据</h2><p>ProxyFox 只在认证挑战的代理主机和端口与当前启用或测试的 HTTP/HTTPS 配置严格匹配时提供凭据。这样可以避免把一个代理的密码发送给不相关的服务器。凭据保存在当前 Chrome 配置文件的 <code>chrome.storage.local</code> 中，不会上传到 ProxyFox 服务。</p><div class="callout"><strong>不要通过降低安全设置解决 407。</strong>关闭 TLS 校验、忽略证书警告或给所有请求发送同一份凭据，都不会修复错误的代理认证配置。</div>
-<h2 id="isolate">最小化隔离方法</h2><ol><li>切到 Direct，确认普通网络可用。</li><li>新建一份只含主机、端口和凭据的配置，暂不添加绕过规则。</li><li>使用服务商指定的测试地址，或一个您信任的 HTTPS 地址。</li><li>如果命令行也失败，用服务商文档提供的 <code>curl</code> 格式复测；两端都失败时优先联系代理服务商。</li><li>如果命令行成功而 Chrome 失败，检查企业策略 <code>chrome://policy</code> 和其他代理扩展。</li></ol>
-<h2 id="next">下一步</h2><p>认证成功但网页仍打不开，请继续阅读 <a href="/guides/chrome-proxy-not-working/">Chrome 代理未生效排查</a>。不确定应选 HTTP 还是 SOCKS5，可查看 <a href="/guides/http-https-socks5-vpn/">协议区别与选择</a>。</p></article><aside class="article-aside"><h2>本页内容</h2><ol><li><a href="#meaning">407 的含义</a></li><li><a href="#checklist">检查清单</a></li><li><a href="#proxyfox">凭据处理</a></li><li><a href="#isolate">隔离方法</a></li><li><a href="#next">下一步</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-authentication-407-zh">安装 ProxyFox</a></aside></div></main><footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/product-facts/">产品事实</a> · <a href="/privacy.html">隐私政策</a></span></div></div></footer><script src="../../js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Chrome 代理认证失败与 407 错误排查</title><meta content="Chrome 反复弹出代理登录框，或提示 HTTP 407 Proxy Authentication Required？按顺序检查代理地址、认证方式和用户名密码。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-authentication-407/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-authentication-407/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-authentication-407/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-authentication-407/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome 代理认证失败与 407 错误排查" property="og:title"/>
+  <meta content="Chrome 反复弹出代理登录框，或提示 HTTP 407 Proxy Authentication Required？按顺序检查代理地址、认证方式和用户名密码。" property="og:description"/>
+  <meta content="https://proxyfox.io/guides/chrome-proxy-authentication-407/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome 代理认证失败与 407 错误排查" name="twitter:title"/>
+  <meta content="Chrome 反复弹出代理登录框，或提示 HTTP 407 Proxy Authentication Required？按顺序检查代理地址、认证方式和用户名密码。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/guides/chrome-proxy-authentication-407/#page",
+      "url": "https://proxyfox.io/guides/chrome-proxy-authentication-407/",
+      "name": "Chrome 代理认证失败与 407 错误排查",
+      "headline": "Chrome 代理认证失败与 407 错误排查",
+      "description": "Chrome 反复弹出代理登录框，或提示 HTTP 407 Proxy Authentication Required？按顺序检查代理地址、认证方式和用户名密码。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/guides/chrome-proxy-authentication-407/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/guides/chrome-proxy-authentication-407/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/guides/chrome-proxy-authentication-407/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用指南",
+          "item": "https://proxyfox.io/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome 代理认证失败与 407 错误排查",
+          "item": "https://proxyfox.io/guides/chrome-proxy-authentication-407/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主导航" class="site-nav" data-open="false"><a href="/#features">功能</a><a aria-current="page" href="/#guides">使用指南</a><a href="/product-facts/">产品说明</a><a href="/compare/switchyomega-alternative/">工具对比</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="语言 · 简体中文" class="language-link">简体中文</summary>
+<div class="languages"><a aria-current="page" href="/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-authentication-407/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-authentication-407/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-authentication-407/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-authentication-407/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="打开菜单" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><a href="/#guides">使用指南</a><span>/</span><span>代理认证与 407</span></div>
+<div class="article-header">
+<p class="eyebrow">代理认证</p>
+<h1>Chrome 代理认证失败与 407 错误排查</h1>
+<p>HTTP 407 表示代理服务器要求你验证身份。首次请求还没带上凭据，收到一次 407 很常见。如果反复出现，先检查代理协议、地址、端口和认证方式。</p>
+<div class="article-meta"><span>发布：2026-10-03</span><span>技术指南 · 约 6 分钟</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>先做这三步</strong>
+<p>对照服务商的说明检查协议、主机和端口。手动输入用户名和密码，避免多复制空格。再确认是哪个扩展或策略在控制代理。如果仍然收到 407，问问服务商是否需要把你的公网 IP 加入白名单。</p></div>
+<h2 id="meaning">407 到底表示什么</h2>
+<p><code>407 Proxy Authentication Required</code> 是代理服务器的响应。它与目标网站返回的 <code>401 Unauthorized</code> 不同：407 发生在 Chrome 与代理之间，401 发生在浏览器与网站之间。重复出现用户名密码弹窗，通常表示代理拒绝了已提供的凭据。</p>
+<h2 id="checklist">按顺序检查</h2>
+<ol>
+<li><strong>协议：</strong>请核对 HTTP 或 HTTPS 代理端口。Chrome 不支持 SOCKS4/5 代理认证。</li>
+<li><strong>主机：</strong>只填写域名或 IP，不带 <code>http://</code>、路径或用户名。</li>
+<li><strong>端口：</strong>确认不是管理端口、API 端口或已失效的临时端口。</li>
+<li><strong>凭据：</strong>检查大小写、结尾空格、套餐前缀和地区参数。部分服务商把地区或会话信息编码在用户名中。</li>
+<li><strong>授权模式：</strong>若服务商要求把当前公网 IP 加入白名单，用户名密码可能不会生效。</li>
+<li><strong>冲突：</strong>Chrome 同一时刻只能由一个扩展有效控制代理设置。检查是否存在其他代理扩展或企业策略，受管设备请咨询管理员。</li></ol>
+<h2 id="proxyfox">ProxyFox 如何处理凭据</h2>
+<p>只有发起认证请求的代理主机和端口与当前使用或正在测试的 HTTP/HTTPS 配置完全一致，ProxyFox 才会提供凭据。这样可以避免把密码发给其他服务器。凭据保存在当前 Chrome 配置文件的 <code>chrome.storage.local</code> 中，不会上传给 ProxyFox。</p>
+<div class="callout"><strong>不要通过降低安全设置解决 407。</strong>关闭 TLS 校验、忽略证书警告或给所有请求发送同一份凭据，都不会修复错误的代理认证配置。</div>
+<h2 id="isolate">缩小问题范围</h2>
+<ol>
+<li>切换到直连，确认能正常上网。</li>
+<li>新建一份代理配置，填好主机、端口和认证信息，先不加直连规则。</li>
+<li>使用服务商指定的测试地址，或一个你信任的 HTTPS 地址。</li>
+<li>按服务商给出的 <code>curl</code> 示例在命令行复测。如果两边都失败，先联系服务商。</li>
+<li>如果命令行成功而 Chrome 失败，检查企业策略 <code>chrome://policy</code> 和其他代理扩展。</li></ol>
+<h2 id="next">下一步</h2>
+<p>认证成功但网页仍打不开，请继续阅读 <a href="/guides/chrome-proxy-not-working/">Chrome 代理未生效排查</a>。不确定应选 HTTP 还是 SOCKS5，可查看 <a href="/guides/http-https-socks5-vpn/">协议区别与选择</a>。</p><a class="all-guides" href="/#guides">← 查看全部指南</a>
+</article>
+<aside class="article-aside">
+<h2>本页内容</h2>
+<ol>
+<li><a href="#meaning">407 的含义</a></li>
+<li><a href="#checklist">检查清单</a></li>
+<li><a href="#proxyfox">凭据处理</a></li>
+<li><a href="#isolate">缩小范围</a></li>
+<li><a href="#next">下一步</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-authentication-407-zh">安装 ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/product-facts/">产品说明</a> · <a href="/privacy.html">隐私政策</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

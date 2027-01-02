@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ProxyFox | Alterne entre proxies HTTP e SOCKS5 no Chrome para computador</title>
+<meta content="O ProxyFox é uma extensão de código aberto para o Chrome no computador. Alterne entre seus próprios proxies HTTP, HTTPS e SOCKS. O ProxyFox não é um navegador para contornar bloqueios nem oferece serviço de proxy." name="description"/>
+<meta content="#0d2b3b" name="theme-color"/>
+<link href="/pt-br/site.webmanifest" rel="manifest"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/images/proxyfox-logo-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/images/proxyfox-logo-128.png" rel="apple-touch-icon"/><link href="/css/styles.css" rel="stylesheet"/>
+  <link href="https://proxyfox.io/pt-br/" rel="canonical"/>
+  <link href="https://proxyfox.io/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="x-default" rel="alternate"/>
+  <meta content="website" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="ProxyFox | Alterne entre proxies HTTP e SOCKS5 no Chrome para computador" property="og:title"/>
+  <meta content="O ProxyFox é uma extensão de código aberto para o Chrome no computador. Alterne entre seus próprios proxies HTTP, HTTPS e SOCKS. O ProxyFox não é um navegador para contornar bloqueios nem oferece serviço de proxy." property="og:description"/>
+  <meta content="https://proxyfox.io/pt-br/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="pt_BR" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="ProxyFox | Alterne entre proxies HTTP e SOCKS5 no Chrome para computador" name="twitter:title"/>
+  <meta content="O ProxyFox é uma extensão de código aberto para o Chrome no computador. Alterne entre seus próprios proxies HTTP, HTTPS e SOCKS. O ProxyFox não é um navegador para contornar bloqueios nem oferece serviço de proxy." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://proxyfox.io/pt-br/#page",
+      "url": "https://proxyfox.io/pt-br/",
+      "name": "ProxyFox | Alterne entre proxies HTTP e SOCKS5 no Chrome para computador",
+      "headline": "Troque de proxy no Chrome para computador",
+      "description": "O ProxyFox é uma extensão de código aberto para o Chrome no computador. Alterne entre seus próprios proxies HTTP, HTTPS e SOCKS. O ProxyFox não é um navegador para contornar bloqueios nem oferece serviço de proxy.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "dateModified": "2027-01-02",
+      "mainEntity": {
+        "@id": "https://proxyfox.io/pt-br/#extension"
+      },
+      "mentions": {
+        "@id": "https://proxyfox.io/pt-br/#candidate"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://proxyfox.io/pt-br/#extension",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/pt-br/",
+      "description": "O ProxyFox é uma extensão gratuita e de código aberto para o Chrome no computador. Usa o Manifest V3 para configurar e alternar entre servidores proxy que você já controla. Não vende acesso a proxies nem funciona como VPN.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "softwareRequirements": "Chrome 114+",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ],
+      "softwareVersion": "1.4.3",
+      "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://github.com/wzfukui/ProxyFox/blob/main/LICENSE",
+      "featureList": [
+        "HTTP, HTTPS, SOCKS4 e SOCKS5",
+        "Exceções globais e por perfil",
+        "Destino e tempo limite do teste personalizáveis",
+        "Exportação sem credenciais por padrão"
+      ]
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://proxyfox.io/pt-br/#candidate",
+      "name": "Baixar o ZIP da versão candidata v1.4.5",
+      "version": "1.4.5",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
+      "description": "Chrome Web Store v1.4.3 · v1.4.5 em análise A versão candidata v1.4.5 traz mais 7 idiomas e três exemplos locais editáveis na primeira instalação. Nenhum é ativado automaticamente. Revise os conflitos antes de importar ou cancele sem alterar nada.",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "sha256": "0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proxyfox.io/pt-br/#faq",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O ProxyFox fornece servidores proxy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Obtenha o endereço do servidor, a porta e as credenciais de uma fonte de confiança."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que a extensão pede acesso a todos os sites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\u003call_urls> permite receber eventos de autenticação de proxy em todos os sites e usar fetch para fazer uma solicitação de outra origem à URL configurada quando você inicia um teste de conexão. Essa permissão não é usada para ler nem alterar as páginas que você visita."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "As credenciais são sincronizadas ou enviadas para a nuvem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. As configurações ficam em chrome.storage.local no perfil atual do Chrome. O armazenamento local não é um cofre criptografado de credenciais."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso importar configurações do SwitchyOmega?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ainda não. O ProxyFox importa arquivos no próprio formato JSON com controle de versão. Os arquivos exportados pelo SwitchyOmega e pelo ZeroOmega não são diretamente compatíveis."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir para o conteúdo principal</a>
+<header class="site-header">
+<div class="container header-inner"><a aria-label="Página inicial do ProxyFox" class="brand" href="/pt-br/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navegação principal" class="site-nav" data-open="false"><a href="#workflow">Como funciona</a><a href="#features">Recursos</a><a href="#guides">Guias</a><a href="/pt-br/product-facts/">Sobre o produto</a><a href="/pt-br/compare/switchyomega-alternative/">Comparar</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Idioma · Português (Brasil)" class="language-link">PT-BR</summary>
+<div class="languages"><a href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/es/" hreflang="es" lang="es">Español</a><a aria-current="page" href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Abrir menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<p class="eyebrow">Código aberto · Dados locais · Manifest V3</p>
+<h1>Troque de proxy no Chrome para computador</h1>
+<p class="hero-lead">O ProxyFox é uma extensão de código aberto para o Chrome no computador. Alterne entre seus próprios proxies HTTP, HTTPS e SOCKS. O ProxyFox não é um navegador para contornar bloqueios nem oferece serviço de proxy.</p>
+<p class="mobile-install">Está no celular? Para instalar, abra proxyfox.io/pt-br/ no Chrome do computador.</p>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-pt-br">Ver a v1.4.3 na Chrome Web Store <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">Ver código-fonte</a></div>
+<ul class="trust-strip">
+<li>Gratuito e de código aberto</li>
+<li>Sem anúncios nem ferramentas de análise</li>
+<li>12 idiomas na versão candidata</li>
+<li>Configurações locais</li></ul></div>
+<div aria-label="Etapas da troca de proxy" class="control-panel">
+<div class="panel-head"><span>Troca de proxy / transação</span><span class="panel-status">Aplicada</span></div>
+<ol class="route-line">
+<li>Escolher</li>
+<li>Validar</li>
+<li>Aplicar</li>
+<li>Confirmar</li></ol>
+<div class="panel-config">
+<div><strong>Escritório / QA</strong><code>HTTPS · proxy.example · 8443</code></div><span>Autenticação compatível</span></div></div></div>
+</section>
+<section class="section" id="workflow">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Troca previsível</p>
+<h2>Saiba o que acontece a cada troca</h2>
+<p>O ProxyFox acompanha toda a troca de proxy, da escolha do perfil à confirmação no Chrome. Você não precisa adivinhar o resultado pela cor de um indicador.</p></div>
+<div class="workflow-grid">
+<article class="workflow-card" data-step="01 / CHOOSE">
+<h3>Escolha um perfil de confiança</h3>
+<p>Alterne entre Conexão direta, Proxy do sistema e seus próprios perfis HTTP, HTTPS ou SOCKS.</p>
+</article>
+<article class="workflow-card" data-step="02 / MATCH">
+<h3>Autenticação no proxy certo</h3>
+<p>O ProxyFox só envia as credenciais se o servidor e a porta do proxy coincidirem com os do perfil HTTP ou HTTPS ativo ou em teste.</p>
+</article>
+<article class="workflow-card" data-step="03 / APPLY">
+<h3>Aplicação em uma única etapa</h3>
+<p>O ProxyFox atualiza as configurações do Chrome e o estado da extensão em conjunto para que a interface mostre a conexão em uso.</p>
+</article>
+<article class="workflow-card" data-step="04 / RESTORE">
+<h3>Reversão em caso de falha</h3>
+<p>Se houver falha ao salvar, trocar, excluir ou importar um perfil, o ProxyFox tenta restaurar as configurações anteriores.</p>
+</article></div></div>
+</section>
+<section class="section section-muted">
+<div class="container product-showcase">
+<div class="product-copy">
+<p class="eyebrow">O ProxyFox por dentro</p>
+<h2>As ações do dia a dia em uma só tela</h2>
+<p>Troque de proxy rapidamente pelo painel da extensão. Nas configurações, gerencie perfis e exceções, teste conexões, importe e exporte dados. Tudo sem conta nem painel remoto.</p>
+<ul class="check-list">
+<li>HTTP, HTTPS, SOCKS4 e SOCKS5</li>
+<li>Exceções globais e por perfil</li>
+<li>Destino e tempo limite do teste personalizáveis</li>
+<li>Exportação sem credenciais por padrão</li></ul></div>
+<figure class="product-frame">
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="Interface de gerenciamento de perfis de proxy do ProxyFox" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>Versão candidata v1.4.5 · Exemplos na primeira instalação. Na v1.4.3 disponível na loja, adicione esses perfis manualmente.</figcaption></figure></div>
+</section>
+<section class="section" id="features">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Para redes com acesso controlado</p>
+<h2>Detalhes para desenvolvimento e testes</h2></div>
+<div class="feature-grid">
+<article class="feature-card"><span class="feature-mark">AUTENTICAÇÃO</span>
+<h3>Proxies com autenticação</h3>
+<p>As credenciais de proxies HTTP e HTTPS ficam no perfil atual do Chrome. O Chrome não aceita autenticação em proxies SOCKS4 ou SOCKS5.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">TESTE</span>
+<h3>Teste antes de salvar</h3>
+<p>A versão candidata v1.4.5 informa separadamente se as configurações foram aplicadas, se o destino está acessível e se as configurações foram restauradas. O teste não envia solicitações a destinos com conexão direta, não segue redirecionamentos nem verifica o IP de saída.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">REGRA</span>
+<h3>Regras de exceção fáceis de entender</h3>
+<p>Use domínios, curingas, endereços IP, CIDR, IPv6 e comentários em linhas separadas ou ao lado das regras.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">JSON</span>
+<h3>Controle da exportação</h3>
+<p>Por padrão, as credenciais ficam de fora. Só são gravadas em texto simples se você optar por incluí-las.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">MV3</span>
+<h3>Manifest V3</h3>
+<p>Funciona no Chrome 114 ou posterior com um service worker e sem código hospedado remotamente.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">I18N</span>
+<h3>12 idiomas na versão candidata</h3>
+<p>Chinês simplificado, chinês tradicional, inglês, japonês, coreano, espanhol, português do Brasil, alemão, francês, russo, vietnamita e indonésio.</p>
+</article></div></div>
+</section>
+<section class="section section-dark">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Limites do produto</p>
+<h2>O que o ProxyFox faz e o que fica de fora</h2>
+<p>Conhecer esses limites ajuda a decidir se vale a pena instalar a extensão e a entender como ela afeta sua rede.</p></div>
+<div class="boundary-grid">
+<article class="boundary-card">
+<h3>O que o ProxyFox faz</h3>
+<ul>
+<li>Configura e alterna entre servidores proxy que você controla</li>
+<li>Responde a solicitações de autenticação do proxy correspondente</li>
+<li>Gerencia perfis locais e regras de conexão direta</li>
+<li>Testa uma configuração e tenta restaurar as configurações anteriores</li></ul>
+</article>
+<article class="boundary-card">
+<h3>O que o ProxyFox não faz</h3>
+<ul>
+<li>Não fornece, vende ou recomenda servidores proxy</li>
+<li>Não funciona como VPN nem altera a rede de todo o sistema</li>
+<li>Não contorna a validação de certificados do Chrome</li>
+<li>Ainda não troca de proxy automaticamente com base em regras</li></ul>
+</article></div></div>
+</section>
+<section class="section section-muted" id="guides">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Guias práticos</p>
+<h2>Comece com a configuração certa</h2>
+<p>Entenda os limites do proxy no Chrome, mesmo sem experiência com redes.</p></div>
+<div class="guide-grid">
+<article class="guide-card guide-local"><span class="guide-label">127.0.0.1</span>
+<h3>Configure um proxy local no Chrome</h3>
+<p>Confira qual protocolo seu cliente aceita na porta 8080, 1080 ou 7890, inclusive nas portas mistas do Clash e do Mihomo.</p><a href="/pt-br/guides/chrome-local-proxy/">Configurar um proxy local →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Guia básico</span>
+<h3>Guia de troca de proxy no Chrome</h3>
+<p>Entenda os modos Conexão direta, Proxy do sistema e proxy controlado pela extensão e crie seu primeiro perfil.</p><a href="/pt-br/guides/chrome-proxy-switcher/">Ler o guia →</a>
+</article>
+<article class="guide-card"><span class="guide-label">SOCKS5</span>
+<h3>SOCKS5 no Chrome e limites de autenticação</h3>
+<p>Informe o servidor e a porta e conheça os limites de autenticação e teste do Chrome.</p><a href="/pt-br/guides/socks5-proxy-chrome/">Ler o guia →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Regras de exceção</span>
+<h3>Acesse sites da intranet sem passar pelo proxy</h3>
+<p>Organize as regras de conexão direta com domínios, curingas, CIDR e comentários.</p><a href="/pt-br/guides/proxy-bypass-list/">Ler o guia →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Solução de problemas</span>
+<h3>O proxy não funciona no Chrome</h3>
+<p>Descubra se o problema está na rede, no servidor, no protocolo, na autenticação, no roteamento ou nas políticas.</p><a href="/pt-br/guides/chrome-proxy-not-working/">Iniciar diagnóstico →</a>
+</article>
+<article class="guide-card"><span class="guide-label">HTTP 407</span>
+<h3>Falhas de autenticação do proxy</h3>
+<p>Resolva problemas com pedidos repetidos de senha, credenciais recusadas e autorização por lista de IPs permitidos.</p><a href="/pt-br/guides/chrome-proxy-authentication-407/">Ler o guia →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Guia de protocolos</span>
+<h3>HTTP, SOCKS5 e VPN</h3>
+<p>Escolha de acordo com o tráfego coberto, os recursos do protocolo e os limites de segurança.</p><a href="/pt-br/guides/http-https-socks5-vpn/">Comparar opções →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Sobre o produto</span>
+<h3>Recursos, permissões e dados</h3>
+<p>Confira em uma só página o que o ProxyFox faz e quais são seus limites.</p><a href="/pt-br/product-facts/">Conferir detalhes →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Comparação transparente</span>
+<h3>ProxyFox, SwitchyOmega e ZeroOmega</h3>
+<p>Compare a troca manual, as regras automáticas, as opções de migração e a complexidade para decidir qual atende melhor às suas necessidades.</p><a href="/pt-br/compare/switchyomega-alternative/">Ver comparação →</a>
+</article></div></div>
+</section>
+<section class="section" id="faq">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Perguntas frequentes</p>
+<h2>O que saber antes de instalar</h2></div>
+<div class="faq-list">
+<div class="faq-item"><button aria-controls="faq-e1" aria-expanded="false" class="faq-question" type="button">O ProxyFox fornece servidores proxy?</button>
+<div class="faq-answer" hidden="" id="faq-e1">Não. Obtenha o endereço do servidor, a porta e as credenciais de uma fonte de confiança.</div></div>
+<div class="faq-item"><button aria-controls="faq-e2" aria-expanded="false" class="faq-question" type="button">Por que a extensão pede acesso a todos os sites?</button>
+<div class="faq-answer" hidden="" id="faq-e2"><code>&lt;all_urls&gt;</code> permite receber eventos de autenticação de proxy em todos os sites e usar <code>fetch</code> para fazer uma solicitação de outra origem à URL configurada quando você inicia um teste de conexão. Essa permissão não é usada para ler nem alterar as páginas que você visita.</div></div>
+<div class="faq-item"><button aria-controls="faq-e3" aria-expanded="false" class="faq-question" type="button">As credenciais são sincronizadas ou enviadas para a nuvem?</button>
+<div class="faq-answer" hidden="" id="faq-e3">Não. As configurações ficam em chrome.storage.local no perfil atual do Chrome. O armazenamento local não é um cofre criptografado de credenciais.</div></div>
+<div class="faq-item"><button aria-controls="faq-e4" aria-expanded="false" class="faq-question" type="button">Posso importar configurações do SwitchyOmega?</button>
+<div class="faq-answer" hidden="" id="faq-e4">Ainda não. O ProxyFox importa arquivos no próprio formato JSON com controle de versão. Os arquivos exportados pelo SwitchyOmega e pelo ZeroOmega não são diretamente compatíveis.</div></div></div></div>
+</section>
+<section class="cta-band" id="download">
+<div class="container cta-grid">
+<div>
+<h2>Escolha um perfil de confiança e troque de proxy.</h2>
+<p class="version-status">Chrome Web Store v1.4.3 · v1.4.5 em análise</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">Baixar o ZIP da versão candidata v1.4.5</a> · 324.775 bytes · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">A versão candidata v1.4.5 traz mais 7 idiomas e três exemplos locais editáveis na primeira instalação. Nenhum é ativado automaticamente. Revise os conflitos antes de importar ou cancele sem alterar nada.</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-pt-br">Ver a v1.4.3 na Chrome Web Store ↗</a></div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="/pt-br/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<p>Extensão de código aberto para trocar de proxy no Chrome em ambientes de desenvolvimento, testes e redes corporativas.</p></div>
+<div class="footer-column">
+<h2>Produto</h2>
+<ul>
+<li><a href="#features">Recursos</a></li>
+<li><a href="#download">Instalar</a></li>
+<li><a href="/pt-br/product-facts/">Sobre o produto</a></li>
+<li><a href="/pt-br/compare/switchyomega-alternative/">Comparar</a></li></ul></div>
+<div class="footer-column">
+<h2>Suporte</h2>
+<ul>
+<li><a href="#guides">Guias</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/issues">Relatar um problema</a></li>
+<li><a href="mailto:support@proxyfox.io">Falar com o suporte</a></li></ul></div>
+<div class="footer-column">
+<h2>Transparência</h2>
+<ul>
+<li><a href="/pt-br/privacy.html">Privacidade</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox">Código-fonte</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">Licença MIT</a></li></ul></div></div>
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span>Sem conta · Sem anúncios · Sem ferramentas de análise</span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

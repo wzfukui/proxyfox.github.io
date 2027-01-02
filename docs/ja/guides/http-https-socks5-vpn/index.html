@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>HTTP・HTTPS・SOCKS5 プロキシと VPN の比較</title><meta content="HTTP、HTTPS、SOCKS4、SOCKS5、システムプロキシ、VPN を適用範囲、認証、DNS、暗号化、Chrome での用途から比較します。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/http-https-socks5-vpn/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/http-https-socks5-vpn/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/http-https-socks5-vpn/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/http-https-socks5-vpn/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/http-https-socks5-vpn/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/http-https-socks5-vpn/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="HTTP・HTTPS・SOCKS5 プロキシと VPN の比較" property="og:title"/>
+  <meta content="HTTP、HTTPS、SOCKS4、SOCKS5、システムプロキシ、VPN を適用範囲、認証、DNS、暗号化、Chrome での用途から比較します。" property="og:description"/>
+  <meta content="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ja_JP" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="HTTP・HTTPS・SOCKS5 プロキシと VPN の比較" name="twitter:title"/>
+  <meta content="HTTP、HTTPS、SOCKS4、SOCKS5、システムプロキシ、VPN を適用範囲、認証、DNS、暗号化、Chrome での用途から比較します。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ja/guides/http-https-socks5-vpn/#page",
+      "url": "https://proxyfox.io/ja/guides/http-https-socks5-vpn/",
+      "name": "HTTP・HTTPS・SOCKS5 プロキシと VPN の比較",
+      "headline": "HTTP・HTTPS・SOCKS5 プロキシと VPN の比較",
+      "description": "HTTP、HTTPS、SOCKS4、SOCKS5、システムプロキシ、VPN を適用範囲、認証、DNS、暗号化、Chrome での用途から比較します。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ja/guides/http-https-socks5-vpn/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/ja/guides/http-https-socks5-vpn/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ja/guides/http-https-socks5-vpn/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ガイド",
+          "item": "https://proxyfox.io/ja/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HTTP・HTTPS・SOCKS5 プロキシと VPN の比較",
+          "item": "https://proxyfox.io/ja/guides/http-https-socks5-vpn/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ja/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="メインナビゲーション" class="site-nav" data-open="false"><a href="/ja/#features">機能</a><a aria-current="page" href="/ja/#guides">ガイド</a><a href="/ja/product-facts/">製品仕様</a><a href="/ja/compare/switchyomega-alternative/">比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="言語 · 日本語" class="language-link">JA</summary>
+<div class="languages"><a href="/guides/http-https-socks5-vpn/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/http-https-socks5-vpn/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a aria-current="page" href="/ja/guides/http-https-socks5-vpn/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/http-https-socks5-vpn/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/http-https-socks5-vpn/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/http-https-socks5-vpn/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/http-https-socks5-vpn/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/http-https-socks5-vpn/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/http-https-socks5-vpn/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/http-https-socks5-vpn/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="メニューを開く" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ja/">ProxyFox</a><span>/</span><a href="/ja/#guides">ガイド</a><span>/</span><span>プロキシのプロトコルと VPN</span></div>
+<div class="article-header">
+<p class="eyebrow">用途に合った通信経路を選ぶ</p>
+<h1>HTTP・HTTPS・SOCKS5 プロキシと VPN の比較</h1>
+<p>どの方式も一部の通信経路を変更できますが、動作する階層、適用範囲、セキュリティ上の特性は異なります。「HTTPS プロキシ」を選んでも、通信の全区間が自動で暗号化されるわけではありません。</p>
+<div class="article-meta"><span>2026年10月3日公開</span><span>基礎ガイド · 約 7 分</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>迷ったときの選び方</strong>
+<p>Chrome のウェブ通信を指定の接続先に通すには、提供元が指定する HTTP または HTTPS を正確に選びます。より汎用的な中継が必要で、提供元が対応している場合は SOCKS5 を選びます。端末全体やブラウザ以外の通信には、承認されたシステムレベルの VPN を使いましょう。ブラウザのプロキシ拡張機能では対応できません。</p></div>
+<h2 id="table">主な違い</h2>
+<table class="comparison-table"><thead>
+<tr><th>方式</th><th>適用範囲</th><th>主な用途</th><th>注意点</th></tr></thead><tbody>
+<tr><td>HTTP プロキシ</td><td>Chrome の HTTP・HTTPS リクエスト</td><td>ウェブテスト、接続地域の確認、デバッグ</td><td>プロキシまでの通信が暗号化されるかは接続方式による</td></tr>
+<tr><td>HTTPS プロキシ</td><td>Chrome のウェブリクエスト</td><td>HTTP プロキシと同様の用途で、プロキシまでの接続に TLS を使用</td><td>アクセス先での HTTPS も引き続き必要</td></tr>
+<tr><td>SOCKS4</td><td>汎用の TCP 転送</td><td>旧式の SOCKS 接続先との互換性確保</td><td>Chrome は SOCKS4 認証に非対応</td></tr>
+<tr><td>SOCKS5</td><td>より汎用的なプロキシ中継</td><td>開発、テスト、提供元の SOCKS 経路の利用</td><td>Chrome は SOCKS5 認証に非対応。SOCKS5 単体ではエンドツーエンドの暗号化なし</td></tr>
+<tr><td>システムプロキシ</td><td>OS の設定で決まる</td><td>管理対象の端末や企業ネットワーク</td><td>ProxyFox は接続先を選択しない</td></tr>
+<tr><td>VPN</td><td>通常は端末全体または指定のアプリ</td><td>システムレベルのネットワークトンネル</td><td>Chrome のプロキシ設定とは別の仕組みで、信頼の前提も異なる</td></tr></tbody></table>
+<h2 id="https">HTTPS プロキシだけでは解決できないこと</h2>
+<p>HTTPS プロキシとは、ブラウザとプロキシ間の接続方式を指します。ウェブサイトとの間のアプリケーションデータは、アクセス先の HTTPS が保護します。プロキシ、企業のゲートウェイ、端末の証明書設定の誤りが原因で TLS 警告が出ることもあります。選択中のプロファイルが HTTPS だからといって、証明書エラーを無視しないでください。</p>
+<h2 id="dns">DNS と出口 IP</h2>
+<p>プロキシがホスト名を解決するかどうかは、プロトコル、Chrome の動作、プロキシの実装によります。出口 IP が変わっても、すべての DNS 問い合わせがプロキシを経由した証明にはなりません。情報漏えいリスクの評価、コンプライアンス対応、機密性の高い調査では、監査可能なネットワークテストを行い、管理者のネットワーク設計指針に従ってください。</p>
+<h2 id="fit">ProxyFox の役割</h2>
+<p>ProxyFox は Chrome の <code>proxy</code> API で直接モード、システムプロキシ、HTTP、HTTPS、SOCKS4、SOCKS5 の設定を適用します。プロキシ経路の提供や OS レベルの VPN 接続は行わず、匿名性も保証しません。プロファイルの選択、認証、テスト、切り替え、失敗時の復元をわかりやすい手順で行えるようにするツールです。</p>
+<div class="callout"><strong>提供元の資料に明記されたプロトコルを使用してください。</strong>同じホスト名でもポートによって対応プロトコルが異なることがあります。ポート番号を手当たり次第に試すのは避けてください。</div>
+<h2 id="decision">用途別の選び方</h2>
+<div class="decision-grid">
+<section class="decision-card">
+<h3>開発と QA</h3>
+<p>チームが承認した HTTP・HTTPS または SOCKS5 の接続先を使い、環境がわかる名前を付けます。比較の基準には直接モードを使います。</p>
+</section>
+<section class="decision-card">
+<h3>企業ネットワーク</h3>
+<p>端末のポリシーに経路を任せる場合はシステムプロキシを選びます。管理設定が拡張機能より優先される場合は <code>chrome://policy</code> を確認してください。</p>
+</section>
+<section class="decision-card">
+<h3>認証付きプロキシ</h3>
+<p>ユーザー名とパスワードを使う方式か、IP 許可リストを使う方式かを確認し、「<a href="/ja/guides/chrome-proxy-authentication-407/">407 のガイド</a>」に進みます。</p>
+</section>
+<section class="decision-card">
+<h3>端末全体の保護</h3>
+<p>ブラウザ拡張機能は VPN の代わりにはなりません。組織が承認した、監査可能なシステムレベルの製品を使ってください。</p>
+</section></div><a class="all-guides" href="/ja/#guides">← すべてのガイドを見る</a>
+</article>
+<aside class="article-aside">
+<h2>このページの内容</h2>
+<ol>
+<li><a href="#table">主な違い</a></li>
+<li><a href="#https">HTTPS の保護範囲</a></li>
+<li><a href="#dns">DNS と出口 IP</a></li>
+<li><a href="#fit">ProxyFox の役割</a></li>
+<li><a href="#decision">用途別の選び方</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=http-https-socks5-vpn-ja">ProxyFox をインストール</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ja/product-facts/">製品仕様</a> · <a href="/ja/privacy.html">プライバシー</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

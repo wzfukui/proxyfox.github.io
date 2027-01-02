@@ -1,10 +1,169 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProxyFox 与 SwitchyOmega / ZeroOmega 比较</title><meta name="description" content="诚实比较 ProxyFox、SwitchyOmega 和 ZeroOmega 的手动切换、自动规则、配置迁移、隐私与适用场景。"><link rel="canonical" href="https://proxyfox.io/compare/switchyomega-alternative/"><link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/compare/switchyomega-alternative/"><link rel="alternate" hreflang="en" href="https://proxyfox.io/en/compare/switchyomega-alternative/"><link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/compare/switchyomega-alternative/"><meta property="og:type" content="article"><meta property="og:title" content="ProxyFox 与 SwitchyOmega / ZeroOmega 比较"><meta property="og:description" content="ProxyFox 适合谁，哪些需求应该选择 ZeroOmega。"><meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../../css/styles.css"><link rel="icon" href="../../favicon.ico"></head><body>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><img src="../../images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="主导航" data-open="false"><a href="/#features">功能</a><a href="/#guides">指南</a><a href="/product-facts/">产品事实</a><a href="/compare/switchyomega-alternative/" aria-current="page">产品比较</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/en/compare/switchyomega-alternative/" hreflang="en">English</a><button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header>
-<main><section class="article-hero"><div class="container"><div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><span>产品比较</span></div><div class="article-header"><p class="eyebrow">Honest comparison</p><h1>ProxyFox 是 SwitchyOmega 的替代品吗？</h1><p>如果您需要轻量、可预测的手动切换，ProxyFox 值得考虑；如果依赖复杂自动规则或现有配置迁移，它还不是等价替代。</p></div></div></section><div class="container article-layout"><article class="article-body">
-<h2 id="answer">简短答案</h2><p>ProxyFox 与 SwitchyOmega / ZeroOmega 都能管理多个代理配置，但产品取向不同。ProxyFox 聚焦手动切换、严格认证匹配、连接测试、失败回滚和本地透明度。ZeroOmega 延续 SwitchyOmega 的情景模式、自动切换规则和迁移生态。</p>
-<table class="comparison-table"><thead><tr><th>能力</th><th>ProxyFox</th><th>SwitchyOmega / ZeroOmega 路线</th></tr></thead><tbody><tr><td>Manifest V3</td><td>支持</td><td>ZeroOmega 支持；经典 SwitchyOmega 主要基于旧架构</td></tr><tr><td>多代理手动切换</td><td>支持</td><td>支持</td></tr><tr><td>HTTP / HTTPS / SOCKS</td><td>支持。Chrome 不支持 SOCKS4/5 认证</td><td>支持</td></tr><tr><td>按网站自动选择代理</td><td>不支持</td><td>通常支持自动切换/PAC 类规则</td></tr><tr><td>直连白名单</td><td>全局与配置级</td><td>支持，模型和语法不同</td></tr><tr><td>直接导入 SwitchyOmega 配置</td><td>不支持</td><td>ZeroOmega 更适合延续旧配置</td></tr><tr><td>保存前连接测试</td><td>支持，测试后尝试恢复。v1.4.5 识别到直连目标时跳过测试</td><td>依具体版本和功能而定</td></tr><tr><td>失败事务回滚</td><td>覆盖切换、保存、删除和导入</td><td>实现方式不同</td></tr><tr><td>账号或开发者后端</td><td>无</td><td>依具体项目而定</td></tr></tbody></table>
-<h2 id="choose-proxyfox">什么时候选择 ProxyFox</h2><ul><li>您只需要在少量可信配置之间明确、手动切换。</li><li>您重视认证主机和端口的严格匹配。</li><li>您希望测试候选代理后自动恢复当前设置。</li><li>您需要带注释的全局和配置级直连规则。</li><li>您希望代码量和工作流相对容易审查。</li></ul>
-<h2 id="choose-other">什么时候选择 ZeroOmega 或规则型工具</h2><ul><li>您依赖根据域名自动选择不同代理。</li><li>您有大量 SwitchyOmega 情景模式需要直接迁移。</li><li>您需要复杂 PAC、订阅规则或多级条件。</li><li>您希望保持与经典 SwitchyOmega 接近的操作模型。</li></ul>
-<h2 id="migration">迁移前先做什么</h2><p>不要把 SwitchyOmega 或 ZeroOmega 的导出文件直接导入 ProxyFox。当前格式不兼容。应先列出真正需要的代理主机、端口、认证方式和直连规则，再在 ProxyFox 中手动重建少量配置，并逐个测试。</p><div class="callout">如果需要按网站自动选择代理，请选用支持自动规则的工具。</div>
-<h2 id="security">“本地优先”意味着什么</h2><p>ProxyFox 没有开发者后端，也不上传配置，但凭据仍保存在 Chrome 本地存储中。本地不等于加密。选择任何代理扩展时，都应审查权限、更新来源和代理服务本身。</p>
-</article><aside class="article-aside"><h2>本页内容</h2><ol><li><a href="#answer">简短答案</a></li><li><a href="#choose-proxyfox">选择 ProxyFox</a></li><li><a href="#choose-other">选择规则型工具</a></li><li><a href="#migration">迁移</a></li><li><a href="#security">本地优先</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=switchyomega-alternative-zh">查看 ProxyFox</a></aside></div></main><footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/privacy.html">隐私政策</a> · <a href="https://github.com/wzfukui/ProxyFox">源代码</a></span></div></div></footer><script src="../../js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ProxyFox 能替代 SwitchyOmega 吗？与 ZeroOmega 的区别</title><meta content="手动切换、按网站自动切换、迁移旧配置，哪款扩展更合适？对照 ProxyFox、SwitchyOmega 和 ZeroOmega 的功能与隐私设置。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/compare/switchyomega-alternative/" rel="canonical"/>
+  <link href="https://proxyfox.io/compare/switchyomega-alternative/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/compare/switchyomega-alternative/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/compare/switchyomega-alternative/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/compare/switchyomega-alternative/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/compare/switchyomega-alternative/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/compare/switchyomega-alternative/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/compare/switchyomega-alternative/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/compare/switchyomega-alternative/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/compare/switchyomega-alternative/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/compare/switchyomega-alternative/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/compare/switchyomega-alternative/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/compare/switchyomega-alternative/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/compare/switchyomega-alternative/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="ProxyFox 能替代 SwitchyOmega 吗？与 ZeroOmega 的区别" property="og:title"/>
+  <meta content="手动切换、按网站自动切换、迁移旧配置，哪款扩展更合适？对照 ProxyFox、SwitchyOmega 和 ZeroOmega 的功能与隐私设置。" property="og:description"/>
+  <meta content="https://proxyfox.io/compare/switchyomega-alternative/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="ProxyFox 能替代 SwitchyOmega 吗？与 ZeroOmega 的区别" name="twitter:title"/>
+  <meta content="手动切换、按网站自动切换、迁移旧配置，哪款扩展更合适？对照 ProxyFox、SwitchyOmega 和 ZeroOmega 的功能与隐私设置。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/compare/switchyomega-alternative/#page",
+      "url": "https://proxyfox.io/compare/switchyomega-alternative/",
+      "name": "ProxyFox 能替代 SwitchyOmega 吗？与 ZeroOmega 的区别",
+      "headline": "ProxyFox 是 SwitchyOmega 的替代品吗？",
+      "description": "手动切换、按网站自动切换、迁移旧配置，哪款扩展更合适？对照 ProxyFox、SwitchyOmega 和 ZeroOmega 的功能与隐私设置。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/compare/switchyomega-alternative/#breadcrumb"
+      },
+      "mainEntityOfPage": "https://proxyfox.io/compare/switchyomega-alternative/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/compare/switchyomega-alternative/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ProxyFox 是 SwitchyOmega 的替代品吗？",
+          "item": "https://proxyfox.io/compare/switchyomega-alternative/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主导航" class="site-nav" data-open="false"><a href="/#features">功能</a><a href="/#guides">使用指南</a><a href="/product-facts/">产品说明</a><a aria-current="page" href="/compare/switchyomega-alternative/">工具对比</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="语言 · 简体中文" class="language-link">简体中文</summary>
+<div class="languages"><a aria-current="page" href="/compare/switchyomega-alternative/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/compare/switchyomega-alternative/" hreflang="en" lang="en">English</a><a href="/zh-tw/compare/switchyomega-alternative/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/compare/switchyomega-alternative/" hreflang="ja" lang="ja">日本語</a><a href="/ko/compare/switchyomega-alternative/" hreflang="ko" lang="ko">한국어</a><a href="/es/compare/switchyomega-alternative/" hreflang="es" lang="es">Español</a><a href="/pt-br/compare/switchyomega-alternative/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/compare/switchyomega-alternative/" hreflang="de" lang="de">Deutsch</a><a href="/fr/compare/switchyomega-alternative/" hreflang="fr" lang="fr">Français</a><a href="/ru/compare/switchyomega-alternative/" hreflang="ru" lang="ru">Русский</a><a href="/vi/compare/switchyomega-alternative/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/compare/switchyomega-alternative/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="打开菜单" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><span>产品比较</span></div>
+<div class="article-header">
+<p class="eyebrow">工具对比</p>
+<h1>ProxyFox 是 SwitchyOmega 的替代品吗？</h1>
+<p>只想手动切换几个常用代理，可以试试 ProxyFox。如果你需要按域名自动切换，或想沿用以前的配置，建议先看看 ZeroOmega。</p></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<h2 id="answer">怎么选？</h2>
+<p>两者都能管理多份代理配置。ProxyFox 侧重手动切换，发送凭据前会核对代理主机和端口。你可以在保存前测试连接，切换失败时扩展会尝试恢复原设置。ZeroOmega 则保留了 SwitchyOmega 的情景模式和自动切换规则，也方便迁移旧配置。</p>
+<table class="comparison-table"><thead>
+<tr><th>能力</th><th>ProxyFox</th><th>SwitchyOmega / ZeroOmega</th></tr></thead><tbody>
+<tr><td>Manifest V3</td><td>支持</td><td>ZeroOmega 支持。经典版 SwitchyOmega 使用较早的扩展架构</td></tr>
+<tr><td>多代理手动切换</td><td>支持</td><td>支持</td></tr>
+<tr><td>HTTP / HTTPS / SOCKS</td><td>支持。Chrome 不支持 SOCKS4/5 认证</td><td>支持</td></tr>
+<tr><td>按网站自动选择代理</td><td>不支持</td><td>通常支持自动切换/PAC 类规则</td></tr>
+<tr><td>直连白名单</td><td>支持全局规则，也可以为单个配置设置规则</td><td>支持，规则写法和生效方式有区别</td></tr>
+<tr><td>直接导入 SwitchyOmega 配置</td><td>不支持</td><td>ZeroOmega 更适合延续旧配置</td></tr>
+<tr><td>保存前连接测试</td><td>支持，测试后尝试恢复。v1.4.5 识别到直连目标时跳过测试</td><td>依具体版本和功能而定</td></tr>
+<tr><td>操作失败时尝试恢复原设置</td><td>覆盖切换、保存、删除和导入</td><td>实现方式不同</td></tr>
+<tr><td>是否需要账号或开发者提供的后台服务</td><td>无</td><td>依具体项目而定</td></tr></tbody></table>
+<h2 id="choose-proxyfox">什么时候选择 ProxyFox</h2>
+<ul>
+<li>只需在几个常用代理之间手动切换。</li>
+<li>希望发送密码前严格核对代理主机和端口。</li>
+<li>希望试用新代理后，扩展能帮你切回原设置。</li>
+<li>需要为所有代理或某个代理单独设置直连规则，给规则加注释。</li>
+<li>想自己看懂扩展的代码和工作原理。</li></ul>
+<h2 id="choose-other">什么时候选择 ZeroOmega 或规则型工具</h2>
+<ul>
+<li>需要根据域名自动切换代理。</li>
+<li>想直接迁移大量 SwitchyOmega 情景模式。</li>
+<li>需要复杂的 PAC 脚本、规则订阅或多重匹配条件。</li>
+<li>已经习惯了经典版 SwitchyOmega 的操作方式。</li></ul>
+<h2 id="migration">迁移前先做什么</h2>
+<p>ProxyFox 不能直接读取 SwitchyOmega 或 ZeroOmega 的备份。建议先记下常用代理的主机、端口、认证方式和直连规则，再到 ProxyFox 中手动添加，逐一测试。</p>
+<div class="callout">如果需要按网站自动选择代理，请选用支持自动规则的工具。</div>
+<h2 id="security">“本地优先”意味着什么</h2>
+<p>ProxyFox 不会把配置上传到开发者的服务器。用户名和密码保存在 Chrome 本地存储中，扩展没有为它们单独加密。安装代理扩展前，请核对它申请的权限和更新来源，也要确认代理服务本身值得信任。</p>
+</article>
+<aside class="article-aside">
+<h2>本页内容</h2>
+<ol>
+<li><a href="#answer">怎么选</a></li>
+<li><a href="#choose-proxyfox">选择 ProxyFox</a></li>
+<li><a href="#choose-other">选择规则型工具</a></li>
+<li><a href="#migration">迁移</a></li>
+<li><a href="#security">本地优先</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=switchyomega-alternative-zh">查看 ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/privacy.html">隐私政策</a> · <a href="https://github.com/wzfukui/ProxyFox">源代码</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

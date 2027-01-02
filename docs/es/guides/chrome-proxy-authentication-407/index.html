@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Autenticación del proxy en Chrome y errores 407</title><meta content="Diagnostica paso a paso y de forma segura los problemas de credenciales del proxy en Chrome, las solicitudes de inicio de sesión repetidas y el error HTTP 407 Proxy Authentication Required." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-authentication-407/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-authentication-407/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-authentication-407/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-authentication-407/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Autenticación del proxy en Chrome y errores 407" property="og:title"/>
+  <meta content="Diagnostica paso a paso y de forma segura los problemas de credenciales del proxy en Chrome, las solicitudes de inicio de sesión repetidas y el error HTTP 407 Proxy Authentication Required." property="og:description"/>
+  <meta content="https://proxyfox.io/es/guides/chrome-proxy-authentication-407/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="es_ES" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Autenticación del proxy en Chrome y errores 407" name="twitter:title"/>
+  <meta content="Diagnostica paso a paso y de forma segura los problemas de credenciales del proxy en Chrome, las solicitudes de inicio de sesión repetidas y el error HTTP 407 Proxy Authentication Required." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/es/guides/chrome-proxy-authentication-407/#page",
+      "url": "https://proxyfox.io/es/guides/chrome-proxy-authentication-407/",
+      "name": "Autenticación del proxy en Chrome y errores 407",
+      "headline": "Autenticación del proxy en Chrome y errores 407",
+      "description": "Diagnostica paso a paso y de forma segura los problemas de credenciales del proxy en Chrome, las solicitudes de inicio de sesión repetidas y el error HTTP 407 Proxy Authentication Required.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/es/guides/chrome-proxy-authentication-407/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/es/guides/chrome-proxy-authentication-407/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/es/guides/chrome-proxy-authentication-407/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guías",
+          "item": "https://proxyfox.io/es/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Autenticación del proxy en Chrome y errores 407",
+          "item": "https://proxyfox.io/es/guides/chrome-proxy-authentication-407/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/es/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navegación principal" class="site-nav" data-open="false"><a href="/es/#features">Funciones</a><a aria-current="page" href="/es/#guides">Guías</a><a href="/es/product-facts/">Ficha técnica</a><a href="/es/compare/switchyomega-alternative/">Comparar</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Idioma · Español" class="language-link">ES</summary>
+<div class="languages"><a href="/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-authentication-407/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" lang="ko">한국어</a><a aria-current="page" href="/es/guides/chrome-proxy-authentication-407/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-authentication-407/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-authentication-407/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Abrir menú" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/es/">ProxyFox</a><span>/</span><a href="/es/#guides">Guías</a><span>/</span><span>Autenticación y error 407</span></div>
+<div class="article-header">
+<p class="eyebrow">Autenticación del proxy</p>
+<h1>Autenticación del proxy en Chrome y errores 407</h1>
+<p>El código HTTP 407 indica que el proxy requiere autenticación. Puede aparecer en la primera solicitud, antes de que el navegador envíe las credenciales. El problema suele estar en el protocolo, el servidor proxy, las credenciales o el método de autorización. Rara vez se debe al sitio de destino.</p>
+<div class="article-meta"><span>Publicado el 3 de octubre de 2026</span><span>Guía técnica · 6 min</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Empieza con estas tres comprobaciones</strong>
+<p>Confirma con el proveedor el protocolo, el servidor y el puerto exactos. Vuelve a escribir el usuario y la contraseña para eliminar posibles espacios ocultos. Averigua qué extensión o política controla el proxy. Si sigue apareciendo el código 407, comprueba si el proveedor usa una lista de IP autorizadas en lugar de usuario y contraseña.</p></div>
+<h2 id="meaning">Qué significa el código 407</h2>
+<p>El servidor proxy envía <code>407 Proxy Authentication Required</code>, mientras que el sitio de destino envía <code>401 Unauthorized</code>. Si se te piden las credenciales una y otra vez, lo habitual es que el proxy haya rechazado las que ya envió Chrome.</p>
+<h2 id="checklist">Sigue este orden</h2>
+<ol>
+<li><strong>Protocolo.</strong> Confirma si el servidor usa HTTP o HTTPS. Chrome no admite la autenticación con SOCKS4 ni SOCKS5.</li>
+<li><strong>Servidor.</strong> Introduce solo el nombre de host o la IP, sin <code>http://</code>, rutas ni nombre de usuario.</li>
+<li><strong>Puerto.</strong> Comprueba que no sea el puerto del panel de control, el de la API ni un puerto temporal que haya caducado.</li>
+<li><strong>Credenciales.</strong> Revisa las mayúsculas y minúsculas, los espacios al final, los prefijos del plan y los parámetros de ubicación. Algunos proveedores incluyen opciones de región o sesión en el nombre de usuario.</li>
+<li><strong>Autorización.</strong> Es posible que el usuario y la contraseña no funcionen si el proveedor exige que tu IP pública esté en una lista de IP autorizadas.</li>
+<li><strong>Conflictos.</strong> Solo una extensión puede controlar los ajustes de proxy de Chrome a la vez. Busca otras extensiones de proxy o políticas obligatorias. Si el dispositivo está administrado, consulta al administrador.</li></ol>
+<h2 id="proxyfox">Cómo gestiona ProxyFox las credenciales</h2>
+<p>ProxyFox solo facilita las credenciales si el servidor y el puerto de la solicitud de autenticación coinciden exactamente con los del perfil HTTP o HTTPS activo o en prueba. Así evita enviar la contraseña de un proxy a un servidor ajeno. Las credenciales se guardan en <code>chrome.storage.local</code> en el perfil actual de Chrome y no se suben a ningún servicio de ProxyFox.</p>
+<div class="callout"><strong>No reduzcas la seguridad del navegador para resolver un error 407.</strong>Desactivar las comprobaciones TLS, ignorar los avisos de certificados o enviar las mismas credenciales en cada solicitud no soluciona los problemas de autenticación del proxy.</div>
+<h2 id="isolate">Prueba sencilla para aislar el fallo</h2>
+<ol>
+<li>Selecciona Conexión directa y comprueba que la red funciona sin proxy.</li>
+<li>Crea un perfil nuevo solo con el servidor, el puerto y las credenciales. Deja vacía la lista de excepciones.</li>
+<li>Usa la dirección de prueba del proveedor o una dirección HTTPS de confianza.</li>
+<li>Si la solicitud desde la línea de comandos también falla, repite el ejemplo de <code>curl</code> que figura en la documentación del proveedor. Si fallan ambas pruebas, consulta primero al proveedor del proxy.</li>
+<li>Si funciona en la línea de comandos pero falla en Chrome, revisa las políticas de empresa en <code>chrome://policy</code> y comprueba si hay otras extensiones de proxy que puedan interferir.</li></ol>
+<h2 id="next">Próximos pasos</h2>
+<p>Si la autenticación funciona pero las páginas siguen sin cargar, consulta <a href="/es/guides/chrome-proxy-not-working/">El proxy de Chrome no funciona</a>. Si dudas entre HTTP y SOCKS5, lee la <a href="/es/guides/http-https-socks5-vpn/">comparativa de HTTP, HTTPS, SOCKS5 y VPN</a>.</p><a class="all-guides" href="/es/#guides">← Ver todas las guías</a>
+</article>
+<aside class="article-aside">
+<h2>En esta página</h2>
+<ol>
+<li><a href="#meaning">Qué significa el código 407</a></li>
+<li><a href="#checklist">Comprobaciones</a></li>
+<li><a href="#proxyfox">Gestión de credenciales</a></li>
+<li><a href="#isolate">Aislar el fallo</a></li>
+<li><a href="#next">Próximos pasos</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-authentication-407-es">Instalar ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/es/product-facts/">Ficha técnica</a> · <a href="/es/privacy.html">Privacidad</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

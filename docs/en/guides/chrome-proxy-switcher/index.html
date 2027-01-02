@@ -1,9 +1,174 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chrome proxy switcher guide | ProxyFox</title><meta name="description" content="Understand Direct, System, and extension-controlled proxy modes, configure HTTP, HTTPS, or SOCKS, and switch safely in Chrome."><link rel="canonical" href="https://proxyfox.io/en/guides/chrome-proxy-switcher/"><link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/guides/chrome-proxy-switcher/"><link rel="alternate" hreflang="en" href="https://proxyfox.io/en/guides/chrome-proxy-switcher/"><link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/guides/chrome-proxy-switcher/"><meta property="og:type" content="article"><meta property="og:title" content="Chrome proxy switcher guide"><meta property="og:description" content="Configure and verify a Chrome proxy from first principles."><meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../../../css/styles.css"><link rel="icon" href="../../../favicon.ico"></head><body>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="/en/"><img src="../../../images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="Main navigation" data-open="false"><a href="/en/#features">Features</a><a href="/en/#guides" aria-current="page">Guides</a><a href="/en/product-facts/">Product facts</a><a href="/en/compare/switchyomega-alternative/">Compare</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/guides/chrome-proxy-switcher/" hreflang="zh-CN">中文</a><button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header>
-<main><section class="article-hero"><div class="container"><div class="breadcrumbs"><a href="/en/">ProxyFox</a><span>/</span><a href="/en/#guides">Guides</a><span>/</span><span>Chrome proxy switcher</span></div><div class="article-header"><p class="eyebrow">Chrome proxy switcher</p><h1>Chrome proxy switching, from profile to proof</h1><p>A proxy extension does not provide a network route. It points Chrome at a proxy server you already have and trust.</p></div></div></section><div class="container article-layout"><article class="article-body">
-<h2 id="modes">Understand the three modes</h2><h3>Direct</h3><p>Chrome connects without an extension proxy. This is the clean baseline when diagnosing a proxy problem.</p><h3>System</h3><p>Chrome follows the operating-system proxy. ProxyFox does not choose the host in this mode.</p><h3>Custom profile</h3><p>ProxyFox configures Chrome with the protocol, host, port, and optional credentials you enter. It affects this Chrome environment, not OS-wide networking.</p>
-<h2 id="create">Create a first profile</h2><p>Using a client on this computer? <a href="../chrome-local-proxy/">Match the local listener on 127.0.0.1 to the Chrome profile</a> before testing. Port 7890 alone does not tell you which protocol to select.</p><ol><li>Open ProxyFox settings and choose Add Proxy.</li><li>Use a recognizable name such as “Office QA.”</li><li>Select HTTP, HTTPS, SOCKS4, or SOCKS5.</li><li>Enter the host and port. Add credentials only if required by an HTTP or HTTPS proxy. Chrome does not support SOCKS4 or SOCKS5 authentication.</li><li>Add bypass rules for local or internal targets that should connect directly.</li><li>Run the connection test, then choose Save and use to activate the profile.</li></ol><div class="callout"><strong>Do not paste a full URL into the host field.</strong>Enter only a hostname or IP. Protocol and port have separate controls.</div>
-<h2 id="verify">Verify the result</h2><p>Check the active profile shown in the popup, then visit a test endpoint you trust. The pre-save test temporarily applies the candidate settings and attempts to restore the previous settings. In the v1.4.5 candidate, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP.</p>
-<h2 id="auth">Authenticated proxies</h2><p>Credentials use <code>chrome.storage.local</code> in the current Chrome profile. ProxyFox supplies them only when the challenge host and port strictly match. Local storage is not an encrypted vault; avoid sensitive credentials in a shared OS account.</p>
-<h2 id="trouble">Troubleshooting order</h2><ol><li>Switch to Direct and confirm the base connection.</li><li>Verify protocol, host, and port.</li><li>Confirm the proxy accepts connections from your network.</li><li>Check credentials.</li><li>Check whether a bypass rule matches the target.</li><li>Have an administrator resolve HTTPS certificate warnings; do not weaken browser security.</li></ol>
-</article><aside class="article-aside"><h2>On this page</h2><ol><li><a href="#modes">Three modes</a></li><li><a href="#create">Create a profile</a></li><li><a href="#verify">Verify</a></li><li><a href="#auth">Authentication</a></li><li><a href="#trouble">Troubleshoot</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-switcher-en">Install ProxyFox</a></aside></div></main><footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/en/privacy.html">Privacy</a> · <a href="https://github.com/wzfukui/ProxyFox">Source</a></span></div></div></footer><script src="../../../js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Chrome proxy switcher guide | ProxyFox</title><meta content="Understand Direct, System, and extension-controlled proxy modes, configure HTTP, HTTPS, or SOCKS, and switch safely in Chrome." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-switcher/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-switcher/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-switcher/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-switcher/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-switcher/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-switcher/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-switcher/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-switcher/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-switcher/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-switcher/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-switcher/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-switcher/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-switcher/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-switcher/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome proxy switcher guide | ProxyFox" property="og:title"/>
+  <meta content="Understand Direct, System, and extension-controlled proxy modes, configure HTTP, HTTPS, or SOCKS, and switch safely in Chrome." property="og:description"/>
+  <meta content="https://proxyfox.io/en/guides/chrome-proxy-switcher/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="en_US" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome proxy switcher guide | ProxyFox" name="twitter:title"/>
+  <meta content="Understand Direct, System, and extension-controlled proxy modes, configure HTTP, HTTPS, or SOCKS, and switch safely in Chrome." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/en/guides/chrome-proxy-switcher/#page",
+      "url": "https://proxyfox.io/en/guides/chrome-proxy-switcher/",
+      "name": "Chrome proxy switcher guide | ProxyFox",
+      "headline": "Chrome proxy switching, from profile to proof",
+      "description": "Understand Direct, System, and extension-controlled proxy modes, configure HTTP, HTTPS, or SOCKS, and switch safely in Chrome.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/en/guides/chrome-proxy-switcher/#breadcrumb"
+      },
+      "mainEntityOfPage": "https://proxyfox.io/en/guides/chrome-proxy-switcher/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/en/guides/chrome-proxy-switcher/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://proxyfox.io/en/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome proxy switching, from profile to proof",
+          "item": "https://proxyfox.io/en/guides/chrome-proxy-switcher/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/en/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Main navigation" class="site-nav" data-open="false"><a href="/en/#features">Features</a><a aria-current="page" href="/en/#guides">Guides</a><a href="/en/product-facts/">Product facts</a><a href="/en/compare/switchyomega-alternative/">Compare</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Language · English" class="language-link">EN</summary>
+<div class="languages"><a href="/guides/chrome-proxy-switcher/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a aria-current="page" href="/en/guides/chrome-proxy-switcher/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-switcher/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-switcher/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-switcher/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-switcher/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-switcher/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-switcher/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-switcher/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-switcher/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-switcher/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-switcher/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Open menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/en/">ProxyFox</a><span>/</span><a href="/en/#guides">Guides</a><span>/</span><span>Chrome proxy switcher</span></div>
+<div class="article-header">
+<p class="eyebrow">Chrome proxy switcher</p>
+<h1>Chrome proxy switching, from profile to proof</h1>
+<p>Before you start, make sure you have a proxy you trust. ProxyFox tells Chrome how to connect to it and doesn’t supply a proxy server.</p></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<h2 id="modes">Understand the three modes</h2>
+<h3>Direct</h3>
+<p>Chrome connects without a proxy. Try this first to see if your network connection works.</p>
+<h3>System</h3>
+<p>Chrome follows the operating-system proxy. ProxyFox does not choose the host in this mode.</p>
+<h3>Custom profile</h3>
+<p>ProxyFox configures Chrome with the protocol, host, port, and optional credentials you enter. It affects this Chrome environment, not OS-wide networking.</p>
+<h2 id="create">Create your first profile</h2>
+<p>Using a client on this computer? <a href="/en/guides/chrome-local-proxy/">Match the local listener on 127.0.0.1 to the Chrome profile</a> before testing. Port 7890 alone does not tell you which protocol to select.</p>
+<ol>
+<li>Open ProxyFox settings and choose Add Proxy.</li>
+<li>Use a recognizable name such as “Office QA.”</li>
+<li>Select HTTP, HTTPS, SOCKS4, or SOCKS5.</li>
+<li>Enter the host and port. Add credentials only if required by an HTTP or HTTPS proxy. Chrome does not support SOCKS4 or SOCKS5 authentication.</li>
+<li>Add bypass rules for local or internal targets that should connect directly.</li>
+<li>Run the connection test, then choose Save and use to activate the profile.</li></ol>
+<div class="callout"><strong>Do not paste a full URL into the host field.</strong>Enter only a hostname or IP. Protocol and port have separate controls.</div>
+<h2 id="verify">Verify the result</h2>
+<p>Check the active profile shown in the popup, then visit a test endpoint you trust. The pre-save test temporarily applies the candidate settings and attempts to restore the previous settings. In the v1.4.5 candidate, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP.</p>
+<h2 id="auth">Authenticated proxies</h2>
+<p>Credentials use <code>chrome.storage.local</code> in the current Chrome profile. ProxyFox supplies them only when the challenge host and port strictly match. Local storage is not an encrypted vault; avoid sensitive credentials in a shared OS account.</p>
+<h2 id="trouble">What to check if something goes wrong</h2>
+<ol>
+<li>Switch to Direct and confirm the base connection.</li>
+<li>Verify protocol, host, and port.</li>
+<li>Confirm the proxy accepts connections from your network.</li>
+<li>Check credentials.</li>
+<li>Check whether a bypass rule matches the target.</li>
+<li>Have an administrator resolve HTTPS certificate warnings; do not weaken browser security.</li></ol>
+<a class="all-guides" href="/en/#guides">← View all guides</a>
+</article>
+<aside class="article-aside">
+<h2>On this page</h2>
+<ol>
+<li><a href="#modes">Three modes</a></li>
+<li><a href="#create">Create a profile</a></li>
+<li><a href="#verify">Verify</a></li>
+<li><a href="#auth">Authentication</a></li>
+<li><a href="#trouble">Troubleshoot</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-switcher-en">Install ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/en/privacy.html">Privacy</a> · <a href="https://github.com/wzfukui/ProxyFox">Source</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

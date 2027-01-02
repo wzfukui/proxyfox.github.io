@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ProxyFox | Pengalih proksi HTTP dan SOCKS5 untuk Chrome di komputer</title>
+<meta content="ProxyFox adalah ekstensi sumber terbuka untuk Chrome di komputer. Beralihlah di antara proksi HTTP, HTTPS, dan SOCKS milik Anda. ProxyFox bukan browser anti-blokir dan tidak menyediakan layanan proksi." name="description"/>
+<meta content="#0d2b3b" name="theme-color"/>
+<link href="/id/site.webmanifest" rel="manifest"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/images/proxyfox-logo-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/images/proxyfox-logo-128.png" rel="apple-touch-icon"/><link href="/css/styles.css" rel="stylesheet"/>
+  <link href="https://proxyfox.io/id/" rel="canonical"/>
+  <link href="https://proxyfox.io/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="x-default" rel="alternate"/>
+  <meta content="website" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="ProxyFox | Pengalih proksi HTTP dan SOCKS5 untuk Chrome di komputer" property="og:title"/>
+  <meta content="ProxyFox adalah ekstensi sumber terbuka untuk Chrome di komputer. Beralihlah di antara proksi HTTP, HTTPS, dan SOCKS milik Anda. ProxyFox bukan browser anti-blokir dan tidak menyediakan layanan proksi." property="og:description"/>
+  <meta content="https://proxyfox.io/id/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="id_ID" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="ProxyFox | Pengalih proksi HTTP dan SOCKS5 untuk Chrome di komputer" name="twitter:title"/>
+  <meta content="ProxyFox adalah ekstensi sumber terbuka untuk Chrome di komputer. Beralihlah di antara proksi HTTP, HTTPS, dan SOCKS milik Anda. ProxyFox bukan browser anti-blokir dan tidak menyediakan layanan proksi." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://proxyfox.io/id/#page",
+      "url": "https://proxyfox.io/id/",
+      "name": "ProxyFox | Pengalih proksi HTTP dan SOCKS5 untuk Chrome di komputer",
+      "headline": "Ganti proksi di Chrome versi desktop",
+      "description": "ProxyFox adalah ekstensi sumber terbuka untuk Chrome di komputer. Beralihlah di antara proksi HTTP, HTTPS, dan SOCKS milik Anda. ProxyFox bukan browser anti-blokir dan tidak menyediakan layanan proksi.",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "dateModified": "2027-01-02",
+      "mainEntity": {
+        "@id": "https://proxyfox.io/id/#extension"
+      },
+      "mentions": {
+        "@id": "https://proxyfox.io/id/#candidate"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://proxyfox.io/id/#extension",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/id/",
+      "description": "ProxyFox adalah ekstensi Manifest V3 gratis dan bersumber terbuka untuk Chrome di komputer. Gunakan ProxyFox untuk mengatur dan mengganti server proksi yang Anda kendalikan. ProxyFox tidak menjual akses proksi dan bukan VPN.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "softwareRequirements": "Chrome 114+",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ],
+      "softwareVersion": "1.4.3",
+      "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://github.com/wzfukui/ProxyFox/blob/main/LICENSE",
+      "featureList": [
+        "HTTP, HTTPS, SOCKS4, dan SOCKS5",
+        "Pengecualian global dan per profil",
+        "Tujuan dan batas waktu uji dapat diatur",
+        "Secara default, ekspor tidak menyertakan kredensial"
+      ]
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://proxyfox.io/id/#candidate",
+      "name": "Unduh ZIP kandidat rilis v1.4.5",
+      "version": "1.4.5",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
+      "description": "Chrome Web Store v1.4.3 · v1.4.5 sedang ditinjau Kandidat rilis v1.4.5 yang sedang ditinjau menambahkan 7 bahasa dan tiga contoh profil lokal yang bisa diedit saat pertama kali dipasang. Tidak ada yang aktif secara otomatis. Tinjau konflik sebelum mengimpor atau batalkan tanpa mengubah apa pun.",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "sha256": "0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proxyfox.io/id/#faq",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apakah ProxyFox menyediakan server proksi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Siapkan host, port, dan kredensial proksi dari sumber tepercaya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa ProxyFox meminta akses ke semua situs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\u003call_urls> untuk menerima permintaan autentikasi proksi di berbagai situs dan menggunakan fetch untuk mengirim permintaan lintas asal ke URL uji yang Anda tetapkan saat Anda memulai uji koneksi. Izin ini tidak digunakan untuk membaca atau mengubah halaman yang Anda kunjungi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah kredensial disinkronkan atau diunggah?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Setelan disimpan di chrome.storage.local pada profil Chrome saat ini. Penyimpanan lokal ini tidak berfungsi sebagai brankas kredensial terenkripsi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bisakah saya mengimpor setelan SwitchyOmega?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Belum. ProxyFox mengimpor data dalam format JSON sendiri yang memiliki nomor versi. File ekspor SwitchyOmega dan ZeroOmega tidak bisa langsung diimpor."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten utama</a>
+<header class="site-header">
+<div class="container header-inner"><a aria-label="Beranda ProxyFox" class="brand" href="/id/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigasi utama" class="site-nav" data-open="false"><a href="#workflow">Cara kerja</a><a href="#features">Fitur</a><a href="#guides">Panduan</a><a href="/id/product-facts/">Fakta produk</a><a href="/id/compare/switchyomega-alternative/">Bandingkan</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Bahasa · Bahasa Indonesia" class="language-link">ID</summary>
+<div class="languages"><a href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a aria-current="page" href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Buka menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<p class="eyebrow">Sumber terbuka · Data disimpan secara lokal · Manifest V3</p>
+<h1>Ganti proksi di Chrome versi desktop</h1>
+<p class="hero-lead">ProxyFox adalah ekstensi sumber terbuka untuk Chrome di komputer. Beralihlah di antara proksi HTTP, HTTPS, dan SOCKS milik Anda. ProxyFox bukan browser anti-blokir dan tidak menyediakan layanan proksi.</p>
+<p class="mobile-install">Sedang memakai ponsel? Untuk memasang ProxyFox, buka proxyfox.io/id/ di Chrome pada komputer Anda.</p>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-id">Lihat v1.4.3 di Chrome Web Store <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">Lihat kode sumber</a></div>
+<ul class="trust-strip">
+<li>Gratis dan bersumber terbuka</li>
+<li>Tanpa iklan atau analitik</li>
+<li>12 bahasa di versi kandidat</li>
+<li>Setelan lokal</li></ul></div>
+<div aria-label="Cara mengganti proksi" class="control-panel">
+<div class="panel-head"><span>Transaksi penggantian proksi</span><span class="panel-status">Diterapkan</span></div>
+<ol class="route-line">
+<li>Pilih</li>
+<li>Validasi</li>
+<li>Terapkan</li>
+<li>Konfirmasi</li></ol>
+<div class="panel-config">
+<div><strong>Kantor / QA</strong><code>HTTPS · proxy.example · 8443</code></div><span>Autentikasi cocok</span></div></div></div>
+</section>
+<section class="section" id="workflow">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Status proksi yang jelas</p>
+<h2>Ketahui apa yang berubah di setiap langkah</h2>
+<p>Dari pemilihan profil hingga konfirmasi, ProxyFox menangani setiap pergantian proksi sebagai satu transaksi. Anda bisa melihat profil yang aktif tanpa menebak arti lampu indikator.</p></div>
+<div class="workflow-grid">
+<article class="workflow-card" data-step="01 / CHOOSE">
+<h3>Pilih profil tepercaya</h3>
+<p>Pilih Koneksi langsung, Proksi sistem, atau salah satu profil HTTP, HTTPS, dan SOCKS Anda.</p>
+</article>
+<article class="workflow-card" data-step="02 / MATCH">
+<h3>Periksa tujuan autentikasi</h3>
+<p>ProxyFox hanya memberikan kredensial jika host dan port proksi cocok dengan profil HTTP atau HTTPS yang aktif atau sedang diuji.</p>
+</article>
+<article class="workflow-card" data-step="03 / APPLY">
+<h3>Terapkan perubahan sekaligus</h3>
+<p>ProxyFox menyelaraskan status ekstensi dengan setelan Chrome agar tampilan mencerminkan proksi yang digunakan.</p>
+</article>
+<article class="workflow-card" data-step="04 / RESTORE">
+<h3>Pemulihan jika terjadi kegagalan</h3>
+<p>Jika penyimpanan, penggantian, penghapusan, atau impor gagal, ProxyFox mencoba memulihkan setelan sebelumnya.</p>
+</article></div></div>
+</section>
+<section class="section section-muted">
+<div class="container product-showcase">
+<div class="product-copy">
+<p class="eyebrow">Tampilan ProxyFox</p>
+<h2>Semua yang sering Anda gunakan di satu layar</h2>
+<p>Ganti proksi dengan cepat lewat menu pop-up. Di halaman setelan, Anda bisa mengelola profil dan pengecualian, menguji koneksi, serta mengimpor dan mengekspor data tanpa akun atau dasbor daring.</p>
+<ul class="check-list">
+<li>HTTP, HTTPS, SOCKS4, dan SOCKS5</li>
+<li>Pengecualian global dan per profil</li>
+<li>Tujuan dan batas waktu uji dapat diatur</li>
+<li>Secara default, ekspor tidak menyertakan kredensial</li></ul></div>
+<figure class="product-frame">
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="Antarmuka pengelolaan profil proksi ProxyFox" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>Kandidat rilis v1.4.5 · Contoh profil saat pertama kali dipasang. Di v1.4.3 dari Chrome Web Store, tambahkan profil ini secara manual.</figcaption></figure></div>
+</section>
+<section class="section" id="features">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Untuk jaringan yang Anda kelola</p>
+<h2>Fitur untuk pengembangan dan pengujian</h2></div>
+<div class="feature-grid">
+<article class="feature-card"><span class="feature-mark">AUTH</span>
+<h3>Proksi dengan autentikasi</h3>
+<p>Kredensial proksi HTTP dan HTTPS disimpan di profil Chrome saat ini. Chrome tidak mendukung autentikasi SOCKS4 atau SOCKS5.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">UJI</span>
+<h3>Uji sebelum menyimpan</h3>
+<p>Kandidat rilis v1.4.5 melaporkan hasil penerapan setelan, akses ke tujuan, dan pemulihan secara terpisah. Uji tidak mengirim permintaan ke tujuan yang terdeteksi sebagai pengecualian, tidak mengikuti pengalihan, dan tidak memverifikasi IP keluar.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">ATURAN</span>
+<h3>Aturan pengecualian yang mudah dibaca</h3>
+<p>Gunakan domain, karakter pengganti, alamat IP, CIDR, IPv6, serta komentar di baris tersendiri atau di akhir aturan.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">JSON</span>
+<h3>Pilih data yang diekspor</h3>
+<p>Secara default, kredensial tidak disertakan. Kredensial hanya diekspor sebagai teks biasa jika Anda memilihnya secara eksplisit.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">MV3</span>
+<h3>Manifest V3</h3>
+<p>Berjalan di Chrome 114+ dengan service worker, tanpa kode yang dimuat dari server jarak jauh.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">I18N</span>
+<h3>12 bahasa di kandidat rilis</h3>
+<p>Mandarin Sederhana, Mandarin Tradisional, Inggris, Jepang, Korea, Spanyol, Portugis Brasil, Jerman, Prancis, Rusia, Vietnam, dan Indonesia.</p>
+</article></div></div>
+</section>
+<section class="section section-dark">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Batasan produk</p>
+<h2>Apa saja yang bisa dilakukan ProxyFox?</h2>
+<p>Dengan memahami batasan ProxyFox, Anda bisa menilai apakah ekstensi ini sesuai dengan kebutuhan Anda dan bagaimana pengaruhnya pada jaringan.</p></div>
+<div class="boundary-grid">
+<article class="boundary-card">
+<h3>Yang bisa dilakukan ProxyFox</h3>
+<ul>
+<li>Mengatur dan mengganti server proksi yang Anda kendalikan</li>
+<li>Menanggapi permintaan autentikasi dari proksi yang cocok</li>
+<li>Mengelola profil lokal dan aturan koneksi langsung</li>
+<li>Menguji setelan baru dan mencoba memulihkan setelan sebelumnya</li></ul>
+</article>
+<article class="boundary-card">
+<h3>Yang tidak dilakukan ProxyFox</h3>
+<ul>
+<li>Menyediakan, menjual, atau merekomendasikan server proksi</li>
+<li>Bertindak sebagai VPN atau mengubah setelan jaringan seluruh sistem operasi</li>
+<li>Melewati verifikasi sertifikat Chrome</li>
+<li>Mengganti proksi secara otomatis berdasarkan aturan (belum tersedia)</li></ul>
+</article></div></div>
+</section>
+<section class="section section-muted" id="guides">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Panduan praktis</p>
+<h2>Mulai dengan konfigurasi yang tepat</h2>
+<p>Pelajari batasan proksi Chrome meski Anda baru mengenal jaringan.</p></div>
+<div class="guide-grid">
+<article class="guide-card guide-local"><span class="guide-label">127.0.0.1</span>
+<h3>Menyiapkan proksi lokal di Chrome</h3>
+<p>Periksa protokol yang diterima aplikasi Anda di port 8080, 1080, atau 7890, termasuk port campuran Clash dan Mihomo.</p><a href="/id/guides/chrome-local-proxy/">Siapkan proksi lokal →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Panduan dasar</span>
+<h3>Panduan mengganti proksi di Chrome</h3>
+<p>Pahami mode Koneksi langsung, Proksi sistem, dan proksi yang diatur ekstensi, lalu buat profil pertama Anda.</p><a href="/id/guides/chrome-proxy-switcher/">Baca panduan →</a>
+</article>
+<article class="guide-card"><span class="guide-label">SOCKS5</span>
+<h3>Menyiapkan SOCKS5 di Chrome dan memahami batasan autentikasi</h3>
+<p>Masukkan host dan port, lalu pelajari batasan autentikasi dan pengujian di Chrome.</p><a href="/id/guides/socks5-proxy-chrome/">Baca panduan →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Aturan pengecualian</span>
+<h3>Akses situs intranet tanpa proksi</h3>
+<p>Atur koneksi langsung dengan domain, karakter pengganti, CIDR, dan komentar agar aturan mudah dipahami.</p><a href="/id/guides/proxy-bypass-list/">Baca panduan →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Pemecahan masalah</span>
+<h3>Proksi Chrome tidak berfungsi</h3>
+<p>Telusuri sumber masalah pada jaringan, tujuan koneksi, protokol, autentikasi, perutean, dan kebijakan.</p><a href="/id/guides/chrome-proxy-not-working/">Mulai diagnosis →</a>
+</article>
+<article class="guide-card"><span class="guide-label">HTTP 407</span>
+<h3>Autentikasi proksi gagal</h3>
+<p>Atasi permintaan login berulang, kredensial yang ditolak, dan masalah otorisasi berdasarkan alamat IP.</p><a href="/id/guides/chrome-proxy-authentication-407/">Baca panduan →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Panduan protokol</span>
+<h3>HTTP, SOCKS5, dan VPN</h3>
+<p>Pilih berdasarkan cakupan lalu lintas, kemampuan protokol, dan batas keamanan.</p><a href="/id/guides/http-https-socks5-vpn/">Bandingkan metode →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Fakta produk</span>
+<h3>Fitur, izin, dan data</h3>
+<p>Periksa kemampuan dan batasan ProxyFox di satu halaman lengkap dengan sumbernya.</p><a href="/id/product-facts/">Periksa fakta →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Perbandingan objektif</span>
+<h3>ProxyFox vs SwitchyOmega / ZeroOmega</h3>
+<p>Bandingkan penggantian manual, aturan otomatis, dukungan migrasi, tingkat kerumitan, dan kesesuaian dengan kebutuhan Anda.</p><a href="/id/compare/switchyomega-alternative/">Lihat perbandingan →</a>
+</article></div></div>
+</section>
+<section class="section" id="faq">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Pertanyaan umum</p>
+<h2>Sebelum memasang</h2></div>
+<div class="faq-list">
+<div class="faq-item"><button aria-controls="faq-e1" aria-expanded="false" class="faq-question" type="button">Apakah ProxyFox menyediakan server proksi?</button>
+<div class="faq-answer" hidden="" id="faq-e1">Tidak. Siapkan host, port, dan kredensial proksi dari sumber tepercaya.</div></div>
+<div class="faq-item"><button aria-controls="faq-e2" aria-expanded="false" class="faq-question" type="button">Mengapa ProxyFox meminta akses ke semua situs?</button>
+<div class="faq-answer" hidden="" id="faq-e2"><code>&lt;all_urls&gt;</code> untuk menerima permintaan autentikasi proksi di berbagai situs dan menggunakan <code>fetch</code> untuk mengirim permintaan lintas asal ke URL uji yang Anda tetapkan saat Anda memulai uji koneksi. Izin ini tidak digunakan untuk membaca atau mengubah halaman yang Anda kunjungi.</div></div>
+<div class="faq-item"><button aria-controls="faq-e3" aria-expanded="false" class="faq-question" type="button">Apakah kredensial disinkronkan atau diunggah?</button>
+<div class="faq-answer" hidden="" id="faq-e3">Tidak. Setelan disimpan di chrome.storage.local pada profil Chrome saat ini. Penyimpanan lokal ini tidak berfungsi sebagai brankas kredensial terenkripsi.</div></div>
+<div class="faq-item"><button aria-controls="faq-e4" aria-expanded="false" class="faq-question" type="button">Bisakah saya mengimpor setelan SwitchyOmega?</button>
+<div class="faq-answer" hidden="" id="faq-e4">Belum. ProxyFox mengimpor data dalam format JSON sendiri yang memiliki nomor versi. File ekspor SwitchyOmega dan ZeroOmega tidak bisa langsung diimpor.</div></div></div></div>
+</section>
+<section class="cta-band" id="download">
+<div class="container cta-grid">
+<div>
+<h2>Mulai dengan profil yang Anda percaya.</h2>
+<p class="version-status">Chrome Web Store v1.4.3 · v1.4.5 sedang ditinjau</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">Unduh ZIP kandidat rilis v1.4.5</a> · 324.775 byte · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">Kandidat rilis v1.4.5 yang sedang ditinjau menambahkan 7 bahasa dan tiga contoh profil lokal yang bisa diedit saat pertama kali dipasang. Tidak ada yang aktif secara otomatis. Tinjau konflik sebelum mengimpor atau batalkan tanpa mengubah apa pun.</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-id">Lihat v1.4.3 di Chrome Web Store ↗</a></div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="/id/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<p>Pengalih proksi Chrome sumber terbuka untuk pengembangan, pengujian, dan jaringan perusahaan.</p></div>
+<div class="footer-column">
+<h2>Produk</h2>
+<ul>
+<li><a href="#features">Fitur</a></li>
+<li><a href="#download">Pasang</a></li>
+<li><a href="/id/product-facts/">Fakta produk</a></li>
+<li><a href="/id/compare/switchyomega-alternative/">Bandingkan</a></li></ul></div>
+<div class="footer-column">
+<h2>Dukungan</h2>
+<ul>
+<li><a href="#guides">Panduan</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/issues">Laporkan masalah</a></li>
+<li><a href="mailto:support@proxyfox.io">Hubungi dukungan</a></li></ul></div>
+<div class="footer-column">
+<h2>Transparansi</h2>
+<ul>
+<li><a href="/id/privacy.html">Privasi</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox">Kode sumber</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">Lisensi MIT</a></li></ul></div></div>
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span>Tanpa akun · Tanpa iklan · Tanpa analitik</span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

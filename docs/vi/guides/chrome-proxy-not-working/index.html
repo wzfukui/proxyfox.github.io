@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Proxy không hoạt động trên Chrome? Các bước chẩn đoán</title><meta content="Khi Chrome không thể duyệt web qua proxy, IP không đổi hoặc cài đặt không được giữ lại, hãy khoanh vùng lỗi ở mạng, cấu hình, ngoại lệ, tiện ích và chính sách." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-not-working/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-not-working/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-not-working/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Proxy không hoạt động trên Chrome? Các bước chẩn đoán" property="og:title"/>
+  <meta content="Khi Chrome không thể duyệt web qua proxy, IP không đổi hoặc cài đặt không được giữ lại, hãy khoanh vùng lỗi ở mạng, cấu hình, ngoại lệ, tiện ích và chính sách." property="og:description"/>
+  <meta content="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="vi_VN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Proxy không hoạt động trên Chrome? Các bước chẩn đoán" name="twitter:title"/>
+  <meta content="Khi Chrome không thể duyệt web qua proxy, IP không đổi hoặc cài đặt không được giữ lại, hãy khoanh vùng lỗi ở mạng, cấu hình, ngoại lệ, tiện ích và chính sách." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/vi/guides/chrome-proxy-not-working/#page",
+      "url": "https://proxyfox.io/vi/guides/chrome-proxy-not-working/",
+      "name": "Proxy không hoạt động trên Chrome? Các bước chẩn đoán",
+      "headline": "Proxy không hoạt động trên Chrome? Các bước chẩn đoán",
+      "description": "Khi Chrome không thể duyệt web qua proxy, IP không đổi hoặc cài đặt không được giữ lại, hãy khoanh vùng lỗi ở mạng, cấu hình, ngoại lệ, tiện ích và chính sách.",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/vi/guides/chrome-proxy-not-working/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/vi/guides/chrome-proxy-not-working/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/vi/guides/chrome-proxy-not-working/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hướng dẫn",
+          "item": "https://proxyfox.io/vi/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Proxy không hoạt động trên Chrome? Các bước chẩn đoán",
+          "item": "https://proxyfox.io/vi/guides/chrome-proxy-not-working/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/vi/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Điều hướng chính" class="site-nav" data-open="false"><a href="/vi/#features">Tính năng</a><a aria-current="page" href="/vi/#guides">Hướng dẫn</a><a href="/vi/product-facts/">Thông tin sản phẩm</a><a href="/vi/compare/switchyomega-alternative/">So sánh</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Ngôn ngữ · Tiếng Việt" class="language-link">VI</summary>
+<div class="languages"><a href="/guides/chrome-proxy-not-working/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-not-working/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-not-working/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-not-working/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-not-working/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-not-working/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-not-working/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-not-working/" hreflang="ru" lang="ru">Русский</a><a aria-current="page" href="/vi/guides/chrome-proxy-not-working/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-not-working/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Mở trình đơn" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/vi/">ProxyFox</a><span>/</span><a href="/vi/#guides">Hướng dẫn</a><span>/</span><span>Proxy không hoạt động</span></div>
+<div class="article-header">
+<p class="eyebrow">Chẩn đoán theo triệu chứng</p>
+<h1>Proxy không hoạt động trên Chrome? Các bước chẩn đoán</h1>
+<p>“Proxy không hoạt động” có thể có nghĩa là trang tải quá thời gian chờ, IP đầu ra không đổi, xác thực thất bại hoặc cài đặt khác đang chi phối kết nối. Hãy xác định triệu chứng trước khi sửa cấu hình.</p>
+<div class="article-meta"><span>Đăng ngày 3 tháng 10 năm 2026</span><span>Hướng dẫn kỹ thuật · 7 phút</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Chẩn đoán nhanh</strong>
+<p>Trước tiên, chuyển sang Kết nối trực tiếp. Nếu vẫn không được, hãy khắc phục sự cố mạng trước. Nếu kết nối trực tiếp hoạt động nhưng proxy gặp lỗi, hãy kiểm tra giao thức, địa chỉ máy chủ, cổng và quyền truy cập. Nếu cấu hình có vẻ đang hoạt động nhưng IP đầu ra không đổi, hãy kiểm tra quy tắc ngoại lệ, chế độ Proxy hệ thống, xung đột giữa các tiện ích và chính sách doanh nghiệp.</p></div>
+<h2 id="symptom">Phân loại triệu chứng</h2>
+<table class="comparison-table"><thead>
+<tr><th>Triệu chứng</th><th>Kiểm tra trước</th></tr></thead><tbody>
+<tr><td>Trang nào cũng quá thời gian chờ</td><td>Tình trạng máy chủ, giao thức và cổng, quyền kết nối ra ngoài</td></tr>
+<tr><td>Mã 407 hoặc yêu cầu đăng nhập</td><td>Thông tin xác thực, danh sách IP được phép, địa chỉ và cổng yêu cầu xác thực</td></tr>
+<tr><td>IP đầu ra không đổi</td><td>Cấu hình đang dùng, quy tắc ngoại lệ khớp hoặc chế độ Proxy hệ thống</td></tr>
+<tr><td>Cài đặt tự trở về như cũ</td><td>Tiện ích proxy khác, chính sách doanh nghiệp của Chrome hoặc phần mềm do tổ chức quản lý</td></tr></tbody></table>
+<h2 id="layers">Sáu bước chẩn đoán</h2>
+<p>Bạn đang dùng ứng dụng proxy trên máy tính này? Trước khi kiểm tra, hãy <a href="/vi/guides/chrome-local-proxy/">đặt cấu hình trên Chrome cho khớp với cổng và giao thức ứng dụng đang dùng tại 127.0.0.1</a>. Chỉ biết số cổng 7890 thì chưa thể chọn đúng giao thức.</p>
+<ol>
+<li><strong>Kết nối mạng.</strong> Chuyển sang Kết nối trực tiếp và mở hai trang web không liên quan đến nhau. Nếu mạng đang mất kết nối, hãy dừng chỉnh cài đặt proxy.</li>
+<li><strong>Máy chủ.</strong> Sao chép lại địa chỉ và cổng từ bảng điều khiển của nhà cung cấp. Xác nhận gói dịch vụ còn hiệu lực và cho phép kết nối từ mạng hiện tại.</li>
+<li><strong>Giao thức.</strong> HTTP, HTTPS, SOCKS4 và SOCKS5 không thể dùng thay thế cho nhau. Hãy chọn đúng loại nhà cung cấp chỉ định.</li>
+<li><strong>Xác thực.</strong> Nếu gặp lỗi 407, hãy xem <a href="/vi/guides/chrome-proxy-authentication-407/">các bước kiểm tra xác thực proxy</a>.</li>
+<li><strong>Định tuyến.</strong> Kiểm tra xem địa chỉ đích có khớp với ngoại lệ chung hoặc riêng của cấu hình hay không. Dùng cấu hình thử riêng để so sánh và giữ nguyên cài đặt hiện có.</li>
+<li><strong>Quyền kiểm soát.</strong> Chỉ bật một tiện ích proxy tại <code>chrome://extensions</code> và kiểm tra các cài đặt bắt buộc tại <code>chrome://policy</code>.</li></ol>
+<h2 id="modes">Kết nối trực tiếp, Proxy hệ thống và proxy tùy chỉnh</h2>
+<p>Kết nối trực tiếp cho bạn mốc so sánh khi không dùng proxy của tiện ích. Ở chế độ Proxy hệ thống, Chrome dùng cài đặt của hệ điều hành và tiện ích không chọn máy chủ. ProxyFox chỉ đặt máy chủ khi bạn kích hoạt cấu hình HTTP, HTTPS hoặc SOCKS. Việc chọn cấu hình chưa xác nhận rằng bạn có thể kết nối đến máy chủ đó.</p>
+<h2 id="test">Dùng tính năng kiểm tra kết nối đúng cách</h2>
+<p>Trong bản v1.4.5 chờ duyệt, nếu phát hiện địa chỉ đích không đi qua proxy, tiện ích sẽ bỏ qua bước kiểm tra, không gửi yêu cầu và không thể xác minh proxy. Quá trình kiểm tra không đi theo chuyển hướng. Chỉ kết nối được đến đích thì chưa thể xác minh IP đầu ra. Khi kiểm tra, hãy xem cài đặt đã được áp dụng chưa, địa chỉ đích có phản hồi không và cài đặt trước đó đã được khôi phục chưa.</p>
+<div class="callout"><strong>Lỗi chứng chỉ chưa đủ để kết luận cài đặt proxy không có hiệu lực.</strong>Proxy hoặc cổng mạng doanh nghiệp có thể đang kiểm tra lưu lượng TLS. Hãy nhờ quản trị viên cài chứng chỉ đáng tin cậy, đừng bỏ qua cảnh báo của Chrome.</div>
+<h2 id="evidence">Thu thập thông tin trước khi yêu cầu hỗ trợ</h2>
+<ul>
+<li>Phiên bản Chrome và hệ điều hành</li>
+<li>Giao thức proxy, địa chỉ máy chủ đã che thông tin nhạy cảm và cổng</li>
+<li>Kết quả thử Kết nối trực tiếp</li>
+<li>Mã lỗi chính xác, chẳng hạn <code>ERR_PROXY_CONNECTION_FAILED</code>, <code>ERR_TUNNEL_CONNECTION_FAILED</code> hoặc 407</li>
+<li>Chính sách doanh nghiệp và các tiện ích proxy khác</li>
+<li>Bước kiểm tra bị lỗi và thời điểm xảy ra lỗi. Đừng gửi mật khẩu hoặc toàn bộ tệp cấu hình đã xuất.</li></ul>
+<p>Nếu sự cố vẫn tiếp diễn, hãy che thông tin nhạy cảm rồi gửi chi tiết lên <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a>.</p><a class="all-guides" href="/vi/#guides">← Xem tất cả hướng dẫn</a>
+</article>
+<aside class="article-aside">
+<h2>Trong trang này</h2>
+<ol>
+<li><a href="#symptom">Phân loại triệu chứng</a></li>
+<li><a href="#layers">Sáu bước</a></li>
+<li><a href="#modes">Chế độ</a></li>
+<li><a href="#test">Kiểm tra kết nối</a></li>
+<li><a href="#evidence">Thu thập thông tin</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-not-working-vi">Cài đặt ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/vi/product-facts/">Thông tin sản phẩm</a> · <a href="/vi/privacy.html">Quyền riêng tư</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

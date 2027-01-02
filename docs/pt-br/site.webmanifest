@@ -1,0 +1,22 @@
+{
+  "name": "ProxyFox",
+  "short_name": "ProxyFox",
+  "description": "O ProxyFox é uma extensão de código aberto para o Chrome no computador. Alterne entre seus próprios proxies HTTP, HTTPS e SOCKS. O ProxyFox não é um navegador para contornar bloqueios nem oferece serviço de proxy.",
+  "start_url": "/pt-br/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0d2b3b",
+  "icons": [
+    {
+      "src": "/images/proxyfox-logo-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/proxyfox-logo-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR"
+}

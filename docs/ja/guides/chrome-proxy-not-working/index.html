@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Chrome でプロキシが機能しないときの確認リスト</title><meta content="Chrome でプロキシ経由の閲覧ができない、IP が変わらない、設定を維持できない場合に、ネットワーク、プロファイル、直接接続ルール、拡張機能、ポリシーの問題を切り分けます。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-not-working/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-not-working/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-not-working/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome でプロキシが機能しないときの確認リスト" property="og:title"/>
+  <meta content="Chrome でプロキシ経由の閲覧ができない、IP が変わらない、設定を維持できない場合に、ネットワーク、プロファイル、直接接続ルール、拡張機能、ポリシーの問題を切り分けます。" property="og:description"/>
+  <meta content="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ja_JP" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome でプロキシが機能しないときの確認リスト" name="twitter:title"/>
+  <meta content="Chrome でプロキシ経由の閲覧ができない、IP が変わらない、設定を維持できない場合に、ネットワーク、プロファイル、直接接続ルール、拡張機能、ポリシーの問題を切り分けます。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ja/guides/chrome-proxy-not-working/#page",
+      "url": "https://proxyfox.io/ja/guides/chrome-proxy-not-working/",
+      "name": "Chrome でプロキシが機能しないときの確認リスト",
+      "headline": "Chrome でプロキシが機能しないときの確認リスト",
+      "description": "Chrome でプロキシ経由の閲覧ができない、IP が変わらない、設定を維持できない場合に、ネットワーク、プロファイル、直接接続ルール、拡張機能、ポリシーの問題を切り分けます。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ja/guides/chrome-proxy-not-working/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/ja/guides/chrome-proxy-not-working/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ja/guides/chrome-proxy-not-working/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ガイド",
+          "item": "https://proxyfox.io/ja/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome でプロキシが機能しないときの確認リスト",
+          "item": "https://proxyfox.io/ja/guides/chrome-proxy-not-working/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ja/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="メインナビゲーション" class="site-nav" data-open="false"><a href="/ja/#features">機能</a><a aria-current="page" href="/ja/#guides">ガイド</a><a href="/ja/product-facts/">製品仕様</a><a href="/ja/compare/switchyomega-alternative/">比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="言語 · 日本語" class="language-link">JA</summary>
+<div class="languages"><a href="/guides/chrome-proxy-not-working/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-not-working/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a aria-current="page" href="/ja/guides/chrome-proxy-not-working/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-not-working/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-not-working/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-not-working/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-not-working/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-not-working/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-not-working/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-not-working/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="メニューを開く" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ja/">ProxyFox</a><span>/</span><a href="/ja/#guides">ガイド</a><span>/</span><span>プロキシが機能しないとき</span></div>
+<div class="article-header">
+<p class="eyebrow">症状別のトラブルシューティング</p>
+<h1>Chrome でプロキシが機能しないときの確認リスト</h1>
+<p>「プロキシが機能しない」といっても、ページがタイムアウトする、出口 IP が変わらない、認証に失敗する、別の設定が優先されるなど、症状はさまざまです。設定を変更する前に症状を特定しましょう。</p>
+<div class="article-meta"><span>2026年10月3日公開</span><span>技術ガイド · 約 7 分</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>最短で原因を絞り込むには</strong>
+<p>まず直接モードに切り替えます。直接接続でも失敗する場合は、ネットワーク自体の問題を解消します。直接接続では成功してプロキシで失敗する場合は、プロトコル、ホスト、ポート、アクセス許可を確認します。プロファイルが有効に見えても出口 IP が変わらない場合は、直接接続ルール、システムプロキシ、競合する拡張機能、企業ポリシーを確認します。</p></div>
+<h2 id="symptom">症状を分類する</h2>
+<table class="comparison-table"><thead>
+<tr><th>症状</th><th>最初に確認すること</th></tr></thead><tbody>
+<tr><td>すべてのページがタイムアウトする</td><td>プロキシの稼働状況、プロトコルとポート、外部への通信可否</td></tr>
+<tr><td>407 が出る、または認証情報を求められる</td><td>認証情報、IP 許可リスト、認証先のホストとポート</td></tr>
+<tr><td>出口 IP が変わらない</td><td>使用中のプロファイル、該当する直接接続ルール、システムプロキシ</td></tr>
+<tr><td>設定が自動で元に戻る</td><td>ほかのプロキシ拡張機能、Chrome の企業ポリシー、端末管理ソフト</td></tr></tbody></table>
+<h2 id="layers">6 つの観点から診断する</h2>
+<p>このパソコンでクライアントを使っていますか？ テスト前に <a href="/ja/guides/chrome-local-proxy/">127.0.0.1 の待ち受け設定に Chrome のプロファイルを合わせてください</a>。ポートが 7890 というだけでは、選ぶべきプロトコルはわかりません。</p>
+<ol>
+<li><strong>ネットワーク自体</strong>　直接モードに切り替え、互いに無関係なサイトを 2 つ開きます。通常の接続ができなければ、プロキシ設定の変更は一旦やめましょう。</li>
+<li><strong>接続先</strong>　提供元の管理画面からホストとポートを再度コピーします。契約が有効で、現在のネットワークからの接続が許可されているか確認します。</li>
+<li><strong>プロトコル</strong>　HTTP、HTTPS、SOCKS4、SOCKS5 はそれぞれ別の方式です。提供元が指定する種類を選びます。</li>
+<li><strong>認証</strong>　407 の場合は「<a href="/ja/guides/chrome-proxy-authentication-407/">プロキシ認証の確認リスト</a>」を使います。</li>
+<li><strong>通信経路</strong>　宛先が共通・プロファイル別の直接接続ルールに該当するか確認します。既存の設定を保つため、比較には別のテスト用プロファイルを使います。</li>
+<li><strong>設定の管理元</strong>　<code>chrome://extensions</code> でプロキシ拡張機能を 1 つだけ有効にし、<code>chrome://policy</code> で強制適用されている設定を調べます。</li></ol>
+<h2 id="modes">直接モード、システムプロキシ、カスタムプロキシ</h2>
+<p>直接モードでは拡張機能のプロキシを使わず、比較の基準となる接続を確認できます。システムプロキシでは Chrome は OS の設定に従い、拡張機能は接続先を選びません。ProxyFox が接続先を設定するのは HTTP、HTTPS、SOCKS のプロファイルが有効なときだけです。プロファイルを選択しただけでは、その接続先に到達できるかはわかりません。</p>
+<h2 id="test">接続テストの正しい使い方</h2>
+<p>v1.4.5 候補版では、テスト先が直接接続の対象と判明した場合、リクエストを送らずにテストを省略します。その場合、プロキシは検証できません。リダイレクトは追跡しません。テスト先に到達しただけでは出口 IP は確認できません。テストを実行したら、設定が適用されたか、テスト先が応答したか、元の設定に戻ったかを確認します。</p>
+<div class="callout"><strong>証明書エラーだけでは、プロキシ設定の適用に失敗したとは判断できません。</strong>プロキシや企業のゲートウェイが TLS 通信を検査している場合があります。Chrome の警告を無視せず、信頼できる証明書の配布を管理者に依頼してください。</div>
+<h2 id="evidence">問い合わせ前に用意する情報</h2>
+<ul>
+<li>Chrome のバージョンと OS</li>
+<li>プロキシのプロトコル、一部を伏せたホスト、ポート</li>
+<li>直接モードで接続できるか</li>
+<li><code>ERR_PROXY_CONNECTION_FAILED</code>、<code>ERR_TUNNEL_CONNECTION_FAILED</code>、407 などの正確なエラーコード</li>
+<li>企業ポリシーとほかのプロキシ拡張機能</li>
+<li>テストが失敗した段階とタイミング。パスワードやエクスポートしたプロファイル全体は共有しないでください。</li></ul>
+<p>解決しない場合は、機密情報を伏せて <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a> に詳細を投稿してください。</p><a class="all-guides" href="/ja/#guides">← すべてのガイドを見る</a>
+</article>
+<aside class="article-aside">
+<h2>このページの内容</h2>
+<ol>
+<li><a href="#symptom">症状の分類</a></li>
+<li><a href="#layers">6 つの診断項目</a></li>
+<li><a href="#modes">接続モード</a></li>
+<li><a href="#test">接続テスト</a></li>
+<li><a href="#evidence">情報の収集</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-not-working-ja">ProxyFox をインストール</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ja/product-facts/">製品仕様</a> · <a href="/ja/privacy.html">プライバシー</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

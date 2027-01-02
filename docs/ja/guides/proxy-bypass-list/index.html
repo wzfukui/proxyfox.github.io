@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する</title>
+<meta content="ProxyFox で社内サイトを Chrome のプロキシ対象外に設定します。ホスト名、ワイルドカード、IP 範囲、IPv6、&lt;local&gt; の違いを比べ、直接接続になるリクエストを確認します。" name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/proxy-bypass-list/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/proxy-bypass-list/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/proxy-bypass-list/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する" property="og:title"/>
+  <meta content="ProxyFox で社内サイトを Chrome のプロキシ対象外に設定します。ホスト名、ワイルドカード、IP 範囲、IPv6、&lt;local&gt; の違いを比べ、直接接続になるリクエストを確認します。" property="og:description"/>
+  <meta content="https://proxyfox.io/ja/guides/proxy-bypass-list/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ja_JP" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する" name="twitter:title"/>
+  <meta content="ProxyFox で社内サイトを Chrome のプロキシ対象外に設定します。ホスト名、ワイルドカード、IP 範囲、IPv6、&lt;local&gt; の違いを比べ、直接接続になるリクエストを確認します。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ja/guides/proxy-bypass-list/#page",
+      "url": "https://proxyfox.io/ja/guides/proxy-bypass-list/",
+      "name": "Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する",
+      "headline": "Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する",
+      "description": "ProxyFox で社内サイトを Chrome のプロキシ対象外に設定します。ホスト名、ワイルドカード、IP 範囲、IPv6、\u003clocal> の違いを比べ、直接接続になるリクエストを確認します。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ja/guides/proxy-bypass-list/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/ja/guides/proxy-bypass-list/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ja/guides/proxy-bypass-list/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ガイド",
+          "item": "https://proxyfox.io/ja/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する",
+          "item": "https://proxyfox.io/ja/guides/proxy-bypass-list/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ja/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="メインナビゲーション" class="site-nav" data-open="false"><a href="/ja/#features">機能</a><a aria-current="page" href="/ja/#guides">ガイド</a><a href="/ja/product-facts/">製品仕様</a><a href="/ja/compare/switchyomega-alternative/">比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="言語 · 日本語" class="language-link">JA</summary>
+<div class="languages"><a href="/guides/proxy-bypass-list/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/proxy-bypass-list/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a aria-current="page" href="/ja/guides/proxy-bypass-list/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/proxy-bypass-list/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/proxy-bypass-list/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/proxy-bypass-list/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/proxy-bypass-list/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/proxy-bypass-list/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/proxy-bypass-list/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/proxy-bypass-list/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="メニューを開く" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ja/">ProxyFox</a><span>/</span><a href="/ja/#guides">ガイド</a><span>/</span><span>プロキシ除外リスト</span></div>
+<div class="article-header">
+<p class="eyebrow">ProxyFox ガイド</p>
+<h1>Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する</h1>
+<p>IP アドレスなら直接開ける社内サイトが、ホスト名だとプロキシ経由になりませんか？ アドレスバーのホストを確認しましょう。Chrome はホスト名を IP アドレスに解決する前にプロキシを選びます。</p>
+<div class="article-meta"><span>ProxyFox</span><span>公開日 <time datetime="2026-08-30">2026-08-30</time></span><span>更新日 <time datetime="2027-01-02">2027-01-02</time></span></div>
+</div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>1 つのサイトをプロキシの対象外にするには</strong>
+<p>ProxyFox でプロキシプロファイルを編集します。ホワイトリストに <code>wiki.example.com</code> のように正確なホスト名を 1 行で入力します。保存してプロファイルを有効にします。IP アドレスでもサイトを開く場合は、そのアドレスを別の行に追加します。</p></div>
+<h2 id="formats">直接接続になるアドレスは？</h2>
+<p>表の各行は独立した ProxyFox ルールです。一致したリクエストは宛先に直接送られます。一致しなくても、ほかのルールや Chrome の既定の動作によって直接接続になる場合があります。</p>
+<table class="comparison-table">
+<caption>ProxyFox の直接接続ルールの例</caption>
+<thead>
+<tr><th scope="col">ルール</th><th scope="col">一致する例</th><th scope="col">一致しない例</th></tr></thead>
+<tbody>
+<tr><td><code>wiki.example.com</code></td><td><code>wiki.example.com</code></td><td><code>docs.example.com</code></td></tr>
+<tr><td><code>*.example.com</code></td><td><code>example.com</code></td><td><code>example.net</code></td></tr>
+<tr><td><code>.example.com</code></td><td><code>docs.example.com</code></td><td><code>myexample.com</code></td></tr>
+<tr><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com</code></td></tr>
+<tr><td><code>10.20.30.8</code></td><td><code>10.20.30.8</code></td><td><code>10.20.30.9</code></td></tr>
+<tr><td><code>10.20.30.0/24</code></td><td><code>10.20.30.8</code></td><td><code>wiki.example.com</code></td></tr>
+<tr><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::6]</code></td></tr>
+<tr><td><code>2001:db8::/32</code></td><td><code>[2001:db8::6]</code></td><td><code>[2001:db9::6]</code></td></tr>
+<tr><td><code>&lt;local&gt;</code></td><td><code>printer</code></td><td><code>printer.example.com</code></td></tr>
+</tbody>
+</table>
+<h2 id="wildcard">ワイルドカードはルートドメインも含みますか？</h2>
+<p>ProxyFox では <code>*.example.com</code> と <code>.example.com</code> のどちらも <code>example.com</code> とそのサブドメインに一致します。<a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">ProxyFox の expandWhitelist 関数</a>が Chrome にリストを渡す前にルートドメインを追加するためです。<a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass_list">Chrome 標準の bypassList</a> では、それぞれのパターン単体ではサブドメインにしか一致しません。</p>
+<p>特定のサービスだけを除外するには、<code>https://wiki.example.com:8443</code> のようにスキームとポートを含めます。そのサービスのすべてのパスが対象になります。ルールにはパス、クエリ文字列、認証情報を含めないでください。</p>
+<h2 id="cidr">社内ホスト名が CIDR ルールに一致しないのはなぜですか？</h2>
+<p>社内 DNS で <code>wiki.example.com</code> が <code>10.20.30.8</code> に解決されるとします。<code>10.20.30.0/24</code> というルールだけでは、<code>http://10.20.30.8/</code> には一致しますが、<code>http://wiki.example.com/</code> には一致しません。Chrome は URL に直接記載された IP アドレスにのみ CIDR ルールを適用します。同じサーバーにどちらの方法でアクセスしても直接接続になるようにするには、2 行に分けて指定します。</p>
+<pre><code># 社内ドキュメント
+wiki.example.com
+10.20.30.8  # このホストのみ</code></pre>
+<p>ProxyFox はルールを解析する際、<code>#</code> で始まるコメントを無視します。IPv6 アドレスを 1 つ指定する場合は <code>[2001:db8::5]</code> のように角括弧で囲みます。範囲を指定する場合は <code>2001:db8::/32</code> のように角括弧を省きます。これらは書式例です。ご利用のネットワークで承認されたホストや範囲にのみ置き換えてください。</p>
+<h2 id="local">localhost と &lt;local&gt; の違いは？</h2>
+<p>Chrome は通常、<code>localhost</code>、<code>127.0.0.1</code>、<code>[::1]</code> などのループバック宛てには直接接続します。ローカルの開発ページではプロキシの出口 IP を確認できません。<strong>プロキシサーバー</strong>が <code>127.0.0.1:7890</code> で動作していても、Chrome が直接接続の判定に使うのは<strong>宛先の URL</strong> です。<a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium の暗黙の除外ルールと IP 範囲に関する解説</a>をご覧ください。</p>
+<p><code>&lt;local&gt;</code> は、ドットを含まず IP アドレスでもない単純なホスト名に一致します。<code>printer</code> は対象ですが、<code>printer.example.com</code> や LAN 内の IP 範囲は対象外です。プリンター 1 台だけを除外する場合は、正確な名前 <code>printer</code> を指定して対象を絞れます。</p>
+<h2 id="scope">共通ルールとプロファイル別ルールはどう組み合わされますか？</h2>
+<p>グローバルホワイトリストに <code>wiki.example.com</code>、オフィス用プロファイルに <code>build.example.com</code> を登録したとします。「グローバルホワイトリストを使用する」にチェックを入れると、オフィス用プロファイルでは両方のサイトに直接接続します。チェックを外すと、<code>build.example.com</code> のルールだけが適用されます。</p>
+<p id="limits">意図せず直接接続になる場合は、両方のリストで完全一致する名前や範囲が重なるワイルドカードを確認してください。直接接続ルールを使えば、特定の宛先を使用中のプロキシの対象外にできます。サイトごとに別のプロキシプロファイルを選ぶことはできません。</p>
+<h2 id="practice">直接接続になったかどうかを確認するには？</h2>
+<ol>
+<li><strong>宛先を 2 つ選びます。</strong>承認されたテスト環境で、直接接続する社内サイトと、プロキシを経由する別のサイトを選びます。後者がどちらのリストにも該当しないことを確認します。ログの閲覧許可があるサービスを使ってください。</li>
+<li><strong>ログを比較します。</strong>プロファイルを有効にして両方のページを開き、各サーバーが新しいリクエストを受信したことを確認します。プロキシのログには 2 番目の宛先が記録されるはずです。直接接続のサイトでは、宛先サーバーにだけ該当する記録が残るはずです。ページが開いたことやログに記録がないことだけでは経路を判断できません。</li>
+<li><strong>リダイレクトを確認します。</strong>社内サイトから別のログイン用ホストに転送される場合、Chrome はそのホストを個別に判定します。専用ルールを追加する前に、ログイン時の通信も直接接続にすべきか確認してください。</li></ol>
+<div class="callout"><strong>ストア版 v1.4.3 とリリース候補版 v1.4.5</strong>
+<p>ストア版では、直接接続でも接続テストに成功することがあります。v1.4.5 リリース候補版では「テスト設定」でテスト先を一時的に <code>http://localhost/</code> にしてみてください。Chrome の既定のルールでは、ProxyFox はプロキシ設定を変更せず、リクエストも送信せずにテストを省略するはずです。この場合、プロキシは検証できません。確認後は元のテスト URL に戻してください。</p>
+<p>候補版では、直接接続ルールの対象外の宛先をテストする際にプロファイルを一時的に適用します。リダイレクトは追跡しません。設定の適用、接続先への到達、元の設定への復元の結果を個別に表示します。どの結果からも、使用した出口 IP は特定できません。</p></div>
+<h2 id="next">関連するトラブルシューティング</h2>
+<p><a href="/ja/guides/chrome-local-proxy/">ローカルプロキシのアドレス、プロトコル、ポート</a>を確認するか、「<a href="/ja/guides/socks5-proxy-chrome/">Chrome の SOCKS5 設定と認証の制限</a>」をご覧ください。2 番目のサイトにも接続できない場合は「<a href="/ja/guides/chrome-proxy-not-working/">Chrome のプロキシ接続のトラブルシューティング</a>」、HTTP 407 の場合は「<a href="/ja/guides/chrome-proxy-authentication-407/">プロキシ認証</a>」をご確認ください。</p>
+<a class="all-guides" href="/ja/#guides">← すべてのガイドを見る</a>
+</article>
+<aside class="article-aside">
+<h2>このページの内容</h2>
+<ol>
+<li><a href="#formats">ルールの例</a></li>
+<li><a href="#wildcard">ドメインとワイルドカード</a></li>
+<li><a href="#cidr">CIDR と IPv6</a></li>
+<li><a href="#local">localhost と短いホスト名</a></li>
+<li><a href="#scope">共通・プロファイル別ルール</a></li>
+<li><a href="#practice">直接接続の確認</a></li>
+<li><a href="#next">トラブルシューティング</a></li>
+</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-ja">ProxyFox をインストール</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ja/privacy.html">プライバシー</a> · <a href="https://github.com/wzfukui/ProxyFox">ソースコード</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

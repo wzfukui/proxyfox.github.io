@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Chrome 設定 SOCKS5 代理，為什麼使用者名稱和密碼不生效？｜ProxyFox</title>
+<meta content="以本機 127.0.0.1 和連接埠 1080 為例，了解如何在 Chrome 中設定和測試 SOCKS5 代理，區分 SOCKS5 驗證限制、HTTP 407 和直連規則。" name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/socks5-proxy-chrome/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/socks5-proxy-chrome/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/socks5-proxy-chrome/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/socks5-proxy-chrome/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/socks5-proxy-chrome/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome 設定 SOCKS5 代理，為什麼使用者名稱和密碼不生效？｜ProxyFox" property="og:title"/>
+  <meta content="以本機 127.0.0.1 和連接埠 1080 為例，了解如何在 Chrome 中設定和測試 SOCKS5 代理，區分 SOCKS5 驗證限制、HTTP 407 和直連規則。" property="og:description"/>
+  <meta content="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_TW" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome 設定 SOCKS5 代理，為什麼使用者名稱和密碼不生效？｜ProxyFox" name="twitter:title"/>
+  <meta content="以本機 127.0.0.1 和連接埠 1080 為例，了解如何在 Chrome 中設定和測試 SOCKS5 代理，區分 SOCKS5 驗證限制、HTTP 407 和直連規則。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/#page",
+      "url": "https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/",
+      "name": "Chrome 設定 SOCKS5 代理，為什麼使用者名稱和密碼不生效？｜ProxyFox",
+      "headline": "Chrome 怎麼設定 SOCKS5 代理？為什麼填了使用者名稱和密碼也沒用？",
+      "description": "以本機 127.0.0.1 和連接埠 1080 為例，了解如何在 Chrome 中設定和測試 SOCKS5 代理，區分 SOCKS5 驗證限制、HTTP 407 和直連規則。",
+      "inLanguage": "zh-TW",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/zh-tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用指南",
+          "item": "https://proxyfox.io/zh-tw/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome 怎麼設定 SOCKS5 代理？為什麼填了使用者名稱和密碼也沒用？",
+          "item": "https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/zh-tw/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主要導覽" class="site-nav" data-open="false"><a href="/zh-tw/#features">功能</a><a aria-current="page" href="/zh-tw/#guides">使用指南</a><a href="/zh-tw/product-facts/">產品說明</a><a href="/zh-tw/compare/switchyomega-alternative/">工具比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="語言 · 繁體中文" class="language-link">繁體中文</summary>
+<div class="languages"><a href="/guides/socks5-proxy-chrome/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/socks5-proxy-chrome/" hreflang="en" lang="en">English</a><a aria-current="page" href="/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/socks5-proxy-chrome/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/socks5-proxy-chrome/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/socks5-proxy-chrome/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/socks5-proxy-chrome/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/socks5-proxy-chrome/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/socks5-proxy-chrome/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/socks5-proxy-chrome/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/socks5-proxy-chrome/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="開啟選單" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/zh-tw/">ProxyFox</a><span>/</span><a href="/zh-tw/#guides">使用指南</a><span>/</span><span>SOCKS5</span></div>
+<div class="article-header">
+<p class="eyebrow">SOCKS5 / Chrome</p>
+<h1>Chrome 怎麼設定 SOCKS5 代理？為什麼填了使用者名稱和密碼也沒用？</h1>
+<p>Chrome 支援 SOCKS5 代理，但不支援 SOCKS5 的使用者名稱和密碼驗證。設定前，請先確認 Chrome 要連線的連接埠是否要求登入。</p>
+<div class="article-meta"><span>ProxyFox</span><span>更新於 2027-01-02</span><span>技術指南 · 約 4 分鐘</span></div>
+</div>
+</div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>先弄清楚誰在要求登入</strong>
+<p>本機代理軟體可能需要你登入帳號，但它提供給 Chrome 的本機 SOCKS5 連接埠可能無須認證。這時只需填寫本機位址和連接埠。若伺服器要求 Chrome 在建立 SOCKS5 連線時提交使用者名稱和密碼，即使密碼正確也無法連線。</p></div>
+<h2 id="prepare">準備好位址、連接埠和通訊協定</h2>
+<p>ProxyFox 負責切換 Chrome 使用的代理，不提供 SOCKS5 伺服器。請先檢視本機軟體顯示的通訊協定和連接埠，或向網路管理員確認。<code>127.0.0.1</code> 指目前電腦，只有本機軟體已在相應連接埠提供代理服務時才可使用。</p>
+<p>例如，軟體顯示 <code>SOCKS5 127.0.0.1:1080</code> 時，請拆開填寫下面幾個欄位。如果顯示的連接埠不同，以實際值為準。其他常見連接埠可參考<a href="/zh-tw/guides/chrome-local-proxy/">本機代理設定指南</a>。</p>
+<table class="comparison-table">
+<thead>
+<tr><th scope="col">ProxyFox 欄位</th><th scope="col">填寫範例</th></tr></thead>
+<tbody>
+<tr><th scope="row">代理類型</th><td>SOCKS5</td></tr>
+<tr><th scope="row">代理主機/IP</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">代理連接埠</th><td><code>1080</code></td></tr>
+<tr><th scope="row">使用者名稱和密碼</th><td>兩項都留空。</td></tr>
+</tbody>
+</table>
+<h2 id="configure">在 Chrome 中新增設定</h2>
+<ol>
+<li>開啟 ProxyFox，點選<strong>管理代理設定</strong>，再點選<strong>新增代理</strong>，填寫便於辨識的設定名稱。</li>
+<li>選擇 <strong>SOCKS5</strong>。主機欄位只填網域或 IP，省略 <code>socks5://</code> 和連接埠。連接埠單獨填寫。</li>
+<li>檢查目前代理的直連規則。若已勾選<strong>使用全局白名單</strong>，符合全局規則的要求也會直連。</li>
+<li>依照下方說明測試連線。點選<strong>儲存</strong>可留待日後使用，點選<strong>儲存並使用</strong>則會立即切換。</li>
+</ol>
+<div class="callout"><strong>請先核對版本</strong>在 Chrome 商店版 v1.4.3 選擇 SOCKS 後，仍會看到認證欄位，請保持空白。v1.4.5 候選版已停用 SOCKS4 和 SOCKS5 的認證欄位。首次安裝候選版時會提供本機 SOCKS5 1080 範例，不會自動啟用。</div>
+<h2 id="auth">為什麼 SOCKS5 使用者名稱和密碼不生效？</h2>
+<p>SOCKS5 通訊協定本身允許驗證，但 Chrome 不支援 SOCKS5 或 SOCKS4 代理驗證。各通訊協定的支援範圍可參閱 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 官方代理文件</a>。</p>
+<p>如果代理伺服器要求密碼，請向服務供應商或管理員確認是否提供支援驗證的 HTTP 或 HTTPS 代理，再依實際的通訊協定和連接埠設定。只更改下拉式選單中的通訊協定，無法讓 SOCKS5 專用連接埠接受 HTTP 代理要求。</p>
+<h2 id="verify">如何判斷連線測試結果？</h2>
+<p>開啟<strong>測試設定</strong>，選擇你信任、能直接回傳 200 或 204 等成功狀態碼的 HTTPS 網址。請避開登入頁面、會重新導向的連結和符合直連規則的網址。點選<strong>測試連線</strong>會暫時變更目前 Chrome 個人資料的代理設定，可能影響其他分頁。請避開正在進行重要操作的時段。</p>
+<p>在 v1.4.3 中，即使測試成功，也可能是直連。v1.4.5 候選版若發現目標符合直連規則，就會略過測試，不送出要求，因此無法驗證代理。測試不會跟隨重新導向。執行測試後，請分別查看三項結果。</p>
+<ul>
+<li><strong>已套用設定</strong>表示 Chrome 已接受暫時的代理設定。</li>
+<li><strong>可連線至目標</strong>表示測試網址傳回成功的 HTTP 回應。單憑這項結果無法確認出口 IP。</li>
+<li><strong>已還原原有設定</strong>表示已復原暫時的變更。若顯示「無法還原原有設定」或「設定已由外部變更」，請先核對目前的設定再繼續。</li>
+</ul>
+<h2 id="troubleshoot">依狀況排解</h2>
+<h3>遇到 HTTP 407</h3>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/407">HTTP 407</a> 表示 HTTP 代理要求驗證。SOCKS5 有獨立的驗證協商機制。請先確認目前啟用哪個代理，以及連線過程是否經過其他 HTTP 代理，再參閱 <a href="/zh-tw/guides/chrome-proxy-authentication-407/">407 驗證疑難排解指南</a>。</p>
+<h3>所有網站都打不開，還是只有部分網站沒經過代理？</h3>
+<p>如果全部失敗，請先確認本機軟體正在執行、連接埠支援 SOCKS5，且允許不需 SOCKS 驗證的連線。如果只有部分網站的情況不同，請確認目標網域是否符合<a href="/zh-tw/guides/proxy-bypass-list/">全局或代理專用的直連規則</a>。如果設定反覆變更，請繼續閱讀 <a href="/zh-tw/guides/chrome-proxy-not-working/">Chrome 代理未生效的排解方式</a>。</p>
+<h2 id="faq">常見問題</h2>
+<h3 id="dns">目標網域由誰解析？</h3>
+<p>Chrome 透過 SOCKS5 送出的要求，會由代理解析目標網域。直連要求和電腦上其他應用程式的 DNS 行為需要分別確認。</p>
+<h3>測試後，Chrome 會繼續使用這組 SOCKS5 設定嗎？</h3>
+<p>測試結束時，擴充功能會嘗試還原先前的設定。如果想繼續使用這組設定，請手動啟用，並在彈出視窗中確認目前使用的代理。用完後，再切回先前的設定。</p>
+<a class="all-guides" href="/zh-tw/#guides">← 檢視全部指南</a>
+</article>
+<aside class="article-aside">
+<h2>本頁內容</h2>
+<ol>
+<li><a href="#prepare">位址與連接埠</a></li>
+<li><a href="#configure">新增設定</a></li>
+<li><a href="#auth">驗證限制</a></li>
+<li><a href="#verify">測試結果</a></li>
+<li><a href="#troubleshoot">疑難排解</a></li>
+<li><a href="#faq">常見問題</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=socks5-proxy-chrome-zh-tw">安裝 ProxyFox</a></aside>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/zh-tw/privacy.html">隱私權政策</a> · <a href="https://github.com/wzfukui/ProxyFox">原始碼</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

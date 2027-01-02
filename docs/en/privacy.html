@@ -1,11 +1,154 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy | ProxyFox</title><meta name="description" content="ProxyFox privacy policy: profiles and credentials stay local, with no accounts, advertising, analytics, telemetry, or profiling."><link rel="canonical" href="https://proxyfox.io/en/privacy.html"><link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/privacy.html"><link rel="alternate" hreflang="en" href="https://proxyfox.io/en/privacy.html"><link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/privacy.html"><meta property="og:type" content="article"><meta property="og:title" content="Privacy policy | ProxyFox"><meta property="og:url" content="https://proxyfox.io/en/privacy.html"><meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d2b3b"><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../css/styles.css"></head><body>
-<a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/en/"><img src="../images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="Main navigation" data-open="false"><a href="/en/#features">Features</a><a href="/en/#guides">Guides</a><a href="/en/product-facts/">Product facts</a><a href="/en/compare/switchyomega-alternative/">Compare</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/privacy.html" hreflang="zh-CN">中文</a><button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header>
-<main id="main"><section class="article-hero"><div class="container"><div class="breadcrumbs"><a href="/en/">ProxyFox</a><span>/</span><span>Privacy</span></div><div class="article-header"><p class="eyebrow">Effective 2027-01-01</p><h1>Privacy policy</h1><p>ProxyFox has no accounts, does not collect browsing history, and does not send proxy profiles to the developer.</p></div></div></section><div class="container article-layout"><article class="article-body">
-<h2 id="summary">The short version</h2><ul><li>Profiles, bypass rules, preferences, and optional credentials stay in <code>chrome.storage.local</code> in the current Chrome profile.</li><li>ProxyFox has no developer backend and contains no advertising, analytics, telemetry, or profiling service.</li><li>Local storage is not an encrypted credential vault. Someone with access to the operating-system account or Chrome profile may be able to read it.</li><li>Exports exclude usernames and passwords by default; plaintext credentials are included only after explicit opt-in.</li></ul>
-<h2 id="data">Data handled locally</h2><p>The extension stores values you enter: profile names, protocols, hosts, ports, credentials, global and per-profile bypass rules, interface language, reload preference, and connection-test settings. Chrome removes extension-local storage when the extension is uninstalled.</p>
-<h2 id="network">Network behavior</h2><p>When you activate a profile, Chrome routes browser traffic through the proxy you selected. You provide and control that proxy; use only a provider you trust. When you start a test, ProxyFox temporarily applies the candidate settings, requests the test URL you configured and attempts to restore the previous settings. In the v1.4.5 candidate, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP. The proxy and test endpoint may observe ordinary network information; ProxyFox does not receive the request.</p><p>Chrome does not support SOCKS4 or SOCKS5 authentication. HTTP and HTTPS proxy credentials are supplied only when Chrome's proxy authentication challenge strictly matches the host and port of the active or candidate profile.</p>
-<h2 id="permissions">Why permissions are needed</h2><ul><li><code>proxy</code>: configure and switch Chrome proxy settings.</li><li><code>storage</code>: store profiles locally.</li><li><code>webRequest</code> and <code>webRequestAuthProvider</code>: answer matching proxy authentication challenges.</li><li><code>&lt;all_urls&gt;</code>: Receive proxy authentication events across sites and use <code>fetch</code> for a cross-origin request to your configured test URL when you start a connection test. This permission is not used to read or modify the pages you visit.</li></ul>
-<h2 id="website">This website</h2><p>proxyfox.io is a static site with no analytics, advertising, or profiling scripts. Store links use fixed UTM tags for the referring site, channel, page topic and language. They contain no user identifiers or browser settings. If you follow a link to the Chrome Web Store, GitHub, or email, that destination applies its own privacy policy.</p>
-<h2 id="contact">Contact and changes</h2><p>Send privacy questions to <a href="mailto:support@proxyfox.io">support@proxyfox.io</a> or open a <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub issue</a>. Material changes will update the effective date on this page.</p>
-</article><aside class="article-aside"><h2>On this page</h2><ol><li><a href="#summary">Summary</a></li><li><a href="#data">Local data</a></li><li><a href="#network">Network behavior</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#website">Website</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=privacy-en">View store listing</a></aside></div></main>
-<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="https://github.com/wzfukui/ProxyFox">Source</a> · <a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">MIT License</a></span></div></div></footer><script src="../js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Privacy policy | ProxyFox</title><meta content="Learn what ProxyFox stores in your Chrome profile, when it sends requests and why it needs each permission." name="description"/><meta content="#0d2b3b" name="theme-color"/><link href="/favicon.ico" rel="icon"/><link href="/css/styles.css" rel="stylesheet"/>
+  <link href="https://proxyfox.io/en/privacy.html" rel="canonical"/>
+  <link href="https://proxyfox.io/privacy.html" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/privacy.html" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/privacy.html" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/privacy.html" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/privacy.html" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/privacy.html" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/privacy.html" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/privacy.html" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/privacy.html" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/privacy.html" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/privacy.html" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/privacy.html" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/privacy.html" hreflang="x-default" rel="alternate"/>
+  <meta content="website" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Privacy policy | ProxyFox" property="og:title"/>
+  <meta content="Learn what ProxyFox stores in your Chrome profile, when it sends requests and why it needs each permission." property="og:description"/>
+  <meta content="https://proxyfox.io/en/privacy.html" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="en_US" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Privacy policy | ProxyFox" name="twitter:title"/>
+  <meta content="Learn what ProxyFox stores in your Chrome profile, when it sends requests and why it needs each permission." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://proxyfox.io/en/privacy.html#page",
+      "url": "https://proxyfox.io/en/privacy.html",
+      "name": "Privacy policy | ProxyFox",
+      "headline": "Privacy policy",
+      "description": "Learn what ProxyFox stores in your Chrome profile, when it sends requests and why it needs each permission.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/en/privacy.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/en/privacy.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy policy",
+          "item": "https://proxyfox.io/en/privacy.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/en/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Main navigation" class="site-nav" data-open="false"><a href="/en/#features">Features</a><a href="/en/#guides">Guides</a><a href="/en/product-facts/">Product facts</a><a href="/en/compare/switchyomega-alternative/">Compare</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Language · English" class="language-link">EN</summary>
+<div class="languages"><a href="/privacy.html" hreflang="zh-CN" lang="zh-CN">简体中文</a><a aria-current="page" href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a><a href="/ko/privacy.html" hreflang="ko" lang="ko">한국어</a><a href="/es/privacy.html" hreflang="es" lang="es">Español</a><a href="/pt-br/privacy.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/privacy.html" hreflang="de" lang="de">Deutsch</a><a href="/fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="/ru/privacy.html" hreflang="ru" lang="ru">Русский</a><a href="/vi/privacy.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/privacy.html" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Open menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/en/">ProxyFox</a><span>/</span><span>Privacy</span></div>
+<div class="article-header">
+<p class="eyebrow">Effective 2027-01-01</p>
+<h1>Privacy policy</h1>
+<p>ProxyFox has no accounts, does not collect browsing history, and does not send proxy profiles to the developer.</p></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<h2 id="summary">The short version</h2>
+<ul>
+<li>Profiles, bypass rules, preferences, and optional credentials stay in <code>chrome.storage.local</code> in the current Chrome profile.</li>
+<li>ProxyFox runs without a developer-operated backend. It includes no ads, analytics, telemetry or user profiling.</li>
+<li>Local storage is not an encrypted credential vault. Someone with access to the operating-system account or Chrome profile may be able to read it.</li>
+<li>Exports omit usernames and passwords by default. If you choose to include them, they appear in plain text.</li></ul>
+<h2 id="data">Data handled locally</h2>
+<p>The extension stores values you enter: profile names, protocols, hosts, ports, credentials, global and per-profile bypass rules, interface language, reload preference, and connection-test settings. Chrome removes extension-local storage when the extension is uninstalled.</p>
+<h2 id="network">Network behavior</h2>
+<p>When you activate a profile, Chrome routes browser traffic through the proxy you selected. You provide and control that proxy; use only a provider you trust. When you start a test, ProxyFox temporarily applies the candidate settings, requests the test URL you configured and attempts to restore the previous settings. In the v1.4.5 candidate, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP. The proxy and test endpoint may observe ordinary network information; ProxyFox does not receive the request.</p>
+<p>Chrome does not support SOCKS4 or SOCKS5 authentication. HTTP and HTTPS proxy credentials are supplied only when Chrome's proxy authentication challenge strictly matches the host and port of the active or candidate profile.</p>
+<h2 id="permissions">Why permissions are needed</h2>
+<ul>
+<li><code>proxy</code>: configure and switch Chrome proxy settings.</li>
+<li><code>storage</code>: store profiles locally.</li>
+<li><code>webRequest</code> and <code>webRequestAuthProvider</code>: answer matching proxy authentication challenges.</li>
+<li><code>&lt;all_urls&gt;</code> lets ProxyFox receive proxy authentication events across sites and use <code>fetch</code> to contact your chosen test URL across origins when you start a connection test. ProxyFox does not use this permission to read or change the pages you visit.</li></ul>
+<h2 id="website">This website</h2>
+<p>proxyfox.io is a static site with no analytics, advertising, or profiling scripts. Store links use fixed UTM tags for the referring site, channel, page topic and language. They contain no user identifiers or browser settings. If you follow a link to the Chrome Web Store, GitHub, or email, that destination applies its own privacy policy.</p>
+<h2 id="contact">Contact and changes</h2>
+<p>Send privacy questions to <a href="mailto:support@proxyfox.io">support@proxyfox.io</a> or open a <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub issue</a>. Material changes will update the effective date on this page.</p>
+</article>
+<aside class="article-aside">
+<h2>On this page</h2>
+<ol>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#data">Local data</a></li>
+<li><a href="#network">Network behavior</a></li>
+<li><a href="#permissions">Permissions</a></li>
+<li><a href="#website">Website</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=privacy-en">View store listing</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="https://github.com/wzfukui/ProxyFox">Source</a> · <a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">MIT License</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

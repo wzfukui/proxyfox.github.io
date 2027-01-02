@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Chrome에서 프록시가 작동하지 않나요? 진단 체크리스트</title><meta content="Chrome에서 프록시로 접속할 수 없거나 IP가 바뀌지 않거나 설정이 유지되지 않을 때 네트워크, 프로필, 직접 연결 규칙, 확장 프로그램, 정책을 차례로 점검하세요." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-not-working/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-not-working/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-not-working/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome에서 프록시가 작동하지 않나요? 진단 체크리스트" property="og:title"/>
+  <meta content="Chrome에서 프록시로 접속할 수 없거나 IP가 바뀌지 않거나 설정이 유지되지 않을 때 네트워크, 프로필, 직접 연결 규칙, 확장 프로그램, 정책을 차례로 점검하세요." property="og:description"/>
+  <meta content="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ko_KR" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome에서 프록시가 작동하지 않나요? 진단 체크리스트" name="twitter:title"/>
+  <meta content="Chrome에서 프록시로 접속할 수 없거나 IP가 바뀌지 않거나 설정이 유지되지 않을 때 네트워크, 프로필, 직접 연결 규칙, 확장 프로그램, 정책을 차례로 점검하세요." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ko/guides/chrome-proxy-not-working/#page",
+      "url": "https://proxyfox.io/ko/guides/chrome-proxy-not-working/",
+      "name": "Chrome에서 프록시가 작동하지 않나요? 진단 체크리스트",
+      "headline": "Chrome에서 프록시가 작동하지 않나요? 진단 체크리스트",
+      "description": "Chrome에서 프록시로 접속할 수 없거나 IP가 바뀌지 않거나 설정이 유지되지 않을 때 네트워크, 프로필, 직접 연결 규칙, 확장 프로그램, 정책을 차례로 점검하세요.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ko/guides/chrome-proxy-not-working/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/ko/guides/chrome-proxy-not-working/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ko/guides/chrome-proxy-not-working/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://proxyfox.io/ko/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome에서 프록시가 작동하지 않나요? 진단 체크리스트",
+          "item": "https://proxyfox.io/ko/guides/chrome-proxy-not-working/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ko/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="주 메뉴" class="site-nav" data-open="false"><a href="/ko/#features">기능</a><a aria-current="page" href="/ko/#guides">가이드</a><a href="/ko/product-facts/">제품 정보</a><a href="/ko/compare/switchyomega-alternative/">비교</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="언어 · 한국어" class="language-link">KO</summary>
+<div class="languages"><a href="/guides/chrome-proxy-not-working/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-not-working/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-not-working/" hreflang="ja" lang="ja">日本語</a><a aria-current="page" href="/ko/guides/chrome-proxy-not-working/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-not-working/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-not-working/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-not-working/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-not-working/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-not-working/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-not-working/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="메뉴 열기" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ko/">ProxyFox</a><span>/</span><a href="/ko/#guides">가이드</a><span>/</span><span>프록시 작동 오류</span></div>
+<div class="article-header">
+<p class="eyebrow">증상별 문제 해결</p>
+<h1>Chrome에서 프록시가 작동하지 않나요? 진단 체크리스트</h1>
+<p>프록시가 작동하지 않는다는 말은 페이지 로딩 시간이 초과되거나, 출구 IP가 그대로이거나, 인증에 실패하거나, 다른 설정이 우선 적용된다는 뜻일 수 있습니다. 설정을 바꾸기 전에 증상부터 파악하세요.</p>
+<div class="article-meta"><span>2026년 10월 3일 게시</span><span>기술 가이드 · 7분</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>빠른 진단</strong>
+<p>먼저 직접 모드로 전환하세요. 직접 연결도 실패하면 기본 네트워크 문제부터 해결하세요. 직접 연결은 되지만 프록시 연결이 실패하면 프로토콜, 호스트, 포트, 접근 권한을 확인하세요. 프로필이 활성 상태인데도 출구 IP가 바뀌지 않으면 직접 연결 규칙, 시스템 프록시 모드, 다른 확장 프로그램과의 충돌, 기업 정책을 점검하세요.</p></div>
+<h2 id="symptom">증상 구분하기</h2>
+<table class="comparison-table"><thead>
+<tr><th>증상</th><th>먼저 확인할 사항</th></tr></thead><tbody>
+<tr><td>모든 페이지에서 시간 초과 발생</td><td>프록시 서버 가용성, 프로토콜과 포트, 외부 네트워크 접근 가능 여부</td></tr>
+<tr><td>407 오류 또는 인증 정보 입력 창</td><td>인증 정보, IP 허용 목록, 인증 대상 호스트와 포트</td></tr>
+<tr><td>출구 IP가 바뀌지 않음</td><td>활성 프로필, 일치하는 직접 연결 규칙, 시스템 프록시 모드</td></tr>
+<tr><td>설정이 자동으로 되돌아감</td><td>다른 프록시 확장 프로그램, Chrome 기업 정책 또는 기기 관리 소프트웨어</td></tr></tbody></table>
+<h2 id="layers">진단 6단계</h2>
+<p>이 컴퓨터에서 클라이언트를 실행 중인가요? 테스트 전에 <a href="/ko/guides/chrome-local-proxy/">127.0.0.1의 로컬 리스너에 맞춰 Chrome의 프록시 프로필을 설정하세요</a>. 7890이라는 포트 번호만으로는 어떤 프로토콜을 선택할지 알 수 없습니다.</p>
+<ol>
+<li><strong>기본 네트워크</strong> 직접 모드로 전환하고 서로 관련 없는 사이트 두 곳을 여세요. 기본 연결이 끊어진 상태라면 프록시 설정을 계속 바꾸지 마세요.</li>
+<li><strong>연결 대상</strong> 제공업체 대시보드에서 호스트와 포트를 다시 복사하세요. 요금제가 유효하고 현재 네트워크에서 접속할 수 있는지 확인하세요.</li>
+<li><strong>프로토콜</strong> HTTP, HTTPS, SOCKS4, SOCKS5는 서로 바꿔 쓸 수 없습니다. 제공업체가 지정한 유형을 선택하세요.</li>
+<li><strong>인증</strong> 407 오류가 발생하면 <a href="/ko/guides/chrome-proxy-authentication-407/">프록시 인증 체크리스트</a>를 확인하세요.</li>
+<li><strong>라우팅</strong> 대상에 적용되는 공통 및 프로필별 직접 연결 규칙을 확인하세요. 기존 설정을 유지하면서 비교하려면 테스트 프로필을 따로 만드세요.</li>
+<li><strong>설정 제어</strong> <code>chrome://extensions</code>에서 프록시 확장 프로그램을 하나만 켜 두고 <code>chrome://policy</code>에서 강제 적용된 설정을 확인하세요.</li></ol>
+<h2 id="modes">직접 모드, 시스템 프록시, 사용자 지정 프록시</h2>
+<p>직접 모드는 확장 프로그램의 프록시를 사용하지 않아 비교 기준으로 삼을 수 있습니다. 시스템 프록시 모드에서는 Chrome이 운영체제 설정을 따르므로 확장 프로그램이 연결 대상을 선택하지 않습니다. ProxyFox는 HTTP, HTTPS, SOCKS 프로필이 활성화된 경우에만 연결 대상을 지정합니다. 프로필을 선택했다고 해서 해당 서버에 연결할 수 있다는 뜻은 아닙니다.</p>
+<h2 id="test">연결 테스트 올바르게 사용하기</h2>
+<p>v1.4.5 출시 후보 버전에서는 대상이 직접 연결되는 것으로 감지되면 요청을 보내지 않고 테스트를 건너뜁니다. 이 경우 프록시를 검증할 수 없습니다. 테스트는 리디렉션을 따르지 않으며 대상에 연결됐다는 사실만으로는 출구 IP를 확인할 수 없습니다. 테스트를 실행할 때 설정이 적용됐는지, 대상이 응답했는지, 이전 설정이 복원됐는지 각각 확인하세요.</p>
+<div class="callout"><strong>인증서 오류가 발생해도 프록시 설정 적용에 실패했다고 단정할 수 없습니다.</strong>프록시나 기업 게이트웨이에서 TLS 트래픽을 검사하고 있을 수 있습니다. Chrome 경고를 무시하지 말고 관리자에게 신뢰할 수 있는 인증서 배포를 요청하세요.</div>
+<h2 id="evidence">도움을 요청하기 전에 수집할 정보</h2>
+<ul>
+<li>Chrome 버전과 운영체제</li>
+<li>프록시 프로토콜, 민감한 부분을 가린 호스트, 포트</li>
+<li>직접 모드에서 연결되는지 여부</li>
+<li><code>ERR_PROXY_CONNECTION_FAILED</code>, <code>ERR_TUNNEL_CONNECTION_FAILED</code>, 407 등 정확한 오류 코드</li>
+<li>기업 정책과 다른 프록시 확장 프로그램</li>
+<li>테스트 실패 단계와 발생 시점. 비밀번호나 내보낸 프로필 전체를 공유하지 마세요.</li></ul>
+<p>문제가 계속되면 민감한 정보를 가리고 <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a>에 등록하세요.</p><a class="all-guides" href="/ko/#guides">← 모든 가이드 보기</a>
+</article>
+<aside class="article-aside">
+<h2>이 페이지의 목차</h2>
+<ol>
+<li><a href="#symptom">증상 구분</a></li>
+<li><a href="#layers">진단 6단계</a></li>
+<li><a href="#modes">연결 모드</a></li>
+<li><a href="#test">연결 테스트</a></li>
+<li><a href="#evidence">진단 정보 수집</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-not-working-ko">ProxyFox 설치</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ko/product-facts/">제품 정보</a> · <a href="/ko/privacy.html">개인정보 처리방침</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

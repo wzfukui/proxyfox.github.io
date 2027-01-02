@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Configurer un proxy local sur 127.0.0.1 dans Chrome</title><meta content="Choisissez HTTP ou SOCKS5 pour les ports 8080, 1080 et 7890 dans Chrome sur ordinateur. Vérifiez les ports mixtes de Clash ou de Mihomo et assurez-vous que les requêtes atteignent votre proxy local." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-local-proxy/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-local-proxy/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-local-proxy/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-local-proxy/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-local-proxy/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-local-proxy/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-local-proxy/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-local-proxy/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-local-proxy/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-local-proxy/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Configurer un proxy local sur 127.0.0.1 dans Chrome" property="og:title"/>
+  <meta content="Choisissez HTTP ou SOCKS5 pour les ports 8080, 1080 et 7890 dans Chrome sur ordinateur. Vérifiez les ports mixtes de Clash ou de Mihomo et assurez-vous que les requêtes atteignent votre proxy local." property="og:description"/>
+  <meta content="https://proxyfox.io/fr/guides/chrome-local-proxy/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="fr_FR" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Configurer un proxy local sur 127.0.0.1 dans Chrome" name="twitter:title"/>
+  <meta content="Choisissez HTTP ou SOCKS5 pour les ports 8080, 1080 et 7890 dans Chrome sur ordinateur. Vérifiez les ports mixtes de Clash ou de Mihomo et assurez-vous que les requêtes atteignent votre proxy local." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/fr/guides/chrome-local-proxy/#page",
+      "url": "https://proxyfox.io/fr/guides/chrome-local-proxy/",
+      "name": "Configurer un proxy local sur 127.0.0.1 dans Chrome",
+      "headline": "Configurer un proxy local sur 127.0.0.1 dans Chrome",
+      "description": "Choisissez HTTP ou SOCKS5 pour les ports 8080, 1080 et 7890 dans Chrome sur ordinateur. Vérifiez les ports mixtes de Clash ou de Mihomo et assurez-vous que les requêtes atteignent votre proxy local.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/fr/guides/chrome-local-proxy/#breadcrumb"
+      },
+      "datePublished": "2027-01-01",
+      "mainEntityOfPage": "https://proxyfox.io/fr/guides/chrome-local-proxy/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/fr/guides/chrome-local-proxy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://proxyfox.io/fr/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Configurer un proxy local sur 127.0.0.1 dans Chrome",
+          "item": "https://proxyfox.io/fr/guides/chrome-local-proxy/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/fr/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigation principale" class="site-nav" data-open="false"><a href="/fr/#features">Fonctionnalités</a><a aria-current="page" href="/fr/#guides">Guides</a><a href="/fr/product-facts/">Fiche technique</a><a href="/fr/compare/switchyomega-alternative/">Comparer</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Langue · Français" class="language-link">FR</summary>
+<div class="languages"><a href="/guides/chrome-local-proxy/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-local-proxy/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-local-proxy/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-local-proxy/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-local-proxy/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-local-proxy/" hreflang="de" lang="de">Deutsch</a><a aria-current="page" href="/fr/guides/chrome-local-proxy/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-local-proxy/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-local-proxy/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-local-proxy/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Ouvrir le menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/fr/">ProxyFox</a><span>/</span><a href="/fr/#guides">Guides</a><span>/</span><span>Proxy local dans Chrome</span></div>
+<div class="article-header">
+<p class="eyebrow">Chrome sur ordinateur</p>
+<h1>Configurer un proxy local sur 127.0.0.1 dans Chrome</h1>
+<p>Pourquoi certaines configurations utilisent-elles 127.0.0.1:8080 et d’autres 127.0.0.1:7890 ? C’est l’application qui tourne sur votre ordinateur qui détermine le port et le protocole. Ce guide explique comment y connecter Chrome avec ProxyFox et vérifier le trajet des requêtes.</p>
+<div class="article-meta"><span>2027-01-01</span><span>Guide technique · 4 min de lecture</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Commencez par l’application locale</strong>
+<p>Lancez votre application de proxy. Si elle écoute en HTTP sur <code>127.0.0.1:8080</code>, choisissez HTTP dans ProxyFox, puis saisissez <code>127.0.0.1</code> comme hôte et <code>8080</code> comme port. ProxyFox gère les paramètres de proxy de Chrome et ne fournit pas de serveur proxy.</p></div>
+<h2 id="ports">Quel protocole utiliser sur le port 8080, 1080 ou 7890 ?</h2>
+<p>Ces exemples supposent que l’application fonctionne sur le même ordinateur que Chrome et accepte les connexions sur l’adresse de bouclage IPv4. Vérifiez le protocole et le port d’écoute actifs dans votre application. Le numéro de port seul ne permet pas de déduire le protocole.</p>
+<table class="comparison-table"><thead>
+<tr><th scope="col">Port d’écoute de l’application</th><th scope="col">Protocole</th><th scope="col">Hôte</th><th scope="col">Port</th></tr></thead><tbody>
+<tr><td>HTTP 127.0.0.1:8080</td><td>HTTP</td><td>127.0.0.1</td><td>8080</td></tr>
+<tr><td>SOCKS5 127.0.0.1:1080</td><td>SOCKS5</td><td>127.0.0.1</td><td>1080</td></tr>
+<tr><td>HTTP ou mixte 127.0.0.1:7890</td><td>HTTP</td><td>127.0.0.1</td><td>7890</td></tr>
+</tbody></table>
+<p>Le protocole détermine comment Chrome se connecte à l’application locale. Un proxy HTTP qui accepte les tunnels CONNECT peut acheminer le trafic vers des sites HTTPS. Sélectionnez HTTPS uniquement si votre application propose explicitement un port d’écoute pour un proxy HTTPS.</p>
+<h2 id="mihomo">Vérifier le port 7890 dans Clash ou Mihomo</h2>
+<p>Vérifiez la configuration active dans votre client Clash. Par exemple, la <a href="https://wiki.metacubex.one/en/config/inbound/port/">documentation officielle des ports de Mihomo</a> indique <code>port</code> pour HTTP, <code>socks-port</code> pour SOCKS et <code>mixed-port</code> pour HTTP et SOCKS5.</p>
+<p>Avec <code>mixed-port: 7890</code>, l’exemple HTTP ci-dessus fonctionne. Avec <code>socks-port: 7890</code>, choisissez SOCKS5. N’utilisez pas les ports du tableau de bord ou de l’API de l’application dans le profil de proxy.</p>
+<h2 id="setup">Ajouter et activer un profil dans ProxyFox</h2>
+<p class="locale-note">Les libellés des boutons en français correspondent à la version candidate v1.4.5. La version v1.4.3 du Chrome Web Store ne propose pas encore d’interface en français.</p>
+<ol>
+<li>Ouvrez ProxyFox et sélectionnez « Gérer les proxys » (« Manage Proxy Settings » en anglais). Dans la v1.4.3 du Chrome Web Store, cliquez sur « Add Proxy » pour saisir les paramètres manuellement.</li>
+<li>Donnez au profil un nom facile à reconnaître, comme « HTTP local 8080 ». Choisissez le protocole et saisissez l’hôte et le port séparément. Dans le champ de l’hôte, omettez <code>http://</code> et tout chemin d’accès.</li>
+<li>Ne saisissez des identifiants que si le proxy HTTP ou HTTPS local les exige. Chrome ne prend pas en charge l’authentification SOCKS4 ou SOCKS5. Voir <a href="/fr/guides/socks5-proxy-chrome/">Configurer SOCKS5 dans Chrome et comprendre ses limites</a>.</li>
+<li>Cliquez sur « Enregistrer » pour conserver le profil et le tester. Lorsque vous êtes prêt, sélectionnez-le dans le menu de l’extension. Revenez au mode précédent avant de fermer l’application locale.</li></ol>
+<div class="callout"><strong>Exemples de la version candidate v1.4.5.</strong> Les trois exemples modifiables ci-dessus n’apparaissent qu’à la première installation, en l’absence de profil personnalisé. Ils restent inactifs tant que vous n’en sélectionnez aucun. Les mises à jour ne les ajoutent pas et les exemples supprimés ne réapparaissent pas.</div>
+<h2 id="verify">Vérifier si une requête a atteint le proxy</h2>
+<p>En indiquant <code>127.0.0.1</code> comme hôte du proxy, vous dites à Chrome où trouver le proxy. Si vous ouvrez <code>http://127.0.0.1:8080/</code> dans un onglet, votre ordinateur devient la destination. Les <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">règles de proxy de Chromium</a> prévoient normalement une connexion directe aux adresses de bouclage. Ouvrir cette adresse ne permet donc pas de vérifier le transfert des requêtes.</p>
+<ol>
+<li>Choisissez une URL HTTPS externe de confiance qui répond sans redirection. Vérifiez qu’elle ne figure dans aucune <a href="/fr/guides/proxy-bypass-list/">liste d’exceptions</a>, ni celle du profil ni la liste globale.</li>
+<li>Cliquez sur « Tester ». Le test modifie brièvement les paramètres de proxy de Chrome, ce qui peut affecter les autres onglets. Vérifiez que les paramètres précédents sont rétablis à la fin du test.</li>
+<li>Recherchez l’hôte de destination et l’heure du test dans le journal des connexions de l’application. Si une requête correspond, le trafic a atteint le port d’écoute local. Les règles de l’application déterminent ensuite son trajet.</li></ol>
+<p>Le fait d’atteindre la destination ne suffit pas à établir le trajet emprunté par Chrome. La v1.4.3 du Chrome Web Store peut signaler un succès en connexion directe. La version candidate v1.4.5 ignore les cibles pour lesquelles elle détecte une connexion directe, sans envoyer de requête. Son test ne suit pas les redirections.</p>
+<h2 id="errors">Que vérifier en cas d’échec ?</h2>
+<ul>
+<li><strong><code>ERR_PROXY_CONNECTION_FAILED</code>.</strong> Vérifiez que l’application fonctionne, accepte les connexions sur <code>127.0.0.1</code> et utilise toujours le même port après un redémarrage.</li>
+<li><strong>Erreur HTTP 407 ou demandes d’identifiants répétées.</strong> Vérifiez si le proxy local exige des identifiants. Consultez le <a href="/fr/guides/chrome-proxy-authentication-407/">guide de l’authentification et des erreurs 407</a>.</li>
+<li><strong>Certains sites n’apparaissent jamais dans le journal.</strong> Vérifiez d’abord les exceptions de Chrome, puis les règles de routage de l’application. Si Chrome remplace régulièrement vos paramètres, cherchez une autre extension de proxy ou contactez l’administrateur de l’appareil. Consultez le <a href="/fr/guides/chrome-proxy-not-working/">guide de dépannage du proxy dans Chrome</a>.</li></ul>
+<a class="all-guides" href="/fr/#guides">← Voir tous les guides</a>
+</article>
+<aside class="article-aside">
+<h2>Sur cette page</h2>
+<ol>
+<li><a href="#ports">Protocoles et ports</a></li>
+<li><a href="#mihomo">Clash et Mihomo</a></li>
+<li><a href="#setup">Configurer un profil</a></li>
+<li><a href="#verify">Vérifier la connexion</a></li>
+<li><a href="#errors">Problèmes fréquents</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-local-proxy-fr">Installer ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/fr/product-facts/">Fiche technique</a> · <a href="/fr/privacy.html">Confidentialité</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

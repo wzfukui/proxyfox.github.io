@@ -1,0 +1,22 @@
+{
+  "name": "ProxyFox",
+  "short_name": "ProxyFox",
+  "description": "用 ProxyFox 在電腦版 Chrome 切換自己的 HTTP、HTTPS 和 SOCKS 代理。這款擴充功能免費開源，不提供代理服務，也不是防封鎖瀏覽器。",
+  "start_url": "/zh-tw/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0d2b3b",
+  "icons": [
+    {
+      "src": "/images/proxyfox-logo-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/proxyfox-logo-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ],
+  "lang": "zh-TW"
+}

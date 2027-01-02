@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ProxyFox｜電腦版 Chrome 代理切換器，支援 HTTP 與 SOCKS5</title>
+<meta content="用 ProxyFox 在電腦版 Chrome 切換自己的 HTTP、HTTPS 和 SOCKS 代理。這款擴充功能免費開源，不提供代理服務，也不是防封鎖瀏覽器。" name="description"/>
+<meta content="#0d2b3b" name="theme-color"/>
+<link href="/zh-tw/site.webmanifest" rel="manifest"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/images/proxyfox-logo-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/images/proxyfox-logo-128.png" rel="apple-touch-icon"/><link href="/css/styles.css" rel="stylesheet"/>
+  <link href="https://proxyfox.io/zh-tw/" rel="canonical"/>
+  <link href="https://proxyfox.io/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="x-default" rel="alternate"/>
+  <meta content="website" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="ProxyFox｜電腦版 Chrome 代理切換器，支援 HTTP 與 SOCKS5" property="og:title"/>
+  <meta content="用 ProxyFox 在電腦版 Chrome 切換自己的 HTTP、HTTPS 和 SOCKS 代理。這款擴充功能免費開源，不提供代理服務，也不是防封鎖瀏覽器。" property="og:description"/>
+  <meta content="https://proxyfox.io/zh-tw/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_TW" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="ProxyFox｜電腦版 Chrome 代理切換器，支援 HTTP 與 SOCKS5" name="twitter:title"/>
+  <meta content="用 ProxyFox 在電腦版 Chrome 切換自己的 HTTP、HTTPS 和 SOCKS 代理。這款擴充功能免費開源，不提供代理服務，也不是防封鎖瀏覽器。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://proxyfox.io/zh-tw/#page",
+      "url": "https://proxyfox.io/zh-tw/",
+      "name": "ProxyFox｜電腦版 Chrome 代理切換器，支援 HTTP 與 SOCKS5",
+      "headline": "在 Chrome 裡一鍵切換代理",
+      "description": "用 ProxyFox 在電腦版 Chrome 切換自己的 HTTP、HTTPS 和 SOCKS 代理。這款擴充功能免費開源，不提供代理服務，也不是防封鎖瀏覽器。",
+      "inLanguage": "zh-TW",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "dateModified": "2027-01-02",
+      "mainEntity": {
+        "@id": "https://proxyfox.io/zh-tw/#extension"
+      },
+      "mentions": {
+        "@id": "https://proxyfox.io/zh-tw/#candidate"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://proxyfox.io/zh-tw/#extension",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/zh-tw/",
+      "description": "ProxyFox 是採用 Manifest V3 的免費開源擴充功能，方便你在電腦版 Chrome 管理和切換自己的代理。它不販售代理服務，也無法當作 VPN 使用。",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "softwareRequirements": "Chrome 114+",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ],
+      "softwareVersion": "1.4.3",
+      "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://github.com/wzfukui/ProxyFox/blob/main/LICENSE",
+      "featureList": [
+        "HTTP、HTTPS、SOCKS4、SOCKS5",
+        "可共用一份直連白名單，也可為個別代理設定專用白名單",
+        "測試網址與逾時時間都能調整",
+        "預設匯出不包含使用者名稱和密碼"
+      ]
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://proxyfox.io/zh-tw/#candidate",
+      "name": "下載 v1.4.5 候選版 ZIP",
+      "version": "1.4.5",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
+      "description": "商店版 v1.4.3 · v1.4.5 審核中 v1.4.5 已送審，新增 7 種介面語言。首次安裝時會提供三個可編輯的本機範例，都不會自動啟用。匯入前可以預覽衝突，也能取消匯入，保留現有設定。",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "sha256": "0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proxyfox.io/zh-tw/#faq",
+      "inLanguage": "zh-TW",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ProxyFox 會提供代理位址嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會。請向網路管理員或你信任的服務供應商索取代理位址、連接埠和必要的登入資訊。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼需要存取所有網站的權限？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\u003call_urls> 用於接收瀏覽不同網站時觸發的代理驗證要求。當你主動測試連線時，擴充功能也會透過 fetch 跨網域存取指定的測試網址。這項權限不會用來讀取或修改網頁內容。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "認證資訊會同步或上傳嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會。設定儲存在目前 Chrome 個人資料的 chrome.storage.local 中，擴充功能不會另外加密密碼。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能匯入 SwitchyOmega 設定嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前只能匯入 ProxyFox 自己匯出的 JSON 檔案，不能直接匯入 SwitchyOmega 或 ZeroOmega 的備份。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+<div class="container header-inner"><a aria-label="ProxyFox 首頁" class="brand" href="/zh-tw/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主要導覽" class="site-nav" data-open="false"><a href="#workflow">使用方法</a><a href="#features">功能</a><a href="#guides">使用指南</a><a href="/zh-tw/product-facts/">產品說明</a><a href="/zh-tw/compare/switchyomega-alternative/">工具比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="語言 · 繁體中文" class="language-link">繁體中文</summary>
+<div class="languages"><a href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/" hreflang="en" lang="en">English</a><a aria-current="page" href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="開啟選單" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<p class="eyebrow">開源 · 本機儲存 · Manifest V3</p>
+<h1>在 Chrome 裡一鍵切換代理</h1>
+<p class="hero-lead">用 ProxyFox 在電腦版 Chrome 切換自己的 HTTP、HTTPS 和 SOCKS 代理。這款擴充功能免費開源，不提供代理服務，也不是防封鎖瀏覽器。</p>
+<p class="mobile-install">正在用手機瀏覽嗎？請在電腦上用 Chrome 開啟 proxyfox.io/zh-tw/ 安裝擴充功能。</p>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh-tw">到 Chrome 線上應用程式商店安裝 v1.4.3 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">檢視原始碼</a></div>
+<ul class="trust-strip">
+<li>免費開源</li>
+<li>無廣告，不追蹤使用情況</li>
+<li>候選版支援 12 種語言</li>
+<li>設定只存在本機</li></ul></div>
+<div aria-label="切換代理的步驟" class="control-panel">
+<div class="panel-head"><span>切換代理</span><span class="panel-status">已生效</span></div>
+<ol class="route-line">
+<li>選擇設定</li>
+<li>檢查參數</li>
+<li>套用代理設定</li>
+<li>確認狀態</li></ol>
+<div class="panel-config">
+<div><strong>辦公室測試環境</strong><code>HTTPS · proxy.example · 8443</code></div><span>認證資訊相符</span></div></div></div>
+</section>
+<section class="section" id="workflow">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">從選擇到生效</p>
+<h2>切換後，怎麼知道現在用的是哪個代理？</h2>
+<p>點選工具列上的 ProxyFox，就能看到目前使用的設定。切換時，擴充功能會檢查設定是否生效。</p></div>
+<div class="workflow-grid">
+<article class="workflow-card" data-step="01 / CHOOSE">
+<h3>選好連線方式</h3>
+<p>你可以直接連線、沿用系統設定，或選擇已儲存的 HTTP、HTTPS 或 SOCKS 代理。</p>
+</article>
+<article class="workflow-card" data-step="02 / MATCH">
+<h3>先核對代理位址</h3>
+<p>只有提出驗證要求的主機和連接埠與使用中或測試中的 HTTP 或 HTTPS 代理完全相符，ProxyFox 才會提供使用者名稱和密碼。</p>
+</article>
+<article class="workflow-card" data-step="03 / APPLY">
+<h3>確認設定生效</h3>
+<p>套用設定後，擴充功能會核對 Chrome 的代理設定，再更新介面上的連線狀態。</p>
+</article>
+<article class="workflow-card" data-step="04 / RESTORE">
+<h3>發生錯誤時嘗試還原</h3>
+<p>如果儲存、切換、刪除或匯入失敗，ProxyFox 會嘗試還原之前的設定。</p>
+</article></div></div>
+</section>
+<section class="section section-muted">
+<div class="container product-showcase">
+<div class="product-copy">
+<p class="eyebrow">日常使用</p>
+<h2>從工具列切換，到設定頁面管理</h2>
+<p>點選工具列圖示就能切換代理。若要編輯代理設定、管理直連白名單、測試連線或匯入及匯出設定，請開啟設定頁面。無須註冊帳號。</p>
+<ul class="check-list">
+<li>HTTP、HTTPS、SOCKS4、SOCKS5</li>
+<li>可共用一份直連白名單，也可為個別代理設定專用白名單</li>
+<li>測試網址與逾時時間都能調整</li>
+<li>預設匯出不包含使用者名稱和密碼</li></ul></div>
+<figure class="product-frame">
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="ProxyFox 代理設定管理介面" height="800" src="/images/proxyfox-product-cn.png" width="1280"/><figcaption>圖中是首次安裝 v1.4.5 候選版時提供的三個範例。使用商店版 v1.4.3 時，請手動新增代理。</figcaption></figure></div>
+</section>
+<section class="section" id="features">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">開發與測試</p>
+<h2>代理驗證、連線測試和直連規則</h2></div>
+<div class="feature-grid">
+<article class="feature-card"><span class="feature-mark">驗證</span>
+<h3>需要使用者名稱和密碼的代理</h3>
+<p>HTTP 和 HTTPS 代理的使用者名稱與密碼儲存在目前的 Chrome 個人資料中。Chrome 不支援 SOCKS4 或 SOCKS5 代理驗證。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">測試</span>
+<h3>儲存前測試</h3>
+<p>v1.4.5 候選版會分別顯示設定是否已套用、能否連線至目標，以及是否已還原原有設定。若目標符合直連規則，就會略過測試。測試不會跟隨重新導向，也無法確認出口 IP。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">直連</span>
+<h3>為直連規則加上註解</h3>
+<p>白名單支援網域、萬用字元、IP 位址、CIDR 網段和 IPv6。註解可以獨立成行，也可以寫在規則後方。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">JSON</span>
+<h3>匯出時保護密碼</h3>
+<p>預設匯出的 JSON 不含使用者名稱和密碼。只有勾選「匯出時包含認證資訊」，檔案才會以明文儲存這些資料。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">MV3</span>
+<h3>Manifest V3</h3>
+<p>採用 Service Worker，支援 Chrome 114 以上版本，不載入遠端程式碼。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">I18N</span>
+<h3>候選版支援 12 種語言</h3>
+<p>簡體中文、繁體中文、英語、日語、韓語、西班牙語、葡萄牙語（巴西）、德語、法語、俄語、越南語和印尼語。</p>
+</article></div></div>
+</section>
+<section class="section section-dark">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">安裝前先看</p>
+<h2>ProxyFox 適合你嗎？</h2>
+<p>如果你已有代理位址，需要在不同網路環境之間切換，可以用 ProxyFox 管理這些設定。</p></div>
+<div class="boundary-grid">
+<article class="boundary-card">
+<h3>可以用它來</h3>
+<ul>
+<li>儲存並切換自己的代理</li>
+<li>只向主機位址與連接埠相符的代理提供認證資訊</li>
+<li>管理直連白名單和本機設定</li>
+<li>測試連線，結束後嘗試還原先前的設定</li></ul>
+</article>
+<article class="boundary-card">
+<h3>它有哪些限制？</h3>
+<ul>
+<li>不提供、銷售或推薦代理伺服器</li>
+<li>不能當作 VPN 使用，也不會修改系統代理</li>
+<li>不會略過 Chrome 的憑證驗證</li>
+<li>目前不支援依規則自動切換代理</li></ul>
+</article></div></div>
+</section>
+<section class="section section-muted" id="guides">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">使用指南</p>
+<h2>想先解決哪個問題？</h2>
+<p>第一次設定代理，建議先了解本機連接埠與通訊協定。已經設定好卻無法連線，可以直接查看疑難排解指南。</p></div>
+<div class="guide-grid">
+<article class="guide-card guide-local"><span class="guide-label">127.0.0.1</span>
+<h3>Chrome 本機代理怎麼設定？</h3>
+<p>確認連接埠 8080、1080、7890 實際使用的通訊協定，了解 Clash / Mihomo 混合連接埠的設定方式。</p><a href="/zh-tw/guides/chrome-local-proxy/">設定本機代理 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">快速入門</span>
+<h3>Chrome 代理切換器使用指南</h3>
+<p>了解直連、系統代理和自訂代理的差異，再新增第一組設定。</p><a href="/zh-tw/guides/chrome-proxy-switcher/">閱讀指南 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">SOCKS5</span>
+<h3>Chrome SOCKS5 設定與驗證限制</h3>
+<p>填寫主機和連接埠，了解 Chrome 的驗證限制及連線測試的範圍。</p><a href="/zh-tw/guides/socks5-proxy-chrome/">閱讀指南 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">直連規則</span>
+<h3>代理白名單與內網直連</h3>
+<p>用網域、萬用字元和網段指定哪些位址不經過代理，並加上註解說明原因。</p><a href="/zh-tw/guides/proxy-bypass-list/">閱讀指南 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">疑難排解</span>
+<h3>Chrome 代理為什麼沒生效？</h3>
+<p>先確認網路連線，再依序檢查位址、通訊協定、認證、直連規則和瀏覽器政策。</p><a href="/zh-tw/guides/chrome-proxy-not-working/">開始排解 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">HTTP 407</span>
+<h3>代理驗證失敗與 407</h3>
+<p>解決反覆要求登入、密碼被拒和來源 IP 未獲授權等問題。</p><a href="/zh-tw/guides/chrome-proxy-authentication-407/">閱讀指南 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">通訊協定比較</span>
+<h3>HTTP、SOCKS5 與 VPN</h3>
+<p>先了解哪些流量會經過代理、哪些連線會加密，再決定用哪一種。</p><a href="/zh-tw/guides/http-https-socks5-vpn/">比較差異 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">產品說明</span>
+<h3>功能、權限與資料</h3>
+<p>查閱支援的通訊協定、所需的 Chrome 權限和本機儲存的資料。</p><a href="/zh-tw/product-facts/">檢視產品說明 →</a>
+</article>
+<article class="guide-card"><span class="guide-label">工具比較</span>
+<h3>ProxyFox 與 SwitchyOmega / ZeroOmega</h3>
+<p>比較手動切換、自動規則和設定移轉方式，看看哪個工具更適合你。</p><a href="/zh-tw/compare/switchyomega-alternative/">檢視比較 →</a>
+</article></div></div>
+</section>
+<section class="section" id="faq">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">常見問題</p>
+<h2>安裝前先了解這幾件事</h2></div>
+<div class="faq-list">
+<div class="faq-item"><button aria-controls="faq-e1" aria-expanded="false" class="faq-question" type="button">ProxyFox 會提供代理位址嗎？</button>
+<div class="faq-answer" hidden="" id="faq-e1">不會。請向網路管理員或你信任的服務供應商索取代理位址、連接埠和必要的登入資訊。</div></div>
+<div class="faq-item"><button aria-controls="faq-e2" aria-expanded="false" class="faq-question" type="button">為什麼需要存取所有網站的權限？</button>
+<div class="faq-answer" hidden="" id="faq-e2"><code>&lt;all_urls&gt;</code> 用於接收瀏覽不同網站時觸發的代理驗證要求。當你主動測試連線時，擴充功能也會透過 <code>fetch</code> 跨網域存取指定的測試網址。這項權限不會用來讀取或修改網頁內容。</div></div>
+<div class="faq-item"><button aria-controls="faq-e3" aria-expanded="false" class="faq-question" type="button">認證資訊會同步或上傳嗎？</button>
+<div class="faq-answer" hidden="" id="faq-e3">不會。設定儲存在目前 Chrome 個人資料的 chrome.storage.local 中，擴充功能不會另外加密密碼。</div></div>
+<div class="faq-item"><button aria-controls="faq-e4" aria-expanded="false" class="faq-question" type="button">能匯入 SwitchyOmega 設定嗎？</button>
+<div class="faq-answer" hidden="" id="faq-e4">目前只能匯入 ProxyFox 自己匯出的 JSON 檔案，不能直接匯入 SwitchyOmega 或 ZeroOmega 的備份。</div></div></div></div>
+</section>
+<section class="cta-band" id="download">
+<div class="container cta-grid">
+<div>
+<h2>準備好代理位址了嗎？</h2>
+<p class="version-status">商店版 v1.4.3 · v1.4.5 審核中</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">下載 v1.4.5 候選版 ZIP</a> · 324,775 位元組 · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">v1.4.5 已送審，新增 7 種介面語言。首次安裝時會提供三個可編輯的本機範例，都不會自動啟用。匯入前可以預覽衝突，也能取消匯入，保留現有設定。</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh-tw">在電腦上安裝商店版 v1.4.3 ↗</a></div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="/zh-tw/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<p>適用於開發、測試和企業網路的開源 Chrome 代理切換器。</p></div>
+<div class="footer-column">
+<h2>產品</h2>
+<ul>
+<li><a href="#features">功能</a></li>
+<li><a href="#download">安裝</a></li>
+<li><a href="/zh-tw/product-facts/">產品說明</a></li>
+<li><a href="/zh-tw/compare/switchyomega-alternative/">工具比較</a></li></ul></div>
+<div class="footer-column">
+<h2>支援</h2>
+<ul>
+<li><a href="#guides">使用指南</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/issues">回報問題</a></li>
+<li><a href="mailto:support@proxyfox.io">聯絡支援團隊</a></li></ul></div>
+<div class="footer-column">
+<h2>隱私權與開源</h2>
+<ul>
+<li><a href="/zh-tw/privacy.html">隱私權政策</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox">原始碼</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">MIT 授權條款</a></li></ul></div></div>
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span>無須帳號 · 無廣告 · 不追蹤使用情況</span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

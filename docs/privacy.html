@@ -1,11 +1,154 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隐私政策｜ProxyFox</title><meta name="description" content="ProxyFox 隐私政策：配置和凭据保存在本地，不建立账号，不包含广告、分析或用户画像。"><link rel="canonical" href="https://proxyfox.io/privacy.html"><link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/privacy.html"><link rel="alternate" hreflang="en" href="https://proxyfox.io/en/privacy.html"><link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/privacy.html"><meta property="og:type" content="article"><meta property="og:title" content="隐私政策｜ProxyFox"><meta property="og:url" content="https://proxyfox.io/privacy.html"><meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d2b3b"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="css/styles.css"></head><body>
-<a class="skip-link" href="#main">跳到主要内容</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/"><img src="images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="主导航" data-open="false"><a href="/#features">功能</a><a href="/#guides">指南</a><a href="/product-facts/">产品事实</a><a href="/compare/switchyomega-alternative/">产品比较</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/en/privacy.html" hreflang="en">English</a><button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header>
-<main id="main"><section class="article-hero"><div class="container"><div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><span>隐私政策</span></div><div class="article-header"><p class="eyebrow">2027-01-01 生效</p><h1>隐私政策</h1><p>ProxyFox 不建立账号，不收集浏览历史，也不把代理配置发送给开发者。</p></div></div></section><div class="container article-layout"><article class="article-body">
-<h2 id="summary">核心结论</h2><ul><li>代理配置、白名单、设置及可选凭据保存在当前 Chrome 配置文件的 <code>chrome.storage.local</code> 中。</li><li>ProxyFox 没有开发者后端，不包含广告、分析、遥测或用户画像服务。</li><li>本地存储不等于加密保险库。任何能访问当前操作系统账户或 Chrome 配置文件的人，都可能接触这些数据。</li><li>导出默认排除用户名和密码；只有您明确启用时，导出的 JSON 才包含明文凭据。</li></ul>
-<h2 id="data">本地处理的数据</h2><p>扩展保存您主动填写的代理名称、协议、主机、端口、认证信息、全局和配置级白名单、界面语言、刷新偏好及连接测试设置。卸载扩展时，Chrome 会删除该扩展的本地存储。</p>
-<h2 id="network">网络行为</h2><p>启用配置后，Chrome 按您的选择把浏览器流量交给相应代理。代理由您提供和控制；请只使用可信服务。当您主动运行连接测试时，扩展会临时应用候选配置，请求您配置的测试地址，完成后尝试恢复先前设置。候选版 v1.4.5 识别到测试目标命中直连规则时会跳过测试，不发送请求，也无法验证代理。其他测试不跟随重定向，目标可达不能证明实际代理出口。该请求可能向代理运营方和测试地址暴露普通网络信息，ProxyFox 不接收请求内容。</p><p>Chrome 不支持 SOCKS4/5 代理认证。HTTP/HTTPS 代理需要认证时，扩展仅在 Chrome 的代理认证挑战与当前候选或已启用配置的主机和端口严格匹配时提供凭据。</p>
-<h2 id="permissions">权限用途</h2><ul><li><code>proxy</code>：设置和切换 Chrome 代理。</li><li><code>storage</code>：在本地保存配置。</li><li><code>webRequest</code> 与 <code>webRequestAuthProvider</code>：响应匹配的代理认证挑战。</li><li><code>&lt;all_urls&gt;</code>：接收访问各网站时的代理认证事件，并在您主动测试连接时通过 <code>fetch</code> 跨域请求您配置的测试地址。不用于读取或修改您浏览的网页内容。</li></ul>
-<h2 id="website">网站</h2><p>proxyfox.io 是静态网站，不设置分析、广告或用户画像脚本。商店链接带有固定的 UTM 参数，只标明来源网站、渠道和页面语言及主题，不含用户标识，也不读取您的浏览器配置。点击 Chrome Web Store、GitHub 或邮件链接后，目标服务适用其自己的隐私政策。</p>
-<h2 id="contact">联系与变更</h2><p>隐私问题可发送至 <a href="mailto:support@proxyfox.io">support@proxyfox.io</a>，或通过 <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a> 反馈。政策发生实质变化时，本页会更新生效日期。</p>
-</article><aside class="article-aside"><h2>本页内容</h2><ol><li><a href="#summary">核心结论</a></li><li><a href="#data">本地数据</a></li><li><a href="#network">网络行为</a></li><li><a href="#permissions">权限</a></li><li><a href="#website">网站</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=privacy-zh">查看商店页</a></aside></div></main>
-<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="https://github.com/wzfukui/ProxyFox">源代码</a> · <a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">MIT License</a></span></div></div></footer><script src="js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>隐私政策｜ProxyFox</title><meta content="ProxyFox 在本机保存代理配置和认证信息。了解扩展何时发送网络请求、为何需要各项权限，以及如何删除数据。" name="description"/><meta content="#0d2b3b" name="theme-color"/><link href="/favicon.ico" rel="icon"/><link href="/css/styles.css" rel="stylesheet"/>
+  <link href="https://proxyfox.io/privacy.html" rel="canonical"/>
+  <link href="https://proxyfox.io/privacy.html" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/privacy.html" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/privacy.html" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/privacy.html" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/privacy.html" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/privacy.html" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/privacy.html" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/privacy.html" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/privacy.html" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/privacy.html" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/privacy.html" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/privacy.html" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/privacy.html" hreflang="x-default" rel="alternate"/>
+  <meta content="website" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="隐私政策｜ProxyFox" property="og:title"/>
+  <meta content="ProxyFox 在本机保存代理配置和认证信息。了解扩展何时发送网络请求、为何需要各项权限，以及如何删除数据。" property="og:description"/>
+  <meta content="https://proxyfox.io/privacy.html" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="隐私政策｜ProxyFox" name="twitter:title"/>
+  <meta content="ProxyFox 在本机保存代理配置和认证信息。了解扩展何时发送网络请求、为何需要各项权限，以及如何删除数据。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://proxyfox.io/privacy.html#page",
+      "url": "https://proxyfox.io/privacy.html",
+      "name": "隐私政策｜ProxyFox",
+      "headline": "隐私政策",
+      "description": "ProxyFox 在本机保存代理配置和认证信息。了解扩展何时发送网络请求、为何需要各项权限，以及如何删除数据。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/privacy.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/privacy.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "隐私政策",
+          "item": "https://proxyfox.io/privacy.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主导航" class="site-nav" data-open="false"><a href="/#features">功能</a><a href="/#guides">使用指南</a><a href="/product-facts/">产品说明</a><a href="/compare/switchyomega-alternative/">工具对比</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="语言 · 简体中文" class="language-link">简体中文</summary>
+<div class="languages"><a aria-current="page" href="/privacy.html" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/zh-tw/privacy.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a><a href="/ko/privacy.html" hreflang="ko" lang="ko">한국어</a><a href="/es/privacy.html" hreflang="es" lang="es">Español</a><a href="/pt-br/privacy.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/privacy.html" hreflang="de" lang="de">Deutsch</a><a href="/fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="/ru/privacy.html" hreflang="ru" lang="ru">Русский</a><a href="/vi/privacy.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/privacy.html" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="打开菜单" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><span>隐私政策</span></div>
+<div class="article-header">
+<p class="eyebrow">2027-01-01 生效</p>
+<h1>隐私政策</h1>
+<p>使用 ProxyFox 无需注册。扩展不收集浏览记录，也不会把代理配置发送给开发者。</p></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<h2 id="summary">隐私要点</h2>
+<ul>
+<li>代理配置、白名单、设置及可选凭据保存在当前 Chrome 配置文件的 <code>chrome.storage.local</code> 中。</li>
+<li>ProxyFox 不设用于接收用户数据的后台服务。扩展不含广告，也不统计使用情况、发送遥测数据或建立用户画像。</li>
+<li>扩展没有为这些数据单独加密。能访问你的操作系统账号或 Chrome 配置文件的人也可能读到这些信息。</li>
+<li>默认导出的文件不含用户名和密码。只有明确选择导出认证信息后，JSON 文件中才会出现明文凭据。</li></ul>
+<h2 id="data">本机保存哪些数据？</h2>
+<p>扩展会保存代理名称、协议、主机、端口、认证信息、全局和单个配置的直连白名单，以及界面语言、页面刷新偏好和连接测试设置。卸载扩展时，Chrome 会移除扩展的本地存储。</p>
+<h2 id="network">什么时候会发送请求？</h2>
+<p>启用代理后，Chrome 会按你的设置转发浏览器流量。请只使用可信的代理。你主动测试连接时，扩展会临时应用待测配置，访问指定的测试地址，随后尝试恢复原设置。v1.4.5 候选版如果发现目标命中直连规则，就会跳过测试，不发送请求，此时无法验证代理。测试不会跟随重定向。目标可达也不能证明出口 IP。代理运营方和测试网站可能看到常规网络请求信息，请求不会发送给 ProxyFox 开发者。</p>
+<p>Chrome 不支持 SOCKS4 或 SOCKS5 代理认证。对于 HTTP 和 HTTPS 代理，只有请求认证的主机和端口与正在使用或测试的配置完全匹配时，扩展才会提供登录信息。</p>
+<h2 id="permissions">权限用途</h2>
+<ul>
+<li><code>proxy</code>：设置和切换 Chrome 代理。</li>
+<li><code>storage</code>：在本地保存配置。</li>
+<li><code>webRequest</code> 和 <code>webRequestAuthProvider</code> 用于接收并响应匹配的代理认证请求。</li>
+<li><code>&lt;all_urls&gt;</code> 用于接收访问不同网站时触发的代理认证请求。你主动测试连接时，扩展还会用 <code>fetch</code> 跨域访问指定的测试地址。这项权限不用于读取或修改网页内容。</li></ul>
+<h2 id="website">访问本网站时</h2>
+<p>proxyfox.io 是静态网站，不含广告、流量分析或用户画像脚本。商店链接中的 UTM 参数只标明来源网站、渠道、页面主题和语言，不含用户标识或浏览器设置。通过链接访问 Chrome 应用商店、GitHub 或使用邮箱服务时，适用相应服务的隐私政策。</p>
+<h2 id="contact">联系与变更</h2>
+<p>隐私问题可发送至 <a href="mailto:support@proxyfox.io">support@proxyfox.io</a>，或通过 <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a> 反馈。政策发生实质变化时，本页会更新生效日期。</p>
+</article>
+<aside class="article-aside">
+<h2>本页内容</h2>
+<ol>
+<li><a href="#summary">隐私要点</a></li>
+<li><a href="#data">本地数据</a></li>
+<li><a href="#network">网络行为</a></li>
+<li><a href="#permissions">权限说明</a></li>
+<li><a href="#website">本网站</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=privacy-zh">查看商店页</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="https://github.com/wzfukui/ProxyFox">源代码</a> · <a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">MIT 许可证</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Chrome で 127.0.0.1 のローカルプロキシを設定する方法</title><meta content="パソコン版 Chrome でポート 8080、1080、7890 に合わせて HTTP または SOCKS5 を選びます。Clash や Mihomo の混合ポートを確認し、リクエストがローカルプロキシに届くか検証しましょう。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-local-proxy/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-local-proxy/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-local-proxy/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-local-proxy/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-local-proxy/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-local-proxy/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-local-proxy/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-local-proxy/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-local-proxy/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-local-proxy/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome で 127.0.0.1 のローカルプロキシを設定する方法" property="og:title"/>
+  <meta content="パソコン版 Chrome でポート 8080、1080、7890 に合わせて HTTP または SOCKS5 を選びます。Clash や Mihomo の混合ポートを確認し、リクエストがローカルプロキシに届くか検証しましょう。" property="og:description"/>
+  <meta content="https://proxyfox.io/ja/guides/chrome-local-proxy/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ja_JP" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome で 127.0.0.1 のローカルプロキシを設定する方法" name="twitter:title"/>
+  <meta content="パソコン版 Chrome でポート 8080、1080、7890 に合わせて HTTP または SOCKS5 を選びます。Clash や Mihomo の混合ポートを確認し、リクエストがローカルプロキシに届くか検証しましょう。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ja/guides/chrome-local-proxy/#page",
+      "url": "https://proxyfox.io/ja/guides/chrome-local-proxy/",
+      "name": "Chrome で 127.0.0.1 のローカルプロキシを設定する方法",
+      "headline": "Chrome で 127.0.0.1 のローカルプロキシを設定する方法",
+      "description": "パソコン版 Chrome でポート 8080、1080、7890 に合わせて HTTP または SOCKS5 を選びます。Clash や Mihomo の混合ポートを確認し、リクエストがローカルプロキシに届くか検証しましょう。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ja/guides/chrome-local-proxy/#breadcrumb"
+      },
+      "datePublished": "2027-01-01",
+      "mainEntityOfPage": "https://proxyfox.io/ja/guides/chrome-local-proxy/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ja/guides/chrome-local-proxy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ガイド",
+          "item": "https://proxyfox.io/ja/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome で 127.0.0.1 のローカルプロキシを設定する方法",
+          "item": "https://proxyfox.io/ja/guides/chrome-local-proxy/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ja/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="メインナビゲーション" class="site-nav" data-open="false"><a href="/ja/#features">機能</a><a aria-current="page" href="/ja/#guides">ガイド</a><a href="/ja/product-facts/">製品仕様</a><a href="/ja/compare/switchyomega-alternative/">比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="言語 · 日本語" class="language-link">JA</summary>
+<div class="languages"><a href="/guides/chrome-local-proxy/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-local-proxy/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a aria-current="page" href="/ja/guides/chrome-local-proxy/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-local-proxy/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-local-proxy/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-local-proxy/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-local-proxy/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-local-proxy/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-local-proxy/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-local-proxy/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="メニューを開く" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ja/">ProxyFox</a><span>/</span><a href="/ja/#guides">ガイド</a><span>/</span><span>Chrome のローカルプロキシ</span></div>
+<div class="article-header">
+<p class="eyebrow">パソコン版 Chrome</p>
+<h1>Chrome で 127.0.0.1 のローカルプロキシを設定する方法</h1>
+<p>127.0.0.1:8080 を使う場合と 127.0.0.1:7890 を使う場合があるのはなぜでしょうか。ポートとプロトコルはパソコンで動作するアプリによって決まります。ここでは ProxyFox を使ってパソコン版 Chrome をそのアプリに接続し、リクエストの経路を確認します。</p>
+<div class="article-meta"><span>2027-01-01</span><span>技術ガイド · 約 4 分で読めます</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>まずローカルアプリを確認する</strong>
+<p>お使いのプロキシアプリを起動します。HTTP の待ち受け先が <code>127.0.0.1:8080</code> なら、ProxyFox で HTTP を選び、ホストに <code>127.0.0.1</code>、ポートに <code>8080</code> を入力します。ProxyFox は Chrome のプロキシ設定を管理します。プロキシサーバーの提供は行いません。</p></div>
+<h2 id="ports">8080、1080、7890 ではどのプロトコルを選ぶ？</h2>
+<p>ここでは Chrome とアプリが同じパソコンで動作し、アプリが IPv4 ループバックアドレスで接続を受け付けているとします。アプリで現在の待ち受け設定を確認してください。ポート番号だけではプロトコルを判断できません。</p>
+<table class="comparison-table"><thead>
+<tr><th scope="col">アプリの待ち受け設定</th><th scope="col">プロトコル</th><th scope="col">ホスト</th><th scope="col">ポート</th></tr></thead><tbody>
+<tr><td>HTTP 127.0.0.1:8080</td><td>HTTP</td><td>127.0.0.1</td><td>8080</td></tr>
+<tr><td>SOCKS5 127.0.0.1:1080</td><td>SOCKS5</td><td>127.0.0.1</td><td>1080</td></tr>
+<tr><td>HTTP または混合 127.0.0.1:7890</td><td>HTTP</td><td>127.0.0.1</td><td>7890</td></tr>
+</tbody></table>
+<p>プロトコルは Chrome からローカルアプリへの接続方式を示します。CONNECT トンネルに対応する HTTP プロキシなら、HTTPS サイトへの通信も中継できます。HTTPS は、アプリに HTTPS プロキシの待ち受け設定が明記されている場合にのみ選択してください。</p>
+<h2 id="mihomo">Clash や Mihomo でポート 7890 を確認する方法</h2>
+<p>Clash クライアントで現在有効な設定を確認します。例えば <a href="https://wiki.metacubex.one/en/config/inbound/port/">Mihomo 公式のポート設定資料</a>では、<code>port</code> は HTTP 用、<code>socks-port</code> は SOCKS 用、<code>mixed-port</code> は HTTP・SOCKS5 共用です。</p>
+<p><code>mixed-port: 7890</code> なら、上記の HTTP の設定例を使えます。<code>socks-port: 7890</code> なら SOCKS5 を選択します。アプリの管理画面や API のポートはプロキシプロファイルに入力しないでください。</p>
+<h2 id="setup">ProxyFox でプロファイルを追加して有効にする</h2>
+<ol>
+<li>ProxyFox を開き、「プロキシ設定を管理」を選びます。Chrome ウェブストア版 v1.4.3 では「プロキシを追加」をクリックし、手動で設定を入力します。</li>
+<li>「ローカル HTTP 8080」など、わかりやすい名前を付けます。プロトコルを選び、ホストとポートを別々に入力します。ホスト欄には <code>http://</code> やパスを含めません。</li>
+<li>認証情報はローカルの HTTP・HTTPS プロキシが要求する場合に限り入力します。Chrome は SOCKS4・SOCKS5 プロキシの認証に対応していません。詳しくは「<a href="/ja/guides/socks5-proxy-chrome/">Chrome の SOCKS5 設定と制限</a>」をご覧ください。</li>
+<li>「保存」をクリックすると、後でプロファイルをテストできます。準備ができたら拡張機能のポップアップで選択します。ローカルアプリを終了する前に、元の接続モードに戻してください。</li></ol>
+<div class="callout"><strong>v1.4.5 リリース候補版の設定例</strong> 上記の編集可能な設定例 3 件は、カスタムプロファイルがない初回インストール時のみ追加されます。選択するまで有効になりません。アップグレード時には追加されず、削除した設定例も復活しません。</div>
+<h2 id="verify">リクエストがプロキシに届いたか確認する方法</h2>
+<p>プロキシのホストに <code>127.0.0.1</code> を指定すると、Chrome はそのアドレスをプロキシの場所として扱います。一方、タブで <code>http://127.0.0.1:8080/</code> を開くと、自分のパソコンがアクセス先になります。<a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium のプロキシルール</a>では通常、ループバック宛ての通信は直接接続になります。このアドレスを開いても中継の確認はできません。</p>
+<ol>
+<li>リダイレクトせずに応答する、信頼できる外部の HTTPS URL を選びます。共通・プロファイル別のどちらの<a href="/ja/guides/proxy-bypass-list/">プロキシ除外リスト</a>にも該当しないことを確認します。</li>
+<li>「接続をテスト」をクリックします。テスト中は Chrome のプロキシ設定が一時的に変わり、ほかのタブに影響する場合があります。終了後に元の設定に戻ったことを確認してください。</li>
+<li>アプリの接続ログで宛先ホストとテスト時刻を確認します。一致するリクエストがあれば、ローカルアプリの待ち受けポートに通信が届いたとわかります。その先の経路はアプリ側のルールで決まります。</li></ol>
+<p>宛先に到達しただけでは Chrome が使った経路はわかりません。ストア版 v1.4.3 は直接接続でも成功と表示する場合があります。v1.4.5 リリース候補版は直接接続と判定した宛先にはリクエストを送らず、テストを省略します。リダイレクトも追跡しません。</p>
+<h2 id="errors">接続に失敗したときの確認事項</h2>
+<ul>
+<li><strong><code>ERR_PROXY_CONNECTION_FAILED</code> が出る場合。</strong>アプリが起動していて <code>127.0.0.1</code> で接続を受け付けているか、再起動後もポートが同じかを確認します。</li>
+<li><strong>HTTP 407 が出る、または何度もログインを求められる場合。</strong>ローカルアプリの待ち受け設定で認証が必要か確認します。「<a href="/ja/guides/chrome-proxy-authentication-407/">プロキシ認証と 407 のガイド</a>」に沿って対処してください。</li>
+<li><strong>一部のサイトがログにまったく現れない場合。</strong>まず Chrome の除外リスト、次にアプリの経路ルールを確認します。Chrome の設定が何度も上書きされる場合は、ほかのプロキシ拡張機能を確認するか、端末管理者に相談してください。「<a href="/ja/guides/chrome-proxy-not-working/">Chrome のプロキシ設定のトラブルシューティング</a>」もご覧ください。</li></ul>
+<a class="all-guides" href="/ja/#guides">← すべてのガイドを見る</a>
+</article>
+<aside class="article-aside">
+<h2>このページの内容</h2>
+<ol>
+<li><a href="#ports">プロトコルとポート</a></li>
+<li><a href="#mihomo">Clash と Mihomo</a></li>
+<li><a href="#setup">プロファイルの設定</a></li>
+<li><a href="#verify">接続の確認</a></li>
+<li><a href="#errors">よくある問題</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-local-proxy-ja">ProxyFox をインストール</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ja/product-facts/">製品仕様</a> · <a href="/ja/privacy.html">プライバシー</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

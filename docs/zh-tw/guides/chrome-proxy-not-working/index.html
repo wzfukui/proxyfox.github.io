@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Chrome 代理未生效？完整疑難排解清單</title><meta content="切換 Chrome 代理後，網頁打不開、IP 沒變或設定未生效？請依序檢查網路、代理設定、白名單、擴充功能衝突和企業政策。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-not-working/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-not-working/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-not-working/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome 代理未生效？完整疑難排解清單" property="og:title"/>
+  <meta content="切換 Chrome 代理後，網頁打不開、IP 沒變或設定未生效？請依序檢查網路、代理設定、白名單、擴充功能衝突和企業政策。" property="og:description"/>
+  <meta content="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_TW" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome 代理未生效？完整疑難排解清單" name="twitter:title"/>
+  <meta content="切換 Chrome 代理後，網頁打不開、IP 沒變或設定未生效？請依序檢查網路、代理設定、白名單、擴充功能衝突和企業政策。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/#page",
+      "url": "https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/",
+      "name": "Chrome 代理未生效？完整疑難排解清單",
+      "headline": "Chrome 代理未生效？完整疑難排解清單",
+      "description": "切換 Chrome 代理後，網頁打不開、IP 沒變或設定未生效？請依序檢查網路、代理設定、白名單、擴充功能衝突和企業政策。",
+      "inLanguage": "zh-TW",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/zh-tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用指南",
+          "item": "https://proxyfox.io/zh-tw/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome 代理未生效？完整疑難排解清單",
+          "item": "https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/zh-tw/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主要導覽" class="site-nav" data-open="false"><a href="/zh-tw/#features">功能</a><a aria-current="page" href="/zh-tw/#guides">使用指南</a><a href="/zh-tw/product-facts/">產品說明</a><a href="/zh-tw/compare/switchyomega-alternative/">工具比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="語言 · 繁體中文" class="language-link">繁體中文</summary>
+<div class="languages"><a href="/guides/chrome-proxy-not-working/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-not-working/" hreflang="en" lang="en">English</a><a aria-current="page" href="/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-not-working/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-not-working/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-not-working/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-not-working/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-not-working/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-not-working/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-not-working/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-not-working/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="開啟選單" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/zh-tw/">ProxyFox</a><span>/</span><a href="/zh-tw/#guides">使用指南</a><span>/</span><span>代理未生效</span></div>
+<div class="article-header">
+<p class="eyebrow">疑難排解</p>
+<h1>Chrome 代理未生效？完整疑難排解清單</h1>
+<p>切換後網頁打不開、出口 IP 沒變、反覆要求登入，還是設定又自動切回去了？先依照你遇到的狀況，找出該從哪裡查起。</p>
+<div class="article-meta"><span>發布：2026-10-03</span><span>技術指南 · 約 7 分鐘</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>先試試直連</strong>
+<p>直連也打不開網頁，先檢查網路。直連正常、用代理卻打不開，先核對通訊協定、主機、連接埠和驗證方式。明明啟用了代理，出口 IP 卻沒變，再檢查直連白名單、系統代理、其他擴充功能和企業政策。</p></div>
+<h2 id="symptom">先確認你遇到哪一種狀況</h2>
+<table class="comparison-table"><thead>
+<tr><th>狀況</th><th>優先檢查</th></tr></thead><tbody>
+<tr><td>所有網頁都逾時</td><td>代理是否正常運作、通訊協定和連接埠是否正確、目前的網路能否連上代理</td></tr>
+<tr><td>出現 407 或要求登入的視窗</td><td>使用者名稱和密碼、IP 白名單、要求驗證的主機和連接埠</td></tr>
+<tr><td>出口 IP 沒變化</td><td>是否選對設定、目標是否符合直連規則、是否選擇了系統代理</td></tr>
+<tr><td>設定自動切回原狀</td><td>其他代理擴充功能、Chrome 企業政策、瀏覽器或系統管理軟體</td></tr></tbody></table>
+<h2 id="layers">依照這六個步驟排解</h2>
+<p>使用本機用戶端時，請先<a href="/zh-tw/guides/chrome-local-proxy/">核對 127.0.0.1 的監聽通訊協定和連接埠</a>。僅憑 7890 這個連接埠號無法判斷該選 HTTP 還是 SOCKS5。</p>
+<ol>
+<li><strong>網路：</strong>切換到直連，開啟兩個不同的網站。如果都打不開，先解決網路問題。</li>
+<li><strong>代理位址：</strong>核對服務供應商管理介面顯示的主機和連接埠，確認方案仍有效，且允許從目前的網路連線。</li>
+<li><strong>通訊協定：</strong>HTTP、HTTPS、SOCKS4 和 SOCKS5 無法任意互換。請依服務供應商提供的類型選擇。</li>
+<li><strong>驗證：</strong>遇到 407 時請參考<a href="/zh-tw/guides/chrome-proxy-authentication-407/">代理驗證疑難排解</a>。</li>
+<li><strong>直連規則：</strong>檢查目前代理的專用白名單和全局白名單，看目標是否會直連。需要比較時，請保留原有設定，另建一組設定來測試。</li>
+<li><strong>控制權：</strong>在 <code>chrome://extensions</code> 只啟用一個代理擴充功能，再到 <code>chrome://policy</code> 查看所屬機構是否強制使用特定代理。</li></ol>
+<h2 id="modes">直連、系統代理和自訂代理有什麼差異？</h2>
+<p>選擇直連時，Chrome 不使用代理。選擇系統代理時，Chrome 會沿用作業系統的設定。選擇自訂代理時，ProxyFox 會將你填寫的 HTTP、HTTPS 或 SOCKS 代理設定套用至 Chrome。設定生效後，還需要確認能否連上代理。</p>
+<h2 id="test">正確使用連線測試</h2>
+<p>v1.4.5 候選版若發現測試目標符合直連規則，就會略過測試，不送出要求，因此無法驗證代理。測試不會跟隨重新導向。即使能連線至目標，也無法據此確認實際的代理出口。執行測試後，請分別確認是否已套用待測設定、能否連線至目標，以及是否已還原先前的設定。</p>
+<div class="callout"><strong>看到憑證警告，先別急著改代理設定。</strong>如果 HTTPS 網頁出現憑證警告，可能是代理或企業閘道正在進行 TLS 檢查。請由網路管理員部署受信任的憑證，切勿略過 Chrome 的警告。</div>
+<h2 id="evidence">聯絡支援時，請提供以下資訊</h2>
+<ul>
+<li>Chrome 版本和作業系統</li>
+<li>代理通訊協定、主機（可遮蔽部分資訊）和連接埠</li>
+<li>直連能否正常上網</li>
+<li>具體錯誤碼，例如 <code>ERR_PROXY_CONNECTION_FAILED</code>、<code>ERR_TUNNEL_CONNECTION_FAILED</code> 或 407</li>
+<li>是否有企業政策或其他代理擴充功能</li>
+<li>連線測試在哪個步驟出錯、花了多少時間。請勿傳送密碼或完整設定檔。</li></ul>
+<p>若仍無法解決，可先移除敏感資訊，再到 <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a> 回報。</p><a class="all-guides" href="/zh-tw/#guides">← 檢視全部指南</a>
+</article>
+<aside class="article-aside">
+<h2>本頁內容</h2>
+<ol>
+<li><a href="#symptom">常見狀況</a></li>
+<li><a href="#layers">六步排解</a></li>
+<li><a href="#modes">模式差異</a></li>
+<li><a href="#test">連線測試</a></li>
+<li><a href="#evidence">蒐集問題資訊</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-not-working-zh-tw">安裝 ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/zh-tw/product-facts/">產品說明</a> · <a href="/zh-tw/privacy.html">隱私權政策</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

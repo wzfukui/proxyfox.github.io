@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR</title>
+<meta content="Configurez dans ProxyFox les exceptions de Chrome pour l’intranet. Comparez noms d’hôte, caractères génériques, plages IP, IPv6 et &lt;local&gt;, puis vérifiez quelles requêtes passent en direct." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/proxy-bypass-list/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/proxy-bypass-list/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/proxy-bypass-list/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR" property="og:title"/>
+  <meta content="Configurez dans ProxyFox les exceptions de Chrome pour l’intranet. Comparez noms d’hôte, caractères génériques, plages IP, IPv6 et &lt;local&gt;, puis vérifiez quelles requêtes passent en direct." property="og:description"/>
+  <meta content="https://proxyfox.io/fr/guides/proxy-bypass-list/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="fr_FR" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR" name="twitter:title"/>
+  <meta content="Configurez dans ProxyFox les exceptions de Chrome pour l’intranet. Comparez noms d’hôte, caractères génériques, plages IP, IPv6 et &lt;local&gt;, puis vérifiez quelles requêtes passent en direct." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/fr/guides/proxy-bypass-list/#page",
+      "url": "https://proxyfox.io/fr/guides/proxy-bypass-list/",
+      "name": "Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR",
+      "headline": "Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR",
+      "description": "Configurez dans ProxyFox les exceptions de Chrome pour l’intranet. Comparez noms d’hôte, caractères génériques, plages IP, IPv6 et \u003clocal>, puis vérifiez quelles requêtes passent en direct.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/fr/guides/proxy-bypass-list/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/fr/guides/proxy-bypass-list/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/fr/guides/proxy-bypass-list/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://proxyfox.io/fr/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR",
+          "item": "https://proxyfox.io/fr/guides/proxy-bypass-list/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/fr/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigation principale" class="site-nav" data-open="false"><a href="/fr/#features">Fonctionnalités</a><a aria-current="page" href="/fr/#guides">Guides</a><a href="/fr/product-facts/">Fiche technique</a><a href="/fr/compare/switchyomega-alternative/">Comparer</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Langue · Français" class="language-link">FR</summary>
+<div class="languages"><a href="/guides/proxy-bypass-list/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/proxy-bypass-list/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/proxy-bypass-list/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/proxy-bypass-list/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/proxy-bypass-list/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/proxy-bypass-list/" hreflang="de" lang="de">Deutsch</a><a aria-current="page" href="/fr/guides/proxy-bypass-list/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/proxy-bypass-list/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/proxy-bypass-list/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/proxy-bypass-list/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Ouvrir le menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/fr/">ProxyFox</a><span>/</span><a href="/fr/#guides">Guides</a><span>/</span><span>Exceptions de proxy</span></div>
+<div class="article-header">
+<p class="eyebrow">Guide ProxyFox</p>
+<h1>Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR</h1>
+<p>Votre intranet est accessible directement par IP, mais la connexion passe par le proxy si vous utilisez le nom d’hôte ? Vérifiez l’hôte dans la barre d’adresse. Chrome choisit le proxy avant de résoudre le nom d’hôte en adresse IP.</p>
+<div class="article-meta"><span>ProxyFox</span><span>Publié le <time datetime="2026-08-30">2026-08-30</time></span><span>Mis à jour le <time datetime="2027-01-02">2027-01-02</time></span></div>
+</div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Accéder à un site sans passer par le proxy</strong>
+<p>Modifiez le profil de proxy dans ProxyFox. Dans la liste des exceptions, saisissez le nom d’hôte exact, par exemple <code>wiki.example.com</code>, sur une ligne distincte. Enregistrez et activez le profil. Si vous ouvrez aussi le site par son adresse IP, ajoutez-la sur une autre ligne.</p></div>
+<h2 id="formats">Quelles adresses sont jointes directement ?</h2>
+<p>Chaque ligne représente une règle ProxyFox distincte. Si elle s’applique, Chrome envoie la requête directement à sa destination. Sinon, d’autres règles ou les paramètres par défaut de Chrome peuvent tout de même entraîner une connexion directe.</p>
+<table class="comparison-table">
+<caption>Exemples d’exceptions dans ProxyFox</caption>
+<thead>
+<tr><th scope="col">Règle</th><th scope="col">Correspond</th><th scope="col">Ne correspond pas</th></tr></thead>
+<tbody>
+<tr><td><code>wiki.example.com</code></td><td><code>wiki.example.com</code></td><td><code>docs.example.com</code></td></tr>
+<tr><td><code>*.example.com</code></td><td><code>example.com</code></td><td><code>example.net</code></td></tr>
+<tr><td><code>.example.com</code></td><td><code>docs.example.com</code></td><td><code>myexample.com</code></td></tr>
+<tr><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com</code></td></tr>
+<tr><td><code>10.20.30.8</code></td><td><code>10.20.30.8</code></td><td><code>10.20.30.9</code></td></tr>
+<tr><td><code>10.20.30.0/24</code></td><td><code>10.20.30.8</code></td><td><code>wiki.example.com</code></td></tr>
+<tr><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::6]</code></td></tr>
+<tr><td><code>2001:db8::/32</code></td><td><code>[2001:db8::6]</code></td><td><code>[2001:db9::6]</code></td></tr>
+<tr><td><code>&lt;local&gt;</code></td><td><code>printer</code></td><td><code>printer.example.com</code></td></tr>
+</tbody>
+</table>
+<h2 id="wildcard">Les caractères génériques couvrent-ils le domaine racine ?</h2>
+<p>Dans ProxyFox, <code>*.example.com</code> et <code>.example.com</code> couvrent tous deux <code>example.com</code> et ses sous-domaines. La <a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">fonction expandWhitelist de ProxyFox</a> ajoute le domaine racine avant de transmettre la liste à Chrome. Dans la <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass_list">liste bypassList native de Chrome</a>, chacun de ces motifs pris isolément ne couvre que les sous-domaines.</p>
+<p>Pour limiter l’exception à un service précis, indiquez le schéma et le port comme dans <code>https://wiki.example.com:8443</code>. La règle s’applique à tous les chemins de ce service. N’y ajoutez ni chemin d’accès, ni paramètres de requête, ni identifiants.</p>
+<h2 id="cidr">Pourquoi une règle CIDR ne s’applique-t-elle pas au nom d’hôte de l’intranet ?</h2>
+<p>Supposons que votre DNS interne résolve <code>wiki.example.com</code> en <code>10.20.30.8</code>. Une règle limitée à <code>10.20.30.0/24</code> couvre <code>http://10.20.30.8/</code> mais laisse de côté <code>http://wiki.example.com/</code>. Chrome n’applique les règles CIDR qu’aux adresses IP écrites directement dans l’URL. Pour couvrir les deux modes d’accès à ce serveur, utilisez deux lignes.</p>
+<pre><code># Documentation interne
+wiki.example.com
+10.20.30.8  # Cet hôte uniquement</code></pre>
+<p>ProxyFox ignore les commentaires commençant par <code>#</code> lors de la lecture des règles. En IPv6, placez une adresse individuelle entre crochets, comme <code>[2001:db8::5]</code>. Omettez les crochets pour une plage telle que <code>2001:db8::/32</code>. Ces exemples illustrent le format. Remplacez-les uniquement par les hôtes ou plages approuvés pour votre réseau.</p>
+<h2 id="local">Quelle différence entre localhost et &lt;local&gt; ?</h2>
+<p>Chrome se connecte normalement en direct aux adresses de bouclage telles que <code>localhost</code>, <code>127.0.0.1</code> et <code>[::1]</code>. Une page de développement locale ne permet pas de vérifier l’IP de sortie du proxy. Même si votre <strong>serveur proxy</strong> écoute sur <code>127.0.0.1:7890</code>, Chrome examine l’<strong>URL de destination</strong> pour déterminer si une exception s’applique. Voir les <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">notes de Chromium sur les exceptions implicites et les plages IP</a>.</p>
+<p><code>&lt;local&gt;</code> correspond aux noms d’hôte simples, sans point, qui ne sont pas des adresses IP. Cette règle couvre <code>printer</code> mais exclut <code>printer.example.com</code> et les plages IP de votre réseau local. Pour une seule imprimante, utilisez le nom exact <code>printer</code> afin de limiter la portée de l’exception.</p>
+<h2 id="scope">Comment les règles globales et celles du profil se combinent-elles ?</h2>
+<p class="locale-note">Les libellés des boutons en français correspondent à la version candidate v1.4.5. La version v1.4.3 du Chrome Web Store ne propose pas encore d’interface en français.</p>
+<p>Supposons que vous ajoutiez <code>wiki.example.com</code> aux exceptions globales et <code>build.example.com</code> au profil Bureau. Cochez « Ajouter les exceptions globales aux règles ci-dessous » pour accéder aux deux sites en direct avec ce profil. Si vous décochez la case, seule la règle pour <code>build.example.com</code> s’applique au profil Bureau.</p>
+<p id="limits">Si Chrome se connecte directement à un site de manière inattendue, vérifiez les noms exacts et les caractères génériques qui se recoupent dans les deux listes. Les exceptions permettent d’exclure une destination du proxy actif. Elles ne peuvent pas sélectionner un autre profil selon le site.</p>
+<h2 id="practice">Comment vérifier une exception ?</h2>
+<ol>
+<li><strong>Choisissez deux destinations.</strong> Dans un environnement de test autorisé, choisissez un site intranet à joindre directement et un second site qui doit passer par le proxy. Vérifiez que le second ne figure dans aucune des deux listes. Utilisez des services dont vous êtes autorisé à consulter les journaux.</li>
+<li><strong>Comparez les journaux.</strong> Activez le profil et ouvrez les deux pages. Vérifiez que chaque serveur a reçu une nouvelle requête. Le journal du proxy devrait mentionner la seconde destination. Pour le site en connexion directe, seul le serveur de destination devrait enregistrer la requête. À eux seuls, le chargement d’une page ou l’absence d’une entrée dans un journal ne prouvent pas le trajet suivi.</li>
+<li><strong>Vérifiez les redirections.</strong> Si l’intranet vous redirige vers un autre hôte pour vous identifier, Chrome évalue cet hôte séparément. Avant d’ajouter une règle spécifique, vérifiez si l’authentification doit aussi se faire en connexion directe.</li></ol>
+<div class="callout"><strong>Version v1.4.3 du Chrome Web Store et version candidate v1.4.5</strong>
+<p>Avec la version du Chrome Web Store, un test réussi peut correspondre à une requête directe. Dans la version candidate v1.4.5, essayez de définir temporairement <code>http://localhost/</code> comme cible dans « Options du test ». Avec les règles par défaut de Chrome, ProxyFox devrait ignorer le test sans modifier les paramètres de proxy ni envoyer de requête. Il ne peut alors pas vérifier le proxy. Rétablissez ensuite votre URL de test initiale.</p>
+<p>Pour les cibles hors exceptions, la version candidate applique temporairement le profil et ne suit pas les redirections. Elle indique séparément si les paramètres ont été appliqués, si la cible est accessible et si les paramètres ont été rétablis. Aucun de ces résultats ne prouve quelle IP de sortie a été utilisée.</p></div>
+<h2 id="next">Autres pistes de dépannage</h2>
+<p>Vérifiez <a href="/fr/guides/chrome-local-proxy/">l’adresse, le protocole et le port de votre proxy local</a> ou consultez le guide sur <a href="/fr/guides/socks5-proxy-chrome/">SOCKS5 dans Chrome et les limites de l’authentification</a>. Si le second site ne se charge pas non plus, <a href="/fr/guides/chrome-proxy-not-working/">diagnostiquez la connexion au proxy dans Chrome</a>. En cas d’erreur HTTP 407, vérifiez <a href="/fr/guides/chrome-proxy-authentication-407/">l’authentification auprès du proxy</a>.</p>
+<a class="all-guides" href="/fr/#guides">← Voir tous les guides</a>
+</article>
+<aside class="article-aside">
+<h2>Sur cette page</h2>
+<ol>
+<li><a href="#formats">Exemples de règles</a></li>
+<li><a href="#wildcard">Domaines et caractères génériques</a></li>
+<li><a href="#cidr">CIDR et IPv6</a></li>
+<li><a href="#local">Localhost et noms courts</a></li>
+<li><a href="#scope">Règles globales et par profil</a></li>
+<li><a href="#practice">Vérifier une exception</a></li>
+<li><a href="#next">Dépannage</a></li>
+</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-fr">Installer ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/fr/privacy.html">Confidentialité</a> · <a href="https://github.com/wzfukui/ProxyFox">Code source</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

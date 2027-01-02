@@ -1,44 +1,151 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Chrome proxy bypass list for local networks, domains and CIDR</title>
-<meta name="description" content="Set Chrome proxy exceptions in ProxyFox for intranet sites. Compare hostnames, wildcards, IP ranges, IPv6 and &lt;local&gt;, then check which requests go direct.">
-<link rel="canonical" href="https://proxyfox.io/en/guides/proxy-bypass-list/">
-<link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/guides/proxy-bypass-list/">
-<link rel="alternate" hreflang="en" href="https://proxyfox.io/en/guides/proxy-bypass-list/">
-<link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/guides/proxy-bypass-list/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Chrome proxy bypass list for local networks, domains and CIDR">
-<meta property="og:description" content="Set Chrome proxy exceptions in ProxyFox for intranet sites. Compare hostnames, wildcards, IP ranges, IPv6 and &lt;local&gt;, then check which requests go direct.">
-<meta property="og:url" content="https://proxyfox.io/en/guides/proxy-bypass-list/">
-<meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../../css/styles.css">
-<link rel="icon" href="../../../favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chrome proxy bypass list for local networks, domains and CIDR","description":"Set Chrome proxy exceptions in ProxyFox for intranet sites. Compare hostnames, wildcards, IP ranges, IPv6 and \u003clocal>, then check which requests go direct.","datePublished":"2026-08-30","dateModified":"2027-01-01","inLanguage":"en","author":{"@type":"Organization","name":"ProxyFox","url":"https://proxyfox.io/"},"mainEntityOfPage":"https://proxyfox.io/en/guides/proxy-bypass-list/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProxyFox","item":"https://proxyfox.io/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://proxyfox.io/en/#guides"},{"@type":"ListItem","position":3,"name":"Proxy bypass list","item":"https://proxyfox.io/en/guides/proxy-bypass-list/"}]}]}</script>
+<meta content="Set Chrome proxy exceptions in ProxyFox for intranet sites. Compare hostnames, wildcards, IP ranges, IPv6 and &lt;local&gt;, then check which requests go direct." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/proxy-bypass-list/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/proxy-bypass-list/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/proxy-bypass-list/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome proxy bypass list for local networks, domains and CIDR" property="og:title"/>
+  <meta content="Set Chrome proxy exceptions in ProxyFox for intranet sites. Compare hostnames, wildcards, IP ranges, IPv6 and &lt;local&gt;, then check which requests go direct." property="og:description"/>
+  <meta content="https://proxyfox.io/en/guides/proxy-bypass-list/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="en_US" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome proxy bypass list for local networks, domains and CIDR" name="twitter:title"/>
+  <meta content="Set Chrome proxy exceptions in ProxyFox for intranet sites. Compare hostnames, wildcards, IP ranges, IPv6 and &lt;local&gt;, then check which requests go direct." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/en/guides/proxy-bypass-list/#page",
+      "url": "https://proxyfox.io/en/guides/proxy-bypass-list/",
+      "name": "Chrome proxy bypass list for local networks, domains and CIDR",
+      "headline": "Chrome proxy bypass list for local networks, domains and CIDR",
+      "description": "Set Chrome proxy exceptions in ProxyFox for intranet sites. Compare hostnames, wildcards, IP ranges, IPv6 and \u003clocal>, then check which requests go direct.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/en/guides/proxy-bypass-list/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/en/guides/proxy-bypass-list/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/en/guides/proxy-bypass-list/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://proxyfox.io/en/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome proxy bypass list for local networks, domains and CIDR",
+          "item": "https://proxyfox.io/en/guides/proxy-bypass-list/"
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="/en/"><img src="../../../images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="Main navigation" data-open="false"><a href="/en/#features">Features</a><a href="/en/#guides" aria-current="page">Guides</a><a href="/en/product-facts/">Product facts</a><a href="/en/compare/switchyomega-alternative/">Compare</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/guides/proxy-bypass-list/" hreflang="zh-CN">中文</a><button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/en/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Main navigation" class="site-nav" data-open="false"><a href="/en/#features">Features</a><a aria-current="page" href="/en/#guides">Guides</a><a href="/en/product-facts/">Product facts</a><a href="/en/compare/switchyomega-alternative/">Compare</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Language · English" class="language-link">EN</summary>
+<div class="languages"><a href="/guides/proxy-bypass-list/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a aria-current="page" href="/en/guides/proxy-bypass-list/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/proxy-bypass-list/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/proxy-bypass-list/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/proxy-bypass-list/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/proxy-bypass-list/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/proxy-bypass-list/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/proxy-bypass-list/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/proxy-bypass-list/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/proxy-bypass-list/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Open menu" class="menu-button" type="button">☰</button></div></div></header>
 <main id="main">
-<section class="article-hero"><div class="container">
+<section class="article-hero">
+<div class="container">
 <div class="breadcrumbs"><a href="/en/">ProxyFox</a><span>/</span><a href="/en/#guides">Guides</a><span>/</span><span>Proxy bypass list</span></div>
 <div class="article-header">
 <p class="eyebrow">ProxyFox guide</p>
 <h1>Chrome proxy bypass list for local networks, domains and CIDR</h1>
 <p>Can you open an intranet site by IP address while its hostname still goes through the proxy? Check the host in the address bar. Chrome chooses a proxy before resolving the hostname to an IP address.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Published <time datetime="2026-08-30">2026-08-30</time></span><span>Updated <time datetime="2027-01-01">2027-01-01</time></span></div>
-</div></div></section>
+<div class="article-meta"><span>ProxyFox</span><span>Published <time datetime="2026-08-30">2026-08-30</time></span><span>Updated <time datetime="2027-01-02">2027-01-02</time></span></div>
+</div></div>
+</section>
 <div class="container article-layout">
 <article class="article-body">
-<div class="answer-block"><strong>To bypass the proxy for one site</strong><p>Edit the proxy profile in ProxyFox. Put the exact hostname, such as <code>wiki.example.com</code>, on its own line in the whitelist. Save and activate the profile. If you also open the site by IP address, add that address on a separate line.</p></div>
+<div class="answer-block"><strong>To bypass the proxy for one site</strong>
+<p>Edit the proxy profile in ProxyFox. Put the exact hostname, such as <code>wiki.example.com</code>, on its own line in the whitelist. Save and activate the profile. If you also open the site by IP address, add that address on a separate line.</p></div>
 <h2 id="formats">Which addresses go direct?</h2>
 <p>Read each row as a separate ProxyFox rule. A match sends the request directly to its destination. Other rules or Chrome defaults may still send unmatched requests directly to the destination.</p>
 <table class="comparison-table">
 <caption>ProxyFox bypass rule examples</caption>
-<thead><tr><th scope="col">Rule</th><th scope="col">Matches</th><th scope="col">Does not match</th></tr></thead>
+<thead>
+<tr><th scope="col">Rule</th><th scope="col">Matches</th><th scope="col">Does not match</th></tr></thead>
 <tbody>
 <tr><td><code>wiki.example.com</code></td><td><code>wiki.example.com</code></td><td><code>docs.example.com</code></td></tr>
 <tr><td><code>*.example.com</code></td><td><code>example.com</code></td><td><code>example.net</code></td></tr>
@@ -52,9 +159,9 @@
 </tbody>
 </table>
 <h2 id="wildcard">Do wildcards include the root domain?</h2>
-<p>In ProxyFox, both <code>*.example.com</code> and <code>.example.com</code> cover <code>example.com</code> and its subdomains. The <a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">expandWhitelist function in ProxyFox</a> adds the root domain before handing the list to Chrome. In <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass-list">Chrome’s native bypassList</a>, each of those patterns on its own matches subdomains only.</p>
+<p>In ProxyFox, both <code>*.example.com</code> and <code>.example.com</code> cover <code>example.com</code> and its subdomains. The <a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">expandWhitelist function in ProxyFox</a> adds the root domain before handing the list to Chrome. In <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass_list">Chrome’s native bypassList</a>, each of those patterns on its own matches subdomains only.</p>
 <p>To limit the exception to a specific service, include the scheme and port as in <code>https://wiki.example.com:8443</code>. The rule covers all paths on that service. Leave paths, query strings and credentials out of the rule.</p>
-<h2 id="cidr">Why does an intranet hostname miss a CIDR rule?</h2>
+<h2 id="cidr">Why does an intranet domain still use the proxy after I add its IP range?</h2>
 <p>Suppose your internal DNS resolves <code>wiki.example.com</code> to <code>10.20.30.8</code>. A single rule for <code>10.20.30.0/24</code> matches <code>http://10.20.30.8/</code> and misses <code>http://wiki.example.com/</code>. Chrome applies CIDR rules only to IP addresses written directly in the URL. To cover both ways of reaching that one server, use two lines.</p>
 <pre><code># Internal documentation
 wiki.example.com
@@ -67,15 +174,20 @@ wiki.example.com
 <p>Suppose you put <code>wiki.example.com</code> in the Global Whitelist and <code>build.example.com</code> in your Office profile. Check “Use global whitelist” and both sites go direct under Office. Uncheck it and the Office profile keeps only the rule for <code>build.example.com</code>.</p>
 <p id="limits">If a site unexpectedly goes direct, check both lists for exact names and overlapping wildcards. Bypass rules can exclude a destination from the active proxy. They cannot select another proxy profile by site.</p>
 <h2 id="practice">How can I verify a bypass?</h2>
-<ol><li><strong>Choose two destinations.</strong> In an approved test environment, pick an intranet site that should go direct and a second site that should use the proxy. Check that the second site is outside both lists. Use services whose logs you have permission to inspect.</li>
+<ol>
+<li><strong>Choose two destinations.</strong> In an approved test environment, pick an intranet site that should go direct and a second site that should use the proxy. Check that the second site is outside both lists. Use services whose logs you have permission to inspect.</li>
 <li><strong>Compare the logs.</strong> Activate the profile and open both pages. Confirm that each server received a fresh request. The proxy should record the second destination. For the direct site, expect a matching record only on the destination server. A page loading or a missing log entry alone cannot establish the route.</li>
 <li><strong>Check redirects.</strong> If the intranet site redirects you to a separate sign-in host, Chrome evaluates that host separately. Confirm whether sign-in traffic should also go direct before adding a specific rule.</li></ol>
-<div class="callout"><strong>Store version v1.4.3 and release candidate v1.4.5</strong><p>In the store version, a successful connection test can include a direct request. In the v1.4.5 release candidate, try temporarily setting the target to <code>http://localhost/</code> under “Test settings”. With Chrome’s default rules, ProxyFox should skip the test without changing proxy settings or sending a request. It cannot verify the proxy in this case. Restore your original test URL afterward.</p>
+<div class="callout"><strong>Store version v1.4.3 and release candidate v1.4.5</strong>
+<p>In the store version, a successful connection test can include a direct request. In the v1.4.5 release candidate, try temporarily setting the target to <code>http://localhost/</code> under “Test settings”. With Chrome’s default rules, ProxyFox should skip the test without changing proxy settings or sending a request. It cannot verify the proxy in this case. Restore your original test URL afterward.</p>
 <p>For targets outside the bypass rules, the candidate applies the profile temporarily and does not follow redirects. It reports settings applied, target reachable and settings restored separately. None of these results proves which exit IP was used.</p></div>
 <h2 id="next">Related troubleshooting</h2>
 <p>Check your <a href="/en/guides/chrome-local-proxy/">local proxy address, protocol and port</a> or review <a href="/en/guides/socks5-proxy-chrome/">Chrome SOCKS5 setup and authentication limits</a>. If the second site also fails, <a href="/en/guides/chrome-proxy-not-working/">troubleshoot the Chrome proxy connection</a>. For HTTP 407, check <a href="/en/guides/chrome-proxy-authentication-407/">proxy authentication</a>.</p>
+<a class="all-guides" href="/en/#guides">← View all guides</a>
 </article>
-<aside class="article-aside"><h2>On this page</h2><ol>
+<aside class="article-aside">
+<h2>On this page</h2>
+<ol>
 <li><a href="#formats">Rule examples</a></li>
 <li><a href="#wildcard">Domains and wildcards</a></li>
 <li><a href="#cidr">CIDR and IPv6</a></li>
@@ -83,4 +195,11 @@ wiki.example.com
 <li><a href="#scope">Global and profile rules</a></li>
 <li><a href="#practice">Verify a bypass</a></li>
 <li><a href="#next">Troubleshooting</a></li>
-</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-en">Install ProxyFox</a></aside></div></main><footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/en/privacy.html">Privacy</a> · <a href="https://github.com/wzfukui/ProxyFox">Source</a></span></div></div></footer><script src="../../../js/main.js"></script></body></html>
+</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-en">Install ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/en/privacy.html">Privacy</a> · <a href="https://github.com/wzfukui/ProxyFox">Source</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

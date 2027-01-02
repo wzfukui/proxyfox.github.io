@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ProxyFox | パソコン版 Chrome で HTTP・SOCKS5 プロキシを切り替え</title>
+<meta content="ProxyFox はパソコン版 Chrome 向けのオープンソース拡張機能です。お手持ちの HTTP・HTTPS・SOCKS プロキシを切り替えられます。ブロック回避用のブラウザではなく、プロキシサービスも提供しません。" name="description"/>
+<meta content="#0d2b3b" name="theme-color"/>
+<link href="/ja/site.webmanifest" rel="manifest"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/images/proxyfox-logo-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/images/proxyfox-logo-128.png" rel="apple-touch-icon"/><link href="/css/styles.css" rel="stylesheet"/>
+  <link href="https://proxyfox.io/ja/" rel="canonical"/>
+  <link href="https://proxyfox.io/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="x-default" rel="alternate"/>
+  <meta content="website" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="ProxyFox | パソコン版 Chrome で HTTP・SOCKS5 プロキシを切り替え" property="og:title"/>
+  <meta content="ProxyFox はパソコン版 Chrome 向けのオープンソース拡張機能です。お手持ちの HTTP・HTTPS・SOCKS プロキシを切り替えられます。ブロック回避用のブラウザではなく、プロキシサービスも提供しません。" property="og:description"/>
+  <meta content="https://proxyfox.io/ja/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ja_JP" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="ProxyFox | パソコン版 Chrome で HTTP・SOCKS5 プロキシを切り替え" name="twitter:title"/>
+  <meta content="ProxyFox はパソコン版 Chrome 向けのオープンソース拡張機能です。お手持ちの HTTP・HTTPS・SOCKS プロキシを切り替えられます。ブロック回避用のブラウザではなく、プロキシサービスも提供しません。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://proxyfox.io/ja/#page",
+      "url": "https://proxyfox.io/ja/",
+      "name": "ProxyFox | パソコン版 Chrome で HTTP・SOCKS5 プロキシを切り替え",
+      "headline": "パソコン版 Chrome でプロキシを切り替え",
+      "description": "ProxyFox はパソコン版 Chrome 向けのオープンソース拡張機能です。お手持ちの HTTP・HTTPS・SOCKS プロキシを切り替えられます。ブロック回避用のブラウザではなく、プロキシサービスも提供しません。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "dateModified": "2027-01-02",
+      "mainEntity": {
+        "@id": "https://proxyfox.io/ja/#extension"
+      },
+      "mentions": {
+        "@id": "https://proxyfox.io/ja/#candidate"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://proxyfox.io/ja/#extension",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/ja/",
+      "description": "ProxyFox は、ご自身で管理するプロキシサーバーを設定・切り替えできる、パソコン版 Chrome 向けの無料のオープンソース拡張機能です。Manifest V3 に対応しています。プロキシ接続サービスの販売は行っていません。VPN 機能もありません。",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "softwareRequirements": "Chrome 114+",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ],
+      "softwareVersion": "1.4.3",
+      "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://github.com/wzfukui/ProxyFox/blob/main/LICENSE",
+      "featureList": [
+        "HTTP、HTTPS、SOCKS4、SOCKS5 に対応",
+        "共通・プロファイル別の直接接続ルール",
+        "テスト先とタイムアウトを指定可能",
+        "初期設定では認証情報を除いてエクスポート"
+      ]
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://proxyfox.io/ja/#candidate",
+      "name": "v1.4.5 リリース候補版の ZIP をダウンロード",
+      "version": "1.4.5",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
+      "description": "Chrome ウェブストア版 v1.4.3 · v1.4.5 は審査中 v1.4.5 候補版では 7 言語を追加。初回インストール時に編集可能なローカル設定例が 3 件用意されます。自動で有効になることはありません。インポート前には競合を確認でき、何も変更せずにキャンセルすることもできます。",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "sha256": "0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proxyfox.io/ja/#faq",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ProxyFox はプロキシサーバーを提供していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。信頼できる提供元からプロキシのホスト、ポート、認証情報を入手してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "すべてのサイトへのアクセス権限が必要なのはなぜですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\u003call_urls> は、各サイトでプロキシ認証イベントを受け取るために使用します。また、接続テストの開始時に fetch で指定のテスト URL にクロスオリジンリクエストを送るためにも使用します。閲覧ページの内容の読み取りや変更には使用しません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "認証情報は同期やアップロードの対象ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。設定は現在の Chrome プロファイルの chrome.storage.local に保存します。ローカルストレージには認証情報を暗号化して保管する機能はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "SwitchyOmega の設定をインポートできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "現在はできません。ProxyFox はバージョン情報を含む独自の JSON 形式を使います。SwitchyOmega や ZeroOmega のエクスポートファイルはそのままでは読み込めません。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="container header-inner"><a aria-label="ProxyFox ホーム" class="brand" href="/ja/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="メインナビゲーション" class="site-nav" data-open="false"><a href="#workflow">仕組み</a><a href="#features">機能</a><a href="#guides">ガイド</a><a href="/ja/product-facts/">製品仕様</a><a href="/ja/compare/switchyomega-alternative/">比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="言語 · 日本語" class="language-link">JA</summary>
+<div class="languages"><a href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a aria-current="page" href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="メニューを開く" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<p class="eyebrow">オープンソース · ローカル保存 · Manifest V3</p>
+<h1>パソコン版 Chrome でプロキシを切り替え</h1>
+<p class="hero-lead">ProxyFox はパソコン版 Chrome 向けのオープンソース拡張機能です。お手持ちの HTTP・HTTPS・SOCKS プロキシを切り替えられます。ブロック回避用のブラウザではなく、プロキシサービスも提供しません。</p>
+<p class="mobile-install">スマートフォンでご覧の方は、パソコンの Chrome で proxyfox.io/ja/ を開いてインストールしてください。</p>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-ja">Chrome ウェブストアで v1.4.3 を見る <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">ソースコードを見る</a></div>
+<ul class="trust-strip">
+<li>無料・オープンソース</li>
+<li>広告・アクセス解析なし</li>
+<li>候補版は 12 言語に対応</li>
+<li>設定はローカルに保存</li></ul></div>
+<div aria-label="プロキシ切り替えの流れ" class="control-panel">
+<div class="panel-head"><span>プロキシの切り替え処理</span><span class="panel-status">適用済み</span></div>
+<ol class="route-line">
+<li>選択</li>
+<li>検証</li>
+<li>適用</li>
+<li>確認</li></ol>
+<div class="panel-config">
+<div><strong>オフィス / QA</strong><code>HTTPS · proxy.example · 8443</code></div><span>認証先が一致</span></div></div></div>
+</section>
+<section class="section" id="workflow">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">切り替えの仕組み</p>
+<h2>どの設定が有効か、ひと目でわかる</h2>
+<p>ProxyFox はプロキシの選択から適用結果の確認までを一連の操作として扱います。切り替えが成功したかどうかをランプの色だけで判断する必要はありません。</p></div>
+<div class="workflow-grid">
+<article class="workflow-card" data-step="01 / CHOOSE">
+<h3>信頼できるプロファイルを選択</h3>
+<p>直接モード、システムプロキシ、ご自身で設定した HTTP・HTTPS・SOCKS プロファイルを切り替えられます。</p>
+</article>
+<article class="workflow-card" data-step="02 / MATCH">
+<h3>認証先を照合</h3>
+<p>プロキシのホストとポートを、使用中またはテスト中の HTTP・HTTPS プロファイルと照合します。両方が一致した場合に限り、認証情報を送信します。</p>
+</article>
+<article class="workflow-card" data-step="03 / APPLY">
+<h3>設定と表示をまとめて更新</h3>
+<p>Chrome の設定と拡張機能の状態を同期し、実際の接続設定と画面表示のずれを防ぎます。</p>
+</article>
+<article class="workflow-card" data-step="04 / RESTORE">
+<h3>失敗時は復元を試行</h3>
+<p>保存、切り替え、削除、インポートに失敗した場合は、変更前の設定への復元を試みます。</p>
+</article></div></div>
+</section>
+<section class="section section-muted">
+<div class="container product-showcase">
+<div class="product-copy">
+<p class="eyebrow">操作画面</p>
+<h2>よく使う機能をひとつの画面に</h2>
+<p>切り替えはポップアップからすぐに。設定画面ではプロファイルや直接接続ルールの管理、接続テスト、インポートとエクスポートができます。アカウントも外部の管理画面も不要です。</p>
+<ul class="check-list">
+<li>HTTP、HTTPS、SOCKS4、SOCKS5 に対応</li>
+<li>共通・プロファイル別の直接接続ルール</li>
+<li>テスト先とタイムアウトを指定可能</li>
+<li>初期設定では認証情報を除いてエクスポート</li></ul></div>
+<figure class="product-frame">
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="ProxyFox のプロキシプロファイル管理画面" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>v1.4.5 候補版 · 初回インストール時の設定例です。ストア版 v1.4.3 では手動で追加してください。</figcaption></figure></div>
+</section>
+<section class="section" id="features">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">管理されたネットワーク向けの設計</p>
+<h2>開発やテストに役立つ機能</h2></div>
+<div class="feature-grid">
+<article class="feature-card"><span class="feature-mark">認証</span>
+<h3>認証が必要なプロキシ</h3>
+<p>HTTP・HTTPS プロキシの認証情報は現在の Chrome プロファイル内に保存されます。Chrome は SOCKS4・SOCKS5 の認証に対応していません。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">テスト</span>
+<h3>保存前に接続をテスト</h3>
+<p>v1.4.5 候補版では、設定の適用、テスト先への到達、元の設定への復元の結果を個別に表示します。直接接続の対象にはリクエストを送信しません。リダイレクトは追跡せず、出口 IP アドレスの確認も行いません。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">ルール</span>
+<h3>読みやすい直接接続ルール</h3>
+<p>ドメイン、ワイルドカード、IP アドレス、CIDR、IPv6 を使えます。コメントは独立した行にもルールの末尾にも書けます。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">JSON</span>
+<h3>エクスポートする情報を選択</h3>
+<p>初期設定では認証情報を除外します。明示的に含めるよう選択した場合に限り、平文で書き出します。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">MV3</span>
+<h3>Manifest V3</h3>
+<p>Chrome 114 以降で Service Worker を使用して動作します。外部サーバーからコードを読み込むことはありません。</p>
+</article>
+<article class="feature-card"><span class="feature-mark">I18N</span>
+<h3>リリース候補版は 12 言語に対応</h3>
+<p>中国語（簡体字・繁体字）、英語、日本語、韓国語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、ロシア語、ベトナム語、インドネシア語。</p>
+</article></div></div>
+</section>
+<section class="section section-dark">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">対応範囲</p>
+<h2>できること・できないこと</h2>
+<p>インストール前に機能の範囲を確認しておくと、用途に合うかどうかや通信の流れを判断しやすくなります。</p></div>
+<div class="boundary-grid">
+<article class="boundary-card">
+<h3>ProxyFox でできること</h3>
+<ul>
+<li>ご自身で管理するプロキシサーバーの設定と切り替え</li>
+<li>条件に一致するプロキシ認証要求への応答</li>
+<li>ローカルのプロファイルと直接接続ルールの管理</li>
+<li>新しい設定のテストと、テスト後の復元の試行</li></ul>
+</article>
+<article class="boundary-card">
+<h3>ProxyFox でできないこと</h3>
+<ul>
+<li>プロキシサーバーの提供、販売、推奨</li>
+<li>VPN としての動作や OS 全体のネットワーク設定の変更</li>
+<li>Chrome の証明書検証の回避</li>
+<li>ルールに応じたプロキシの自動切り替え（現在未対応）</li></ul>
+</article></div></div>
+</section>
+<section class="section section-muted" id="guides">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">実践ガイド</p>
+<h2>まずは正しい設定から</h2>
+<p>ネットワークの予備知識がなくてもわかるように、Chrome のプロキシ機能と制限を解説します。</p></div>
+<div class="guide-grid">
+<article class="guide-card guide-local"><span class="guide-label">127.0.0.1</span>
+<h3>Chrome でローカルプロキシを設定する</h3>
+<p>Clash や Mihomo の混合ポートを含め、クライアントがポート 8080、1080、7890 で受け付けるプロトコルを確認します。</p><a href="/ja/guides/chrome-local-proxy/">ローカルプロキシを設定する →</a>
+</article>
+<article class="guide-card"><span class="guide-label">基本ガイド</span>
+<h3>Chrome のプロキシ切り替えガイド</h3>
+<p>直接モード、システムプロキシ、拡張機能で管理するプロキシの違いを理解し、最初のプロファイルを作成します。</p><a href="/ja/guides/chrome-proxy-switcher/">ガイドを読む →</a>
+</article>
+<article class="guide-card"><span class="guide-label">SOCKS5</span>
+<h3>Chrome の SOCKS5 設定と認証の制限</h3>
+<p>ホストとポートの入力方法や、Chrome での認証とテストの制限を解説します。</p><a href="/ja/guides/socks5-proxy-chrome/">ガイドを読む →</a>
+</article>
+<article class="guide-card"><span class="guide-label">直接接続ルール</span>
+<h3>社内サイトにはプロキシを経由せずに接続する</h3>
+<p>ドメイン、ワイルドカード、CIDR、コメントを使い、直接接続ルールをわかりやすく管理します。</p><a href="/ja/guides/proxy-bypass-list/">ガイドを読む →</a>
+</article>
+<article class="guide-card"><span class="guide-label">トラブルシューティング</span>
+<h3>Chrome でプロキシが機能しないとき</h3>
+<p>ネットワーク、接続先、プロトコル、認証、経路、ポリシーのどこに問題があるかを切り分けます。</p><a href="/ja/guides/chrome-proxy-not-working/">診断を始める →</a>
+</article>
+<article class="guide-card"><span class="guide-label">HTTP 407</span>
+<h3>プロキシ認証に失敗するとき</h3>
+<p>認証画面が繰り返し表示される場合や、認証情報が拒否される場合、許可 IP アドレスで認証する場合の対処法を紹介します。</p><a href="/ja/guides/chrome-proxy-authentication-407/">ガイドを読む →</a>
+</article>
+<article class="guide-card"><span class="guide-label">プロトコルガイド</span>
+<h3>HTTP、SOCKS5、VPN</h3>
+<p>通信の対象範囲、プロトコルの機能、安全が確保される範囲を比べて選びます。</p><a href="/ja/guides/http-https-socks5-vpn/">接続方式を比較する →</a>
+</article>
+<article class="guide-card"><span class="guide-label">製品仕様</span>
+<h3>機能・権限・データ</h3>
+<p>ProxyFox の対応範囲を、根拠とともに 1 ページで確認できます。</p><a href="/ja/product-facts/">製品仕様を確認する →</a>
+</article>
+<article class="guide-card"><span class="guide-label">用途別の比較</span>
+<h3>ProxyFox と SwitchyOmega / ZeroOmega の比較</h3>
+<p>手動切り替え、自動ルール、移行のしやすさ、設定の複雑さ、向いている用途を比較します。</p><a href="/ja/compare/switchyomega-alternative/">比較を見る →</a>
+</article></div></div>
+</section>
+<section class="section" id="faq">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">よくある質問</p>
+<h2>インストール前に知っておきたいこと</h2></div>
+<div class="faq-list">
+<div class="faq-item"><button aria-controls="faq-e1" aria-expanded="false" class="faq-question" type="button">ProxyFox はプロキシサーバーを提供していますか？</button>
+<div class="faq-answer" hidden="" id="faq-e1">いいえ。信頼できる提供元からプロキシのホスト、ポート、認証情報を入手してください。</div></div>
+<div class="faq-item"><button aria-controls="faq-e2" aria-expanded="false" class="faq-question" type="button">すべてのサイトへのアクセス権限が必要なのはなぜですか？</button>
+<div class="faq-answer" hidden="" id="faq-e2"><code>&lt;all_urls&gt;</code> は、各サイトでプロキシ認証イベントを受け取るために使用します。また、接続テストの開始時に <code>fetch</code> で指定のテスト URL にクロスオリジンリクエストを送るためにも使用します。閲覧ページの内容の読み取りや変更には使用しません。</div></div>
+<div class="faq-item"><button aria-controls="faq-e3" aria-expanded="false" class="faq-question" type="button">認証情報は同期やアップロードの対象ですか？</button>
+<div class="faq-answer" hidden="" id="faq-e3">いいえ。設定は現在の Chrome プロファイルの chrome.storage.local に保存します。ローカルストレージには認証情報を暗号化して保管する機能はありません。</div></div>
+<div class="faq-item"><button aria-controls="faq-e4" aria-expanded="false" class="faq-question" type="button">SwitchyOmega の設定をインポートできますか？</button>
+<div class="faq-answer" hidden="" id="faq-e4">現在はできません。ProxyFox はバージョン情報を含む独自の JSON 形式を使います。SwitchyOmega や ZeroOmega のエクスポートファイルはそのままでは読み込めません。</div></div></div></div>
+</section>
+<section class="cta-band" id="download">
+<div class="container cta-grid">
+<div>
+<h2>信頼できるプロファイルを選んで、切り替えを始めましょう。</h2>
+<p class="version-status">Chrome ウェブストア版 v1.4.3 · v1.4.5 は審査中</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">v1.4.5 リリース候補版の ZIP をダウンロード</a> · 324,775 バイト · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">v1.4.5 候補版では 7 言語を追加。初回インストール時に編集可能なローカル設定例が 3 件用意されます。自動で有効になることはありません。インポート前には競合を確認でき、何も変更せずにキャンセルすることもできます。</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-ja">Chrome ウェブストアで v1.4.3 を見る ↗</a></div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="/ja/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<p>開発、テスト、企業ネットワークで使える、オープンソースの Chrome プロキシ切り替えツール。</p></div>
+<div class="footer-column">
+<h2>製品</h2>
+<ul>
+<li><a href="#features">機能</a></li>
+<li><a href="#download">インストール</a></li>
+<li><a href="/ja/product-facts/">製品仕様</a></li>
+<li><a href="/ja/compare/switchyomega-alternative/">比較</a></li></ul></div>
+<div class="footer-column">
+<h2>サポート</h2>
+<ul>
+<li><a href="#guides">ガイド</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/issues">問題を報告</a></li>
+<li><a href="mailto:support@proxyfox.io">お問い合わせ</a></li></ul></div>
+<div class="footer-column">
+<h2>情報公開</h2>
+<ul>
+<li><a href="/ja/privacy.html">プライバシー</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox">ソースコード</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">MIT ライセンス</a></li></ul></div></div>
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span>アカウント不要 · 広告なし · アクセス解析なし</span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

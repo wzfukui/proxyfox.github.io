@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Proksi Chrome tidak berfungsi? Daftar periksa diagnosis</title><meta content="Jika Chrome tidak bisa mengakses web melalui proksi, IP tidak berubah, atau setelan terus kembali seperti semula, periksa jaringan, profil, pengecualian, ekstensi, dan kebijakan untuk menemukan penyebabnya." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-not-working/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-not-working/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-not-working/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Proksi Chrome tidak berfungsi? Daftar periksa diagnosis" property="og:title"/>
+  <meta content="Jika Chrome tidak bisa mengakses web melalui proksi, IP tidak berubah, atau setelan terus kembali seperti semula, periksa jaringan, profil, pengecualian, ekstensi, dan kebijakan untuk menemukan penyebabnya." property="og:description"/>
+  <meta content="https://proxyfox.io/id/guides/chrome-proxy-not-working/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="id_ID" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Proksi Chrome tidak berfungsi? Daftar periksa diagnosis" name="twitter:title"/>
+  <meta content="Jika Chrome tidak bisa mengakses web melalui proksi, IP tidak berubah, atau setelan terus kembali seperti semula, periksa jaringan, profil, pengecualian, ekstensi, dan kebijakan untuk menemukan penyebabnya." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/id/guides/chrome-proxy-not-working/#page",
+      "url": "https://proxyfox.io/id/guides/chrome-proxy-not-working/",
+      "name": "Proksi Chrome tidak berfungsi? Daftar periksa diagnosis",
+      "headline": "Proksi Chrome tidak berfungsi? Daftar periksa diagnosis",
+      "description": "Jika Chrome tidak bisa mengakses web melalui proksi, IP tidak berubah, atau setelan terus kembali seperti semula, periksa jaringan, profil, pengecualian, ekstensi, dan kebijakan untuk menemukan penyebabnya.",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/id/guides/chrome-proxy-not-working/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/id/guides/chrome-proxy-not-working/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/id/guides/chrome-proxy-not-working/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Panduan",
+          "item": "https://proxyfox.io/id/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Proksi Chrome tidak berfungsi? Daftar periksa diagnosis",
+          "item": "https://proxyfox.io/id/guides/chrome-proxy-not-working/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/id/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigasi utama" class="site-nav" data-open="false"><a href="/id/#features">Fitur</a><a aria-current="page" href="/id/#guides">Panduan</a><a href="/id/product-facts/">Fakta produk</a><a href="/id/compare/switchyomega-alternative/">Bandingkan</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Bahasa · Bahasa Indonesia" class="language-link">ID</summary>
+<div class="languages"><a href="/guides/chrome-proxy-not-working/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-not-working/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-not-working/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-not-working/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-not-working/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-not-working/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-not-working/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-not-working/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-not-working/" hreflang="vi" lang="vi">Tiếng Việt</a><a aria-current="page" href="/id/guides/chrome-proxy-not-working/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Buka menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/id/">ProxyFox</a><span>/</span><a href="/id/#guides">Panduan</a><span>/</span><span>Proksi tidak berfungsi</span></div>
+<div class="article-header">
+<p class="eyebrow">Alur pemecahan masalah</p>
+<h1>Proksi Chrome tidak berfungsi? Daftar periksa diagnosis</h1>
+<p>“Proksi tidak berfungsi” bisa berarti waktu tunggu pemuatan halaman habis, IP keluar tetap sama, autentikasi gagal, atau setelan lain mengambil alih. Kenali gejalanya sebelum mengubah konfigurasi.</p>
+<div class="article-meta"><span>Diterbitkan 3 Oktober 2026</span><span>Panduan teknis · 7 menit</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Diagnosis cepat</strong>
+<p>Pilih Koneksi langsung terlebih dahulu. Jika mode ini juga gagal, perbaiki koneksi jaringan. Jika koneksi langsung berhasil tetapi proksi gagal, periksa protokol, host, port, dan otorisasi. Jika profil tampak aktif tetapi IP keluar tetap sama, periksa aturan pengecualian, mode Proksi sistem, konflik antarekstensi, dan kebijakan perusahaan.</p></div>
+<h2 id="symptom">Kenali gejalanya</h2>
+<table class="comparison-table"><thead>
+<tr><th>Gejala</th><th>Periksa terlebih dahulu</th></tr></thead><tbody>
+<tr><td>Waktu tunggu habis di semua halaman</td><td>Ketersediaan server, protokol dan port, serta akses jaringan keluar</td></tr>
+<tr><td>Kode 407 atau permintaan kredensial</td><td>Kredensial, daftar IP yang diizinkan, serta host dan port autentikasi</td></tr>
+<tr><td>IP keluar tidak berubah</td><td>Profil aktif, aturan pengecualian yang cocok, atau mode Proksi sistem</td></tr>
+<tr><td>Setelan kembali seperti semula secara otomatis</td><td>Ekstensi proksi lain, kebijakan perusahaan di Chrome, atau perangkat lunak yang dikelola organisasi</td></tr></tbody></table>
+<h2 id="layers">Enam hal yang perlu diperiksa</h2>
+<p>Menggunakan klien di komputer ini? <a href="/id/guides/chrome-local-proxy/">Cocokkan profil Chrome dengan layanan lokal di 127.0.0.1</a> sebelum menguji. Nomor port 7890 saja tidak cukup untuk menentukan protokol.</p>
+<ol>
+<li><strong>Jaringan.</strong> Pilih Koneksi langsung dan buka dua situs yang tidak saling terkait. Jika jaringan terputus, jangan terus mengubah setelan proksi.</li>
+<li><strong>Server proksi.</strong> Salin ulang host dan port dari dasbor penyedia. Pastikan paket layanan aktif dan menerima koneksi dari jaringan Anda saat ini.</li>
+<li><strong>Protokol.</strong> HTTP, HTTPS, SOCKS4, dan SOCKS5 tidak bisa saling menggantikan. Pilih jenis yang ditentukan penyedia.</li>
+<li><strong>Autentikasi.</strong> Untuk 407, gunakan <a href="/id/guides/chrome-proxy-authentication-407/">daftar periksa autentikasi proksi</a>.</li>
+<li><strong>Perutean.</strong> Periksa apakah tujuan cocok dengan aturan pengecualian global atau profil. Gunakan profil uji terpisah sebagai pembanding agar setelan yang ada tetap utuh.</li>
+<li><strong>Pengendali setelan.</strong> Sisakan satu ekstensi proksi yang aktif di <code>chrome://extensions</code>, lalu periksa setelan yang diberlakukan di <code>chrome://policy</code>.</li></ol>
+<h2 id="modes">Koneksi langsung, Proksi sistem, dan proksi khusus</h2>
+<p>Gunakan Koneksi langsung sebagai pembanding tanpa proksi dari ekstensi. Dalam mode Proksi sistem, Chrome mengikuti setelan sistem operasi dan ekstensi tidak memilih server. ProxyFox hanya menetapkan server saat profil HTTP, HTTPS, atau SOCKS aktif. Memilih profil belum membuktikan bahwa servernya bisa diakses.</p>
+<h2 id="test">Gunakan uji koneksi dengan tepat</h2>
+<p>Pada kandidat rilis v1.4.5, jika ProxyFox mendeteksi bahwa tujuan diakses tanpa proksi, pengujian dilewati tanpa mengirim permintaan sehingga proksi tidak bisa diverifikasi. Uji tidak mengikuti pengalihan. Keberhasilan mengakses tujuan saja belum membuktikan IP keluar yang digunakan. Saat pengujian berlangsung, periksa apakah setelan diterapkan, tujuan merespons, dan setelan sebelumnya dipulihkan.</p>
+<div class="callout"><strong>Error sertifikat tidak membuktikan bahwa penerapan proksi gagal.</strong>Proksi atau gateway perusahaan mungkin memeriksa lalu lintas TLS. Minta administrator memasang sertifikat tepercaya dan jangan abaikan peringatan Chrome.</div>
+<h2 id="evidence">Kumpulkan bukti sebelum meminta bantuan</h2>
+<ul>
+<li>Versi Chrome dan sistem operasi</li>
+<li>Protokol proksi, host yang sudah disamarkan, dan port</li>
+<li>Hasil percobaan dengan Koneksi langsung</li>
+<li>Kode error yang persis sama, misalnya <code>ERR_PROXY_CONNECTION_FAILED</code>, <code>ERR_TUNNEL_CONNECTION_FAILED</code>, atau 407</li>
+<li>Kebijakan perusahaan dan ekstensi proksi lain</li>
+<li>Tahap uji yang gagal dan waktu kejadiannya. Jangan sertakan sandi atau file ekspor profil lengkap.</li></ul>
+<p>Jika masalah berlanjut, samarkan informasi sensitif lalu laporkan detailnya di <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a>.</p><a class="all-guides" href="/id/#guides">← Lihat semua panduan</a>
+</article>
+<aside class="article-aside">
+<h2>Di halaman ini</h2>
+<ol>
+<li><a href="#symptom">Kenali gejala</a></li>
+<li><a href="#layers">Enam pemeriksaan</a></li>
+<li><a href="#modes">Mode</a></li>
+<li><a href="#test">Uji koneksi</a></li>
+<li><a href="#evidence">Kumpulkan bukti</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-not-working-id">Pasang ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/id/product-facts/">Fakta produk</a> · <a href="/id/privacy.html">Privasi</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

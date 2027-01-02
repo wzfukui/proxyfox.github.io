@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>HTTP、HTTPS、SOCKS5 代理與 VPN 的差異</title><meta content="比較 HTTP、HTTPS、SOCKS4、SOCKS5、系統代理與 VPN 的範圍、認證、DNS、加密和 Chrome 適用情境。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/http-https-socks5-vpn/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/http-https-socks5-vpn/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/http-https-socks5-vpn/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/http-https-socks5-vpn/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/http-https-socks5-vpn/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/http-https-socks5-vpn/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="HTTP、HTTPS、SOCKS5 代理與 VPN 的差異" property="og:title"/>
+  <meta content="比較 HTTP、HTTPS、SOCKS4、SOCKS5、系統代理與 VPN 的範圍、認證、DNS、加密和 Chrome 適用情境。" property="og:description"/>
+  <meta content="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_TW" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="HTTP、HTTPS、SOCKS5 代理與 VPN 的差異" name="twitter:title"/>
+  <meta content="比較 HTTP、HTTPS、SOCKS4、SOCKS5、系統代理與 VPN 的範圍、認證、DNS、加密和 Chrome 適用情境。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/#page",
+      "url": "https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/",
+      "name": "HTTP、HTTPS、SOCKS5 代理與 VPN 的差異",
+      "headline": "HTTP、HTTPS、SOCKS5 代理與 VPN 的差異",
+      "description": "比較 HTTP、HTTPS、SOCKS4、SOCKS5、系統代理與 VPN 的範圍、認證、DNS、加密和 Chrome 適用情境。",
+      "inLanguage": "zh-TW",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/zh-tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用指南",
+          "item": "https://proxyfox.io/zh-tw/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HTTP、HTTPS、SOCKS5 代理與 VPN 的差異",
+          "item": "https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/zh-tw/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主要導覽" class="site-nav" data-open="false"><a href="/zh-tw/#features">功能</a><a aria-current="page" href="/zh-tw/#guides">使用指南</a><a href="/zh-tw/product-facts/">產品說明</a><a href="/zh-tw/compare/switchyomega-alternative/">工具比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="語言 · 繁體中文" class="language-link">繁體中文</summary>
+<div class="languages"><a href="/guides/http-https-socks5-vpn/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/http-https-socks5-vpn/" hreflang="en" lang="en">English</a><a aria-current="page" href="/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/http-https-socks5-vpn/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/http-https-socks5-vpn/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/http-https-socks5-vpn/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/http-https-socks5-vpn/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/http-https-socks5-vpn/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/http-https-socks5-vpn/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/http-https-socks5-vpn/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/http-https-socks5-vpn/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="開啟選單" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/zh-tw/">ProxyFox</a><span>/</span><a href="/zh-tw/#guides">使用指南</a><span>/</span><span>代理通訊協定與 VPN</span></div>
+<div class="article-header">
+<p class="eyebrow">怎麼選代理通訊協定</p>
+<h1>HTTP、HTTPS、SOCKS5 代理與 VPN 的差異</h1>
+<p>代理和 VPN 都能改變網路要求的傳送路徑，差別在於會影響哪些應用程式，以及哪一段連線會加密。即使選用 HTTPS 代理，也不會自動加密所有流量。</p>
+<div class="article-meta"><span>發布：2026-10-03</span><span>基礎指南 · 約 7 分鐘</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>快速選擇</strong>
+<p>如果只想為 Chrome 設定代理，先確認服務供應商提供的是 HTTP 還是 HTTPS。若需要轉送 TCP 連線，且服務供應商提供 SOCKS5，就可以選 SOCKS5。若希望其他應用程式或整台裝置的流量也經過同一條通道，再考慮使用可信任的系統層級 VPN。</p></div>
+<h2 id="table">核心差異</h2>
+<table class="comparison-table"><thead>
+<tr><th>方式</th><th>作用範圍</th><th>常見用途</th><th>使用限制</th></tr></thead><tbody>
+<tr><td>HTTP 代理</td><td>Chrome 的 HTTP/HTTPS 要求</td><td>網頁測試、地區驗證、除錯</td><td>用戶端與代理之間是否加密，取決於實際連線方式</td></tr>
+<tr><td>HTTPS 代理</td><td>Chrome 的網頁要求</td><td>用途與 HTTP 代理相似，瀏覽器透過 TLS 連上代理</td><td>不能替代目標網站自己的 HTTPS</td></tr>
+<tr><td>SOCKS4</td><td>通用 TCP 轉送</td><td>相容舊 SOCKS 端點</td><td>Chrome 不支援 SOCKS4 驗證</td></tr>
+<tr><td>SOCKS5</td><td>更通用的代理傳輸</td><td>開發、測試及服務供應商提供的 SOCKS 線路</td><td>Chrome 不支援 SOCKS5 驗證。SOCKS5 本身不提供端對端加密</td></tr>
+<tr><td>系統代理（System）</td><td>由作業系統設定決定</td><td>沿用企業或裝置的網路設定</td><td>ProxyFox 不決定實際端點</td></tr>
+<tr><td>VPN</td><td>通常適用於整台裝置或指定的應用程式</td><td>系統層級的網路通道</td><td>與 Chrome 的代理設定採用不同的運作方式和信任模型</td></tr></tbody></table>
+<h2 id="https">用 HTTPS 代理就能放心存取所有網站嗎？</h2>
+<p>HTTPS 代理指的是瀏覽器如何連上代理，網站的 HTTPS 則負責保護瀏覽器與網站之間傳送的應用程式資料。代理、企業閘道或本機憑證的設定若有錯誤，仍可能觸發 TLS 警告。請勿因為使用 HTTPS 代理就忽略憑證錯誤。</p>
+<h2 id="dns">DNS 與出口 IP</h2>
+<p>網域由誰解析，取決於通訊協定、Chrome 的處理方式和代理的實作方式。出口 IP 變了，不代表所有 DNS 查詢都經過代理。若要確認 DNS 查詢路徑，請在獲得授權的網路中測試，或向管理員確認網路設定。</p>
+<h2 id="fit">ProxyFox 能做什麼？</h2>
+<p>ProxyFox 透過 Chrome 的 <code>proxy</code> API 切換直連、系統代理、HTTP、HTTPS、SOCKS4 和 SOCKS5。你可以儲存代理設定、填入認證資訊、測試連線和切換代理。切換失敗時，擴充功能會嘗試還原先前的設定。ProxyFox 不提供代理伺服器或系統層級的 VPN，也不保證匿名。</p>
+<div class="callout"><strong>選哪種通訊協定，請以代理服務供應商的說明為準。</strong>同一台主機可能為不同的通訊協定開放不同連接埠。請勿反覆嘗試不同的連接埠來猜測通訊協定。</div>
+<h2 id="decision">情境建議</h2>
+<div class="decision-grid">
+<section class="decision-card">
+<h3>開發與 QA</h3>
+<p>選用團隊提供的 HTTP、HTTPS 或 SOCKS5 代理，依測試環境為設定命名。需要比較時，可切回直連。</p>
+</section>
+<section class="decision-card">
+<h3>企業網路</h3>
+<p>需要沿用裝置的代理設定時，選擇系統代理。如果公司強制使用某個代理，可以在 <code>chrome://policy</code> 檢視具體政策。</p>
+</section>
+<section class="decision-card">
+<h3>需要驗證的代理</h3>
+<p>確認代理使用的是使用者名稱和密碼，還是 IP 白名單，並參閱 <a href="/zh-tw/guides/chrome-proxy-authentication-407/">407 疑難排解指南</a>。</p>
+</section>
+<section class="decision-card">
+<h3>全裝置保護</h3>
+<p>瀏覽器擴充功能無法當作 VPN 使用。請選用所屬機構核准、可供稽核的系統層級方案。</p>
+</section></div><a class="all-guides" href="/zh-tw/#guides">← 檢視全部指南</a>
+</article>
+<aside class="article-aside">
+<h2>本頁內容</h2>
+<ol>
+<li><a href="#table">核心差異</a></li>
+<li><a href="#https">HTTPS 加密範圍</a></li>
+<li><a href="#dns">DNS 與出口</a></li>
+<li><a href="#fit">ProxyFox 的作用</a></li>
+<li><a href="#decision">情境建議</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=http-https-socks5-vpn-zh-tw">安裝 ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/zh-tw/product-facts/">產品說明</a> · <a href="/zh-tw/privacy.html">隱私權政策</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

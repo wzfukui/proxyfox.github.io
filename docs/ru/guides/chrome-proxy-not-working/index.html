@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Не работает прокси в Chrome? Что проверить</title><meta content="Если Chrome не открывает сайты через прокси, IP-адрес не меняется или настройки сбрасываются, проверьте сеть, профиль, исключения, расширения и политики." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-not-working/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-not-working/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-not-working/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Не работает прокси в Chrome? Что проверить" property="og:title"/>
+  <meta content="Если Chrome не открывает сайты через прокси, IP-адрес не меняется или настройки сбрасываются, проверьте сеть, профиль, исключения, расширения и политики." property="og:description"/>
+  <meta content="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ru_RU" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Не работает прокси в Chrome? Что проверить" name="twitter:title"/>
+  <meta content="Если Chrome не открывает сайты через прокси, IP-адрес не меняется или настройки сбрасываются, проверьте сеть, профиль, исключения, расширения и политики." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ru/guides/chrome-proxy-not-working/#page",
+      "url": "https://proxyfox.io/ru/guides/chrome-proxy-not-working/",
+      "name": "Не работает прокси в Chrome? Что проверить",
+      "headline": "Не работает прокси в Chrome? Что проверить",
+      "description": "Если Chrome не открывает сайты через прокси, IP-адрес не меняется или настройки сбрасываются, проверьте сеть, профиль, исключения, расширения и политики.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ru/guides/chrome-proxy-not-working/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/ru/guides/chrome-proxy-not-working/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ru/guides/chrome-proxy-not-working/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Руководства",
+          "item": "https://proxyfox.io/ru/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Не работает прокси в Chrome? Что проверить",
+          "item": "https://proxyfox.io/ru/guides/chrome-proxy-not-working/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ru/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Основная навигация" class="site-nav" data-open="false"><a href="/ru/#features">Возможности</a><a aria-current="page" href="/ru/#guides">Руководства</a><a href="/ru/product-facts/">О продукте</a><a href="/ru/compare/switchyomega-alternative/">Сравнение</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Язык · Русский" class="language-link">RU</summary>
+<div class="languages"><a href="/guides/chrome-proxy-not-working/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-not-working/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-not-working/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-not-working/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-not-working/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-not-working/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-not-working/" hreflang="fr" lang="fr">Français</a><a aria-current="page" href="/ru/guides/chrome-proxy-not-working/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-not-working/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-not-working/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Открыть меню" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ru/">ProxyFox</a><span>/</span><a href="/ru/#guides">Руководства</a><span>/</span><span>Прокси не работает</span></div>
+<div class="article-header">
+<p class="eyebrow">Диагностика по симптомам</p>
+<h1>Не работает прокси в Chrome? Что проверить</h1>
+<p>За словами «прокси не работает» могут скрываться разные проблемы. Страницы не загружаются вовремя, выходной IP-адрес не меняется, аутентификация не проходит или другие настройки получают приоритет. Прежде чем менять конфигурацию, уточните симптом.</p>
+<div class="article-meta"><span>Опубликовано 3 октября 2026 г.</span><span>Техническое руководство · 7 мин</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Быстрая диагностика</strong>
+<p>Выберите «Прямое подключение». Если и оно не работает, сначала восстановите доступ к сети. Если напрямую всё работает, а через прокси нет, проверьте протокол, адрес, порт и авторизацию. Если профиль выглядит активным, а выходной IP-адрес не меняется, проверьте исключения, режим «Системный прокси», другие расширения и корпоративные политики.</p></div>
+<h2 id="symptom">Определите симптом</h2>
+<table class="comparison-table"><thead>
+<tr><th>Симптом</th><th>Что проверить в первую очередь</th></tr></thead><tbody>
+<tr><td>На всех страницах истекает время ожидания</td><td>Доступность прокси, протокол и порт, разрешены ли исходящие подключения</td></tr>
+<tr><td>Код 407 или запрос учётных данных</td><td>Учётные данные, список разрешённых IP-адресов, адрес и порт в запросе аутентификации</td></tr>
+<tr><td>Выходной IP-адрес не меняется</td><td>Активный профиль, совпадение с исключением или режим «Системный прокси»</td></tr>
+<tr><td>Настройки автоматически сбрасываются</td><td>Другое расширение для прокси, корпоративная политика Chrome или ПО под управлением организации</td></tr></tbody></table>
+<h2 id="layers">Шесть этапов диагностики</h2>
+<p>Клиент запущен на этом компьютере? Перед проверкой <a href="/ru/guides/chrome-local-proxy/">сверьте параметры локального прокси на 127.0.0.1 с профилем в Chrome</a>. По одному номеру порта 7890 определить протокол нельзя.</p>
+<ol>
+<li><strong>Сеть.</strong> Выберите «Прямое подключение» и откройте два независимых сайта. Если сеть недоступна, отложите изменение настроек прокси.</li>
+<li><strong>Сервер.</strong> Заново скопируйте адрес и порт из панели управления поставщика. Убедитесь, что тариф активен и подключения из вашей сети разрешены.</li>
+<li><strong>Протокол.</strong> HTTP, HTTPS, SOCKS4 и SOCKS5 не взаимозаменяемы. Выберите протокол, указанный поставщиком.</li>
+<li><strong>Аутентификация.</strong> При ошибке 407 пройдите <a href="/ru/guides/chrome-proxy-authentication-407/">проверку аутентификации на прокси</a>.</li>
+<li><strong>Маршрутизация.</strong> Проверьте, нет ли нужного адреса среди общих исключений и исключений профиля. Для сравнения создайте отдельный тестовый профиль, чтобы сохранить текущие настройки.</li>
+<li><strong>Управление.</strong> На странице <code>chrome://extensions</code> оставьте включённым одно расширение для прокси. Проверьте обязательные настройки на <code>chrome://policy</code>.</li></ol>
+<h2 id="modes">Прямое подключение, системный и собственный прокси</h2>
+<p>Режим «Прямое подключение» позволяет проверить сеть без прокси расширения. В режиме «Системный прокси» Chrome использует настройки операционной системы. Расширение не выбирает сервер. ProxyFox задаёт сервер только при активном профиле HTTP, HTTPS или SOCKS. Сам выбор профиля ещё не подтверждает доступность сервера.</p>
+<h2 id="test">Как правильно проверить подключение</h2>
+<p>Если релиз-кандидат v1.4.5 обнаружит, что соединение с адресом идёт в обход прокси, он пропустит проверку без отправки запроса. Проверить прокси в этом случае не удастся. При проверке расширение не переходит по перенаправлениям. Доступность адреса сама по себе не подтверждает выходной IP-адрес. При запуске проверки посмотрите, применились ли настройки, ответил ли сервер и удалось ли восстановить прежние настройки.</p>
+<div class="callout"><strong>Ошибка сертификата сама по себе не означает, что настройки прокси не применились.</strong>Прокси или корпоративный шлюз может проверять трафик TLS. Попросите администратора установить доверенный сертификат. Не игнорируйте предупреждения Chrome.</div>
+<h2 id="evidence">Что собрать перед обращением за помощью</h2>
+<ul>
+<li>Версию Chrome и операционную систему</li>
+<li>Протокол прокси, частично скрытый адрес и порт</li>
+<li>Результат проверки прямого подключения</li>
+<li>Точный код ошибки, например <code>ERR_PROXY_CONNECTION_FAILED</code>, <code>ERR_TUNNEL_CONNECTION_FAILED</code> или 407</li>
+<li>Сведения о корпоративных политиках и других расширениях для прокси</li>
+<li>Этап и время сбоя проверки. Не передавайте пароли и полный файл экспорта профиля.</li></ul>
+<p>Если проблема осталась, удалите конфиденциальные сведения и опишите её в <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a>.</p><a class="all-guides" href="/ru/#guides">← Все руководства</a>
+</article>
+<aside class="article-aside">
+<h2>На этой странице</h2>
+<ol>
+<li><a href="#symptom">Симптомы</a></li>
+<li><a href="#layers">Шесть этапов</a></li>
+<li><a href="#modes">Режимы</a></li>
+<li><a href="#test">Проверка подключения</a></li>
+<li><a href="#evidence">Сбор сведений</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-not-working-ru">Установить ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ru/product-facts/">О продукте</a> · <a href="/ru/privacy.html">Конфиденциальность</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

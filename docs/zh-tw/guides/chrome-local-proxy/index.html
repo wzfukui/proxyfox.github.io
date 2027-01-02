@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Chrome 本機代理設定指南：127.0.0.1 的連接埠和通訊協定怎麼選</title><meta content="在電腦版 Chrome 設定本機 HTTP 或 SOCKS5 代理。確認 8080、1080、7890 與 Clash / Mihomo 混合連接埠的設定，找出測試時直接連線或無法連線的原因。" name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-local-proxy/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-local-proxy/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-local-proxy/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-local-proxy/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-local-proxy/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-local-proxy/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-local-proxy/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-local-proxy/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-local-proxy/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-local-proxy/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome 本機代理設定指南：127.0.0.1 的連接埠和通訊協定怎麼選" property="og:title"/>
+  <meta content="在電腦版 Chrome 設定本機 HTTP 或 SOCKS5 代理。確認 8080、1080、7890 與 Clash / Mihomo 混合連接埠的設定，找出測試時直接連線或無法連線的原因。" property="og:description"/>
+  <meta content="https://proxyfox.io/zh-tw/guides/chrome-local-proxy/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_TW" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome 本機代理設定指南：127.0.0.1 的連接埠和通訊協定怎麼選" name="twitter:title"/>
+  <meta content="在電腦版 Chrome 設定本機 HTTP 或 SOCKS5 代理。確認 8080、1080、7890 與 Clash / Mihomo 混合連接埠的設定，找出測試時直接連線或無法連線的原因。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/zh-tw/guides/chrome-local-proxy/#page",
+      "url": "https://proxyfox.io/zh-tw/guides/chrome-local-proxy/",
+      "name": "Chrome 本機代理設定指南：127.0.0.1 的連接埠和通訊協定怎麼選",
+      "headline": "Chrome 本機代理設定指南：127.0.0.1 的連接埠和通訊協定怎麼選",
+      "description": "在電腦版 Chrome 設定本機 HTTP 或 SOCKS5 代理。確認 8080、1080、7890 與 Clash / Mihomo 混合連接埠的設定，找出測試時直接連線或無法連線的原因。",
+      "inLanguage": "zh-TW",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/zh-tw/guides/chrome-local-proxy/#breadcrumb"
+      },
+      "datePublished": "2027-01-01",
+      "mainEntityOfPage": "https://proxyfox.io/zh-tw/guides/chrome-local-proxy/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/zh-tw/guides/chrome-local-proxy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/zh-tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用指南",
+          "item": "https://proxyfox.io/zh-tw/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome 本機代理設定指南：127.0.0.1 的連接埠和通訊協定怎麼選",
+          "item": "https://proxyfox.io/zh-tw/guides/chrome-local-proxy/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/zh-tw/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主要導覽" class="site-nav" data-open="false"><a href="/zh-tw/#features">功能</a><a aria-current="page" href="/zh-tw/#guides">使用指南</a><a href="/zh-tw/product-facts/">產品說明</a><a href="/zh-tw/compare/switchyomega-alternative/">工具比較</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="語言 · 繁體中文" class="language-link">繁體中文</summary>
+<div class="languages"><a href="/guides/chrome-local-proxy/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-local-proxy/" hreflang="en" lang="en">English</a><a aria-current="page" href="/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-local-proxy/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-local-proxy/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-local-proxy/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-local-proxy/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-local-proxy/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-local-proxy/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-local-proxy/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-local-proxy/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="開啟選單" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/zh-tw/">ProxyFox</a><span>/</span><a href="/zh-tw/#guides">使用指南</a><span>/</span><span>Chrome 本機代理</span></div>
+<div class="article-header">
+<p class="eyebrow">電腦版 Chrome</p>
+<h1>Chrome 本機代理設定指南：127.0.0.1 的連接埠和通訊協定怎麼選</h1>
+<p>同樣是本機代理，為什麼有人填 127.0.0.1:8080，有人填 127.0.0.1:7890？要用哪個連接埠和通訊協定，取決於電腦上執行的代理軟體。以下以 ProxyFox 為例，說明如何設定電腦版 Chrome，並確認本機軟體有沒有收到要求。</p>
+<div class="article-meta"><span>2027-01-01</span><span>技術指南 · 約 4 分鐘</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>先看本機軟體的監聽設定</strong>
+<p>先啟動自備的代理軟體。假設它顯示 HTTP 監聽位址為 <code>127.0.0.1:8080</code>，就在 ProxyFox 裡選擇 HTTP，主機填 <code>127.0.0.1</code>，連接埠填 <code>8080</code>。ProxyFox 負責切換 Chrome 的代理設定，不提供代理伺服器。</p></div>
+<h2 id="ports">8080、1080 和 7890 分別怎麼填</h2>
+<p>以下範例假設代理軟體和 Chrome 在同一台電腦上執行，且軟體允許透過 IPv4 回送位址連線。請查看用戶端設定，確認實際使用的連接埠。只看連接埠號碼無法判斷通訊協定。</p>
+<table class="comparison-table"><thead>
+<tr><th scope="col">軟體顯示的監聽位址</th><th scope="col">代理類型</th><th scope="col">主機</th><th scope="col">代理連接埠</th></tr></thead><tbody>
+<tr><td>HTTP 127.0.0.1:8080</td><td>HTTP</td><td>127.0.0.1</td><td>8080</td></tr>
+<tr><td>SOCKS5 127.0.0.1:1080</td><td>SOCKS5</td><td>127.0.0.1</td><td>1080</td></tr>
+<tr><td>HTTP 或混合連接埠 127.0.0.1:7890</td><td>HTTP</td><td>127.0.0.1</td><td>7890</td></tr>
+</tbody></table>
+<p>代理類型決定 Chrome 如何連線至本機軟體。只要 HTTP 代理支援 CONNECT 通道，就能用它瀏覽 HTTPS 網站。只有用戶端明確提供 HTTPS 代理連接埠時，才需要選 HTTPS。</p>
+<h2 id="mihomo">Clash / Mihomo 的連接埠 7890 該選哪種通訊協定？</h2>
+<p>使用 Clash 系列用戶端時，請先查看目前生效的設定。以 <a href="https://wiki.metacubex.one/config/inbound/port/">Mihomo 官方的連入連接埠說明</a>為例，<code>port</code> 接受 HTTP 連線，<code>socks-port</code> 接受 SOCKS 連線，<code>mixed-port</code> 同時接受 HTTP 和 SOCKS5 連線。</p>
+<p>如果看到 <code>mixed-port: 7890</code>，可以沿用表中的 HTTP 範例。如果看到 <code>socks-port: 7890</code>，就把代理類型改為 SOCKS5。不要填用戶端管理面板或 API 的連接埠。</p>
+<h2 id="setup">在 ProxyFox 中新增並啟用設定</h2>
+<ol>
+<li>開啟 ProxyFox，選擇「管理代理設定」。商店版 v1.4.3 需要點選「新增代理」手動填寫。</li>
+<li>輸入容易辨認的名稱，例如「本機 HTTP 8080」。依表格選擇代理類型，分開填寫主機與連接埠。主機欄位請勿加上 <code>http://</code> 或路徑。</li>
+<li>只有本機 HTTP/HTTPS 代理要求驗證時，才需要填入使用者名稱和密碼。Chrome 不支援 SOCKS4 或 SOCKS5 代理驗證。詳見 <a href="/zh-tw/guides/socks5-proxy-chrome/">Chrome 的 SOCKS5 設定與限制</a>。</li>
+<li>點選「儲存」後可以先測試。準備好讓 Chrome 使用這組設定時，再從擴充功能的彈出視窗選取。用完後，請先切回原本的模式，再關閉本機軟體。</li></ol>
+<div class="callout"><strong>v1.4.5 候選版內建了三個範例</strong> 只有首次安裝且尚無自訂代理時，才會出現上述三個可編輯的範例。這些範例不會自動啟用，升級時不會新增，刪除後也不會重新建立。</div>
+<h2 id="verify">怎麼確認要求經過了本機代理？</h2>
+<p>在代理主機欄位填入 <code>127.0.0.1</code>，是要讓 Chrome 連到本機代理。在網址列輸入 <code>http://127.0.0.1:8080/</code>，則是把本機當成要瀏覽的目標。依照 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 的代理規則</a>，瀏覽器通常會直接連線至回送位址，所以無法用這個網址確認代理是否轉送了要求。</p>
+<ol>
+<li>選一個你信任、不必重新導向就能回應的外部 HTTPS 網址。確認它不符合全局白名單或目前代理專用白名單中的<a href="/zh-tw/guides/proxy-bypass-list/">直連規則</a>。</li>
+<li>點選「測試連線」。測試會短暫調整 Chrome 的代理設定，其他分頁也可能受影響。測試結束後請確認原設定已還原。</li>
+<li>在本機軟體的連線記錄中核對測試時間和目標主機。若有相符的記錄，就表示本機代理已收到要求。接下來如何轉送，取決於用戶端本身的規則。</li></ol>
+<p>即使能連線至目標，也無法據此確認要求是否經過代理。商店版 v1.4.3 在直連時也可能顯示成功。v1.4.5 候選版若辨識出直連目標，就會略過測試，不送出要求。測試也不會跟隨重新導向。</p>
+<h2 id="errors">連線失敗時先查什麼</h2>
+<ul>
+<li><strong>出現 <code>ERR_PROXY_CONNECTION_FAILED</code>。</strong>請確認用戶端仍在執行、監聽位址包含 <code>127.0.0.1</code>，且重新啟動後連接埠沒有改變。</li>
+<li><strong>出現 HTTP 407 或反覆要求登入。</strong>請核對本機代理的驗證要求，依照<a href="/zh-tw/guides/chrome-proxy-authentication-407/">代理驗證與 407 疑難排解指南</a>檢查。</li>
+<li><strong>只有部分網站沒有連線記錄。</strong>先查 Chrome 的直連規則，再查本機軟體的轉送規則。若設定一直被覆寫，請檢查其他代理擴充功能或聯絡裝置管理員。詳見 <a href="/zh-tw/guides/chrome-proxy-not-working/">Chrome 代理未生效的排解方式</a>。</li></ul>
+<a class="all-guides" href="/zh-tw/#guides">← 檢視全部指南</a>
+</article>
+<aside class="article-aside">
+<h2>本頁內容</h2>
+<ol>
+<li><a href="#ports">通訊協定與連接埠</a></li>
+<li><a href="#mihomo">Clash / Mihomo</a></li>
+<li><a href="#setup">新增與啟用</a></li>
+<li><a href="#verify">驗證與直連</a></li>
+<li><a href="#errors">常見故障</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-local-proxy-zh-tw">安裝 ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/zh-tw/product-facts/">產品說明</a> · <a href="/zh-tw/privacy.html">隱私權政策</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

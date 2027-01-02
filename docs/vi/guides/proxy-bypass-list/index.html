@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Danh sách ngoại lệ proxy trên Chrome cho mạng cục bộ, tên miền và CIDR</title>
+<meta content="Dùng ProxyFox để đặt ngoại lệ proxy trên Chrome cho các trang nội bộ. So sánh tên máy chủ, ký tự đại diện, dải IP, IPv6 và &lt;local&gt;, rồi kiểm tra yêu cầu nào đi thẳng đến đích." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/proxy-bypass-list/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/proxy-bypass-list/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/proxy-bypass-list/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Danh sách ngoại lệ proxy trên Chrome cho mạng cục bộ, tên miền và CIDR" property="og:title"/>
+  <meta content="Dùng ProxyFox để đặt ngoại lệ proxy trên Chrome cho các trang nội bộ. So sánh tên máy chủ, ký tự đại diện, dải IP, IPv6 và &lt;local&gt;, rồi kiểm tra yêu cầu nào đi thẳng đến đích." property="og:description"/>
+  <meta content="https://proxyfox.io/vi/guides/proxy-bypass-list/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="vi_VN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Danh sách ngoại lệ proxy trên Chrome cho mạng cục bộ, tên miền và CIDR" name="twitter:title"/>
+  <meta content="Dùng ProxyFox để đặt ngoại lệ proxy trên Chrome cho các trang nội bộ. So sánh tên máy chủ, ký tự đại diện, dải IP, IPv6 và &lt;local&gt;, rồi kiểm tra yêu cầu nào đi thẳng đến đích." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/vi/guides/proxy-bypass-list/#page",
+      "url": "https://proxyfox.io/vi/guides/proxy-bypass-list/",
+      "name": "Danh sách ngoại lệ proxy trên Chrome cho mạng cục bộ, tên miền và CIDR",
+      "headline": "Danh sách ngoại lệ proxy trên Chrome cho mạng cục bộ, tên miền và CIDR",
+      "description": "Dùng ProxyFox để đặt ngoại lệ proxy trên Chrome cho các trang nội bộ. So sánh tên máy chủ, ký tự đại diện, dải IP, IPv6 và \u003clocal>, rồi kiểm tra yêu cầu nào đi thẳng đến đích.",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/vi/guides/proxy-bypass-list/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/vi/guides/proxy-bypass-list/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/vi/guides/proxy-bypass-list/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hướng dẫn",
+          "item": "https://proxyfox.io/vi/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Danh sách ngoại lệ proxy trên Chrome cho mạng cục bộ, tên miền và CIDR",
+          "item": "https://proxyfox.io/vi/guides/proxy-bypass-list/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/vi/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Điều hướng chính" class="site-nav" data-open="false"><a href="/vi/#features">Tính năng</a><a aria-current="page" href="/vi/#guides">Hướng dẫn</a><a href="/vi/product-facts/">Thông tin sản phẩm</a><a href="/vi/compare/switchyomega-alternative/">So sánh</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Ngôn ngữ · Tiếng Việt" class="language-link">VI</summary>
+<div class="languages"><a href="/guides/proxy-bypass-list/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/proxy-bypass-list/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/proxy-bypass-list/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/proxy-bypass-list/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/proxy-bypass-list/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/proxy-bypass-list/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/proxy-bypass-list/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/proxy-bypass-list/" hreflang="ru" lang="ru">Русский</a><a aria-current="page" href="/vi/guides/proxy-bypass-list/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/proxy-bypass-list/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Mở trình đơn" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/vi/">ProxyFox</a><span>/</span><a href="/vi/#guides">Hướng dẫn</a><span>/</span><span>Danh sách ngoại lệ proxy</span></div>
+<div class="article-header">
+<p class="eyebrow">Hướng dẫn ProxyFox</p>
+<h1>Danh sách ngoại lệ proxy trên Chrome cho mạng cục bộ, tên miền và CIDR</h1>
+<p>Bạn mở được trang nội bộ bằng địa chỉ IP nhưng khi dùng tên máy chủ thì kết nối vẫn qua proxy? Hãy kiểm tra tên máy chủ trên thanh địa chỉ. Chrome chọn proxy trước khi phân giải tên máy chủ thành địa chỉ IP.</p>
+<div class="article-meta"><span>ProxyFox</span><span>Đăng ngày <time datetime="2026-08-30">2026-08-30</time></span><span>Cập nhật ngày <time datetime="2027-01-02">2027-01-02</time></span></div>
+</div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Cách kết nối trực tiếp đến một trang web</strong>
+<p>Chỉnh sửa cấu hình proxy trong ProxyFox. Nhập chính xác tên máy chủ, chẳng hạn <code>wiki.example.com</code>, trên một dòng riêng trong danh sách ngoại lệ. Lưu và kích hoạt cấu hình. Nếu bạn còn mở trang bằng địa chỉ IP, hãy thêm địa chỉ đó trên một dòng khác.</p></div>
+<h2 id="formats">Địa chỉ nào được kết nối trực tiếp?</h2>
+<p>Mỗi dòng là một quy tắc riêng trong ProxyFox. Nếu khớp, yêu cầu sẽ đi thẳng đến đích. Nếu không khớp, yêu cầu vẫn có thể đi trực tiếp theo quy tắc khác hoặc cài đặt mặc định của Chrome.</p>
+<table class="comparison-table">
+<caption>Ví dụ về quy tắc ngoại lệ trong ProxyFox</caption>
+<thead>
+<tr><th scope="col">Quy tắc</th><th scope="col">Khớp</th><th scope="col">Không khớp</th></tr></thead>
+<tbody>
+<tr><td><code>wiki.example.com</code></td><td><code>wiki.example.com</code></td><td><code>docs.example.com</code></td></tr>
+<tr><td><code>*.example.com</code></td><td><code>example.com</code></td><td><code>example.net</code></td></tr>
+<tr><td><code>.example.com</code></td><td><code>docs.example.com</code></td><td><code>myexample.com</code></td></tr>
+<tr><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com</code></td></tr>
+<tr><td><code>10.20.30.8</code></td><td><code>10.20.30.8</code></td><td><code>10.20.30.9</code></td></tr>
+<tr><td><code>10.20.30.0/24</code></td><td><code>10.20.30.8</code></td><td><code>wiki.example.com</code></td></tr>
+<tr><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::6]</code></td></tr>
+<tr><td><code>2001:db8::/32</code></td><td><code>[2001:db8::6]</code></td><td><code>[2001:db9::6]</code></td></tr>
+<tr><td><code>&lt;local&gt;</code></td><td><code>printer</code></td><td><code>printer.example.com</code></td></tr>
+</tbody>
+</table>
+<h2 id="wildcard">Ký tự đại diện có bao gồm tên miền gốc không?</h2>
+<p>Trong ProxyFox, cả <code>*.example.com</code> và <code>.example.com</code> đều áp dụng cho <code>example.com</code> và các tên miền con. <a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">Hàm expandWhitelist của ProxyFox</a> thêm tên miền gốc trước khi chuyển danh sách cho Chrome. Trong <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass_list">bypassList gốc của Chrome</a>, nếu dùng riêng thì mỗi mẫu trên chỉ khớp với tên miền con.</p>
+<p>Để giới hạn ngoại lệ cho một dịch vụ cụ thể, hãy ghi cả giao thức và cổng như <code>https://wiki.example.com:8443</code>. Quy tắc này áp dụng cho mọi đường dẫn của dịch vụ đó. Đừng đưa đường dẫn, chuỗi truy vấn hay thông tin xác thực vào quy tắc.</p>
+<h2 id="cidr">Vì sao tên máy chủ nội bộ không khớp với quy tắc CIDR?</h2>
+<p>Giả sử DNS nội bộ phân giải <code>wiki.example.com</code> thành <code>10.20.30.8</code>. Nếu chỉ có quy tắc <code>10.20.30.0/24</code>, quy tắc này sẽ khớp với <code>http://10.20.30.8/</code> nhưng không khớp với <code>http://wiki.example.com/</code>. Chrome chỉ áp dụng quy tắc CIDR cho địa chỉ IP được ghi trực tiếp trong URL. Để áp dụng cho cả hai cách truy cập cùng một máy chủ, hãy dùng hai dòng.</p>
+<pre><code># Tài liệu nội bộ
+wiki.example.com
+10.20.30.8  # Chỉ máy chủ này</code></pre>
+<p>Khi đọc quy tắc, ProxyFox bỏ qua ghi chú bắt đầu bằng <code>#</code>. Với IPv6, hãy đặt địa chỉ đơn trong ngoặc vuông như <code>[2001:db8::5]</code>. Không dùng ngoặc cho dải địa chỉ như <code>2001:db8::/32</code>. Các địa chỉ này chỉ minh họa định dạng. Hãy thay bằng máy chủ hoặc dải địa chỉ đã được phê duyệt cho mạng của bạn.</p>
+<h2 id="local">localhost khác &lt;local&gt; ở điểm nào?</h2>
+<p>Chrome thường kết nối trực tiếp đến các địa chỉ vòng lặp như <code>localhost</code>, <code>127.0.0.1</code> và <code>[::1]</code>. Trang web chạy trên máy để phát triển không thể xác minh IP đầu ra của proxy. Ngay cả khi <strong>máy chủ proxy</strong> chạy tại <code>127.0.0.1:7890</code>, Chrome vẫn kiểm tra <strong>URL đích</strong> để quyết định có kết nối trực tiếp hay không. Xem <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">ghi chú của Chromium về quy tắc ngoại lệ ngầm định và dải IP</a>.</p>
+<p><code>&lt;local&gt;</code> khớp với tên máy chủ đơn giản không chứa dấu chấm và không phải là địa chỉ IP. Quy tắc này khớp với <code>printer</code> nhưng không bao gồm <code>printer.example.com</code> hay các dải IP trong mạng LAN. Nếu chỉ cần một máy in, hãy dùng đúng tên <code>printer</code> để giới hạn phạm vi ngoại lệ.</p>
+<h2 id="scope">Ngoại lệ chung và riêng được kết hợp như thế nào?</h2>
+<p class="locale-note">Tên các nút bằng tiếng Việt dưới đây là của bản ứng viên phát hành v1.4.5. Bản v1.4.3 trên Chrome Web Store chưa có giao diện tiếng Việt.</p>
+<p>Giả sử bạn thêm <code>wiki.example.com</code> vào Ngoại lệ chung và <code>build.example.com</code> vào cấu hình Văn phòng. Khi bạn chọn “Kết hợp ngoại lệ chung với các quy tắc bên dưới”, cả hai trang sẽ kết nối trực tiếp trong cấu hình Văn phòng. Nếu bỏ chọn, cấu hình này chỉ giữ quy tắc cho <code>build.example.com</code>.</p>
+<p id="limits">Nếu một trang bất ngờ kết nối trực tiếp, hãy kiểm tra cả hai danh sách để tìm tên trùng khớp và các mẫu có ký tự đại diện chồng lấn. Quy tắc ngoại lệ có thể cho phép một địa chỉ bỏ qua proxy đang dùng nhưng không thể chọn cấu hình proxy khác theo từng trang.</p>
+<h2 id="practice">Làm sao để xác minh ngoại lệ có hiệu lực?</h2>
+<ol>
+<li><strong>Chọn hai địa chỉ đích.</strong> Trong môi trường kiểm thử được phép sử dụng, hãy chọn một trang nội bộ cần kết nối trực tiếp và một trang khác cần đi qua proxy. Đảm bảo trang thứ hai nằm ngoài cả hai danh sách. Dùng các dịch vụ mà bạn có quyền xem nhật ký.</li>
+<li><strong>Đối chiếu nhật ký.</strong> Kích hoạt cấu hình và mở cả hai trang. Xác nhận mỗi máy chủ đã nhận yêu cầu mới. Nhật ký proxy cần ghi nhận địa chỉ thứ hai. Với trang kết nối trực tiếp, chỉ máy chủ đích mới có bản ghi tương ứng. Chỉ thấy trang tải được hoặc thiếu một bản ghi thì chưa thể xác định đường đi của yêu cầu.</li>
+<li><strong>Kiểm tra chuyển hướng.</strong> Nếu trang nội bộ chuyển hướng đến máy chủ đăng nhập riêng, Chrome sẽ xét riêng máy chủ đó. Hãy xác nhận lưu lượng đăng nhập có cần đi trực tiếp hay không trước khi thêm quy tắc cụ thể.</li></ol>
+<div class="callout"><strong>Bản v1.4.3 trên cửa hàng và bản v1.4.5 chờ duyệt</strong>
+<p>Ở bản trên cửa hàng, kết nối trực tiếp cũng có thể cho kết quả kiểm tra thành công. Trong bản v1.4.5 chờ duyệt, hãy thử tạm đặt địa chỉ đích thành <code>http://localhost/</code> trong “Cài đặt kiểm tra kết nối”. Với quy tắc mặc định của Chrome, ProxyFox sẽ bỏ qua bước kiểm tra mà không thay đổi cài đặt proxy hay gửi yêu cầu. Trong trường hợp này, tiện ích không thể xác minh proxy. Sau đó, hãy đặt lại URL kiểm tra ban đầu.</p>
+<p>Với địa chỉ không khớp quy tắc ngoại lệ, bản chờ duyệt tạm áp dụng cấu hình và không đi theo chuyển hướng. Tiện ích báo riêng kết quả áp dụng cài đặt, phản hồi từ địa chỉ đích và khôi phục cài đặt. Không kết quả nào trong số này xác nhận IP đầu ra đã dùng.</p></div>
+<h2 id="next">Khắc phục sự cố liên quan</h2>
+<p>Kiểm tra <a href="/vi/guides/chrome-local-proxy/">địa chỉ, giao thức và cổng của proxy cục bộ</a> hoặc xem lại <a href="/vi/guides/socks5-proxy-chrome/">cách thiết lập SOCKS5 trên Chrome và giới hạn xác thực</a>. Nếu trang thứ hai cũng gặp lỗi, hãy <a href="/vi/guides/chrome-proxy-not-working/">khắc phục sự cố kết nối proxy của Chrome</a>. Nếu gặp HTTP 407, hãy kiểm tra <a href="/vi/guides/chrome-proxy-authentication-407/">xác thực proxy</a>.</p>
+<a class="all-guides" href="/vi/#guides">← Xem tất cả hướng dẫn</a>
+</article>
+<aside class="article-aside">
+<h2>Trong trang này</h2>
+<ol>
+<li><a href="#formats">Ví dụ về quy tắc</a></li>
+<li><a href="#wildcard">Tên miền và ký tự đại diện</a></li>
+<li><a href="#cidr">CIDR và IPv6</a></li>
+<li><a href="#local">Localhost và tên ngắn</a></li>
+<li><a href="#scope">Ngoại lệ chung và riêng</a></li>
+<li><a href="#practice">Xác minh ngoại lệ</a></li>
+<li><a href="#next">Khắc phục sự cố</a></li>
+</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-vi">Cài đặt ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/vi/privacy.html">Quyền riêng tư</a> · <a href="https://github.com/wzfukui/ProxyFox">Mã nguồn</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

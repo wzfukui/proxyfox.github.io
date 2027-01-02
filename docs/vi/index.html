@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ProxyFox | Đổi proxy HTTP và SOCKS5 trên Chrome cho máy tính</title>
+<meta content="ProxyFox là tiện ích mã nguồn mở cho Chrome trên máy tính, giúp bạn chuyển đổi giữa các proxy HTTP, HTTPS và SOCKS của mình. ProxyFox không phải là trình duyệt vượt chặn và không cung cấp dịch vụ proxy." name="description"/>
+<meta content="#0d2b3b" name="theme-color"/>
+<link href="/vi/site.webmanifest" rel="manifest"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/images/proxyfox-logo-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/images/proxyfox-logo-128.png" rel="apple-touch-icon"/><link href="/css/styles.css" rel="stylesheet"/>
+  <link href="https://proxyfox.io/vi/" rel="canonical"/>
+  <link href="https://proxyfox.io/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/" hreflang="x-default" rel="alternate"/>
+  <meta content="website" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="ProxyFox | Đổi proxy HTTP và SOCKS5 trên Chrome cho máy tính" property="og:title"/>
+  <meta content="ProxyFox là tiện ích mã nguồn mở cho Chrome trên máy tính, giúp bạn chuyển đổi giữa các proxy HTTP, HTTPS và SOCKS của mình. ProxyFox không phải là trình duyệt vượt chặn và không cung cấp dịch vụ proxy." property="og:description"/>
+  <meta content="https://proxyfox.io/vi/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="vi_VN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="ProxyFox | Đổi proxy HTTP và SOCKS5 trên Chrome cho máy tính" name="twitter:title"/>
+  <meta content="ProxyFox là tiện ích mã nguồn mở cho Chrome trên máy tính, giúp bạn chuyển đổi giữa các proxy HTTP, HTTPS và SOCKS của mình. ProxyFox không phải là trình duyệt vượt chặn và không cung cấp dịch vụ proxy." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://proxyfox.io/vi/#page",
+      "url": "https://proxyfox.io/vi/",
+      "name": "ProxyFox | Đổi proxy HTTP và SOCKS5 trên Chrome cho máy tính",
+      "headline": "Đổi proxy trên Chrome cho máy tính",
+      "description": "ProxyFox là tiện ích mã nguồn mở cho Chrome trên máy tính, giúp bạn chuyển đổi giữa các proxy HTTP, HTTPS và SOCKS của mình. ProxyFox không phải là trình duyệt vượt chặn và không cung cấp dịch vụ proxy.",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "dateModified": "2027-01-02",
+      "mainEntity": {
+        "@id": "https://proxyfox.io/vi/#extension"
+      },
+      "mentions": {
+        "@id": "https://proxyfox.io/vi/#candidate"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://proxyfox.io/vi/#extension",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/vi/",
+      "description": "ProxyFox là tiện ích Manifest V3 miễn phí, mã nguồn mở trên Chrome cho máy tính, giúp bạn thiết lập và chuyển đổi giữa các máy chủ proxy mình quản lý. ProxyFox không bán quyền truy cập proxy và không phải là VPN.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "softwareRequirements": "Chrome 114+",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ],
+      "softwareVersion": "1.4.3",
+      "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://github.com/wzfukui/ProxyFox/blob/main/LICENSE",
+      "featureList": [
+        "HTTP, HTTPS, SOCKS4 và SOCKS5",
+        "Ngoại lệ chung và ngoại lệ riêng cho từng cấu hình",
+        "Tùy chỉnh URL kiểm tra và thời gian chờ",
+        "Mặc định không xuất thông tin xác thực"
+      ]
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://proxyfox.io/vi/#candidate",
+      "name": "Tải tệp ZIP của bản v1.4.5 chờ duyệt",
+      "version": "1.4.5",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
+      "description": "Chrome Web Store v1.4.3 · v1.4.5 đang chờ duyệt Bản v1.4.5 chờ duyệt bổ sung 7 ngôn ngữ và 3 cấu hình mẫu cục bộ có thể chỉnh sửa khi cài đặt lần đầu. Không cấu hình nào tự kích hoạt. Bạn có thể xem xung đột trước khi nhập hoặc hủy để giữ nguyên cài đặt.",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "sha256": "0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proxyfox.io/vi/#faq",
+      "inLanguage": "vi",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ProxyFox có cung cấp máy chủ proxy không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. Bạn cần lấy địa chỉ máy chủ proxy, cổng và thông tin xác thực từ nguồn đáng tin cậy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vì sao tiện ích yêu cầu quyền truy cập tất cả trang web?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\u003call_urls> để nhận sự kiện xác thực proxy trên các trang web và dùng fetch gửi yêu cầu khác nguồn đến URL bạn đã đặt khi bạn bắt đầu kiểm tra kết nối. Tiện ích không dùng quyền này để đọc hay sửa nội dung các trang bạn truy cập."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Thông tin xác thực có được đồng bộ hoặc tải lên không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. Tiện ích lưu cài đặt trong chrome.storage.local của hồ sơ Chrome hiện tại. Bộ nhớ cục bộ không phải là kho lưu thông tin xác thực được mã hóa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể nhập cài đặt SwitchyOmega không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hiện chưa thể. ProxyFox nhập tệp JSON theo định dạng riêng có số phiên bản. Tệp xuất từ SwitchyOmega và ZeroOmega không tương thích trực tiếp."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+<header class="site-header">
+<div class="container header-inner"><a aria-label="Trang chủ ProxyFox" class="brand" href="/vi/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Điều hướng chính" class="site-nav" data-open="false"><a href="#workflow">Cách hoạt động</a><a href="#features">Tính năng</a><a href="#guides">Hướng dẫn</a><a href="/vi/product-facts/">Thông tin sản phẩm</a><a href="/vi/compare/switchyomega-alternative/">So sánh</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Ngôn ngữ · Tiếng Việt" class="language-link">VI</summary>
+<div class="languages"><a href="/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a aria-current="page" href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Mở trình đơn" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<p class="eyebrow">Mã nguồn mở · Ưu tiên lưu trữ cục bộ · Manifest V3</p>
+<h1>Đổi proxy trên Chrome cho máy tính</h1>
+<p class="hero-lead">ProxyFox là tiện ích mã nguồn mở cho Chrome trên máy tính, giúp bạn chuyển đổi giữa các proxy HTTP, HTTPS và SOCKS của mình. ProxyFox không phải là trình duyệt vượt chặn và không cung cấp dịch vụ proxy.</p>
+<p class="mobile-install">Bạn đang dùng điện thoại? Hãy mở proxyfox.io/vi/ bằng Chrome trên máy tính để cài đặt.</p>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-vi">Xem v1.4.3 trên Chrome Web Store <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">Xem mã nguồn</a></div>
+<ul class="trust-strip">
+<li>Miễn phí và mã nguồn mở</li>
+<li>Không có quảng cáo hay công cụ phân tích</li>
+<li>Bản chờ duyệt hỗ trợ 12 ngôn ngữ</li>
+<li>Lưu cài đặt trên máy</li></ul></div>
+<div aria-label="Quy trình đổi proxy" class="control-panel">
+<div class="panel-head"><span>Quy trình đổi proxy</span><span class="panel-status">Đã áp dụng</span></div>
+<ol class="route-line">
+<li>Chọn</li>
+<li>Kiểm tra</li>
+<li>Áp dụng</li>
+<li>Xác nhận</li></ol>
+<div class="panel-config">
+<div><strong>Văn phòng / QA</strong><code>HTTPS · proxy.example · 8443</code></div><span>Thông tin xác thực khớp</span></div></div></div>
+</section>
+<section class="section" id="workflow">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Đổi proxy có kiểm soát</p>
+<h2>Nắm rõ từng bước khi đổi proxy</h2>
+<p>Từ lúc bạn chọn cấu hình đến khi Chrome áp dụng cài đặt, ProxyFox xác nhận từng bước để bạn biết lần đổi proxy có thành công hay không.</p></div>
+<div class="workflow-grid">
+<article class="workflow-card" data-step="01 / CHOOSE">
+<h3>Chọn cấu hình đáng tin cậy</h3>
+<p>Chuyển giữa Kết nối trực tiếp, Proxy hệ thống và các cấu hình HTTP, HTTPS hoặc SOCKS của bạn.</p>
+</article>
+<article class="workflow-card" data-step="02 / MATCH">
+<h3>Đối chiếu địa chỉ proxy</h3>
+<p>ProxyFox chỉ cung cấp thông tin xác thực khi địa chỉ và cổng của proxy khớp với cấu hình HTTP hoặc HTTPS đang dùng hoặc đang kiểm tra.</p>
+</article>
+<article class="workflow-card" data-step="03 / APPLY">
+<h3>Cập nhật đồng thời</h3>
+<p>ProxyFox cập nhật cài đặt Chrome và trạng thái tiện ích cùng lúc để giao diện phản ánh đúng kết nối.</p>
+</article>
+<article class="workflow-card" data-step="04 / RESTORE">
+<h3>Thử khôi phục khi có lỗi</h3>
+<p>Nếu thao tác lưu, đổi, xóa hoặc nhập cấu hình thất bại, ProxyFox sẽ thử khôi phục cài đặt trước đó.</p>
+</article></div></div>
+</section>
+<section class="section section-muted">
+<div class="container product-showcase">
+<div class="product-copy">
+<p class="eyebrow">Giao diện thực tế</p>
+<h2>Các thao tác thường dùng trên cùng một màn hình</h2>
+<p>Đổi proxy nhanh ngay trong cửa sổ bật lên. Trên trang cài đặt, bạn có thể quản lý cấu hình và ngoại lệ, kiểm tra kết nối, nhập và xuất dữ liệu mà không cần tài khoản hay bảng điều khiển từ xa.</p>
+<ul class="check-list">
+<li>HTTP, HTTPS, SOCKS4 và SOCKS5</li>
+<li>Ngoại lệ chung và ngoại lệ riêng cho từng cấu hình</li>
+<li>Tùy chỉnh URL kiểm tra và thời gian chờ</li>
+<li>Mặc định không xuất thông tin xác thực</li></ul></div>
+<figure class="product-frame">
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="Giao diện quản lý cấu hình proxy của ProxyFox" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>Bản v1.4.5 chờ duyệt · Cấu hình mẫu khi cài đặt lần đầu. Với bản v1.4.3 trên cửa hàng, hãy thêm các cấu hình này theo cách thủ công.</figcaption></figure></div>
+</section>
+<section class="section" id="features">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Dành cho mạng có kiểm soát</p>
+<h2>Chi tiết dành cho phát triển và kiểm thử</h2></div>
+<div class="feature-grid">
+<article class="feature-card"><span class="feature-mark">XÁC THỰC</span>
+<h3>Proxy yêu cầu xác thực</h3>
+<p>Thông tin xác thực proxy HTTP và HTTPS được lưu trong hồ sơ Chrome hiện tại. Chrome không hỗ trợ xác thực SOCKS4 hoặc SOCKS5.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">KIỂM TRA</span>
+<h3>Kiểm tra trước khi lưu</h3>
+<p>Bản v1.4.5 chờ duyệt báo riêng kết quả áp dụng cài đặt, kết nối đến địa chỉ đích và khôi phục cài đặt. Tiện ích không gửi yêu cầu đến địa chỉ thuộc diện ngoại lệ, không đi theo chuyển hướng và không xác minh IP đầu ra.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">QUY TẮC</span>
+<h3>Quy tắc ngoại lệ dễ đọc</h3>
+<p>Dùng tên miền, ký tự đại diện, địa chỉ IP, CIDR, IPv6 và ghi chú trên dòng riêng hoặc cùng dòng với quy tắc.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">JSON</span>
+<h3>Kiểm soát dữ liệu xuất</h3>
+<p>Mặc định, tệp xuất không chứa thông tin xác thực. Tiện ích chỉ ghi thông tin này dưới dạng văn bản thuần khi bạn chủ động chọn xuất.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">MV3</span>
+<h3>Manifest V3</h3>
+<p>Chạy trên Chrome 114+ với service worker và không tải mã từ máy chủ bên ngoài.</p>
+</article>
+<article class="feature-card"><span class="feature-mark">I18N</span>
+<h3>Bản chờ duyệt hỗ trợ 12 ngôn ngữ</h3>
+<p>Tiếng Trung giản thể, Trung phồn thể, Anh, Nhật, Hàn, Tây Ban Nha, Bồ Đào Nha (Brazil), Đức, Pháp, Nga, Việt và Indonesia.</p>
+</article></div></div>
+</section>
+<section class="section section-dark">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Phạm vi sử dụng</p>
+<h2>ProxyFox làm được những gì?</h2>
+<p>Hiểu rõ giới hạn của ProxyFox giúp bạn chọn đúng tiện ích và dễ xác định đường đi của lưu lượng mạng.</p></div>
+<div class="boundary-grid">
+<article class="boundary-card">
+<h3>ProxyFox có thể</h3>
+<ul>
+<li>Cấu hình và chuyển đổi giữa các máy chủ proxy do bạn quản lý</li>
+<li>Đáp ứng yêu cầu xác thực khi thông tin proxy khớp</li>
+<li>Quản lý cấu hình cục bộ và quy tắc kết nối trực tiếp</li>
+<li>Kiểm tra cấu hình mới và thử khôi phục cài đặt trước đó</li></ul>
+</article>
+<article class="boundary-card">
+<h3>ProxyFox không</h3>
+<ul>
+<li>Cung cấp, bán hay giới thiệu máy chủ proxy</li>
+<li>Hoạt động như VPN hay thay đổi cài đặt mạng của toàn hệ điều hành</li>
+<li>Bỏ qua bước xác minh chứng chỉ của Chrome</li>
+<li>Tự động đổi proxy theo quy tắc ở phiên bản hiện tại</li></ul>
+</article></div></div>
+</section>
+<section class="section section-muted" id="guides">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Hướng dẫn thực hành</p>
+<h2>Thiết lập đúng ngay từ đầu</h2>
+<p>Tìm hiểu giới hạn của proxy trên Chrome ngay cả khi bạn chưa có kiến thức về mạng.</p></div>
+<div class="guide-grid">
+<article class="guide-card guide-local"><span class="guide-label">127.0.0.1</span>
+<h3>Thiết lập proxy cục bộ trên Chrome</h3>
+<p>Kiểm tra xem ứng dụng nhận kết nối qua giao thức nào trên cổng 8080, 1080 hoặc 7890, kể cả cổng hỗn hợp của Clash và Mihomo.</p><a href="/vi/guides/chrome-local-proxy/">Cấu hình proxy cục bộ →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Hướng dẫn cơ bản</span>
+<h3>Hướng dẫn đổi proxy trên Chrome</h3>
+<p>Tìm hiểu các chế độ Kết nối trực tiếp, Proxy hệ thống và proxy do tiện ích quản lý, rồi tạo cấu hình đầu tiên.</p><a href="/vi/guides/chrome-proxy-switcher/">Đọc hướng dẫn →</a>
+</article>
+<article class="guide-card"><span class="guide-label">SOCKS5</span>
+<h3>Thiết lập SOCKS5 trên Chrome và giới hạn xác thực</h3>
+<p>Nhập địa chỉ máy chủ và cổng, tìm hiểu giới hạn xác thực và kiểm tra kết nối của Chrome.</p><a href="/vi/guides/socks5-proxy-chrome/">Đọc hướng dẫn →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Quy tắc ngoại lệ</span>
+<h3>Truy cập trang nội bộ mà không qua proxy</h3>
+<p>Dùng tên miền, ký tự đại diện, CIDR và ghi chú để quản lý các quy tắc kết nối trực tiếp một cách rõ ràng.</p><a href="/vi/guides/proxy-bypass-list/">Đọc hướng dẫn →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Khắc phục sự cố</span>
+<h3>Proxy không hoạt động trên Chrome</h3>
+<p>Xác định nguyên nhân liên quan đến mạng, địa chỉ máy chủ, giao thức, xác thực, định tuyến hoặc chính sách.</p><a href="/vi/guides/chrome-proxy-not-working/">Bắt đầu chẩn đoán →</a>
+</article>
+<article class="guide-card"><span class="guide-label">HTTP 407</span>
+<h3>Lỗi xác thực proxy</h3>
+<p>Xử lý yêu cầu đăng nhập lặp lại, thông tin xác thực bị từ chối và cách cấp quyền theo địa chỉ IP.</p><a href="/vi/guides/chrome-proxy-authentication-407/">Đọc hướng dẫn →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Hướng dẫn về giao thức</span>
+<h3>HTTP, SOCKS5 và VPN</h3>
+<p>Lựa chọn theo phạm vi lưu lượng, khả năng của giao thức và giới hạn bảo mật.</p><a href="/vi/guides/http-https-socks5-vpn/">So sánh các phương án →</a>
+</article>
+<article class="guide-card"><span class="guide-label">Thông tin sản phẩm</span>
+<h3>Tính năng, quyền và dữ liệu</h3>
+<p>Xem tính năng, giới hạn và nguồn đối chiếu của ProxyFox trên cùng một trang.</p><a href="/vi/product-facts/">Xem thông tin sản phẩm →</a>
+</article>
+<article class="guide-card"><span class="guide-label">So sánh khách quan</span>
+<h3>ProxyFox và SwitchyOmega / ZeroOmega</h3>
+<p>So sánh cách đổi proxy thủ công, quy tắc tự động, khả năng chuyển cấu hình, độ phức tạp và mức độ phù hợp.</p><a href="/vi/compare/switchyomega-alternative/">Xem bảng so sánh →</a>
+</article></div></div>
+</section>
+<section class="section" id="faq">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Câu hỏi thường gặp</p>
+<h2>Những điều cần biết trước khi cài đặt</h2></div>
+<div class="faq-list">
+<div class="faq-item"><button aria-controls="faq-e1" aria-expanded="false" class="faq-question" type="button">ProxyFox có cung cấp máy chủ proxy không?</button>
+<div class="faq-answer" hidden="" id="faq-e1">Không. Bạn cần lấy địa chỉ máy chủ proxy, cổng và thông tin xác thực từ nguồn đáng tin cậy.</div></div>
+<div class="faq-item"><button aria-controls="faq-e2" aria-expanded="false" class="faq-question" type="button">Vì sao tiện ích yêu cầu quyền truy cập tất cả trang web?</button>
+<div class="faq-answer" hidden="" id="faq-e2"><code>&lt;all_urls&gt;</code> để nhận sự kiện xác thực proxy trên các trang web và dùng <code>fetch</code> gửi yêu cầu khác nguồn đến URL bạn đã đặt khi bạn bắt đầu kiểm tra kết nối. Tiện ích không dùng quyền này để đọc hay sửa nội dung các trang bạn truy cập.</div></div>
+<div class="faq-item"><button aria-controls="faq-e3" aria-expanded="false" class="faq-question" type="button">Thông tin xác thực có được đồng bộ hoặc tải lên không?</button>
+<div class="faq-answer" hidden="" id="faq-e3">Không. Tiện ích lưu cài đặt trong chrome.storage.local của hồ sơ Chrome hiện tại. Bộ nhớ cục bộ không phải là kho lưu thông tin xác thực được mã hóa.</div></div>
+<div class="faq-item"><button aria-controls="faq-e4" aria-expanded="false" class="faq-question" type="button">Tôi có thể nhập cài đặt SwitchyOmega không?</button>
+<div class="faq-answer" hidden="" id="faq-e4">Hiện chưa thể. ProxyFox nhập tệp JSON theo định dạng riêng có số phiên bản. Tệp xuất từ SwitchyOmega và ZeroOmega không tương thích trực tiếp.</div></div></div></div>
+</section>
+<section class="cta-band" id="download">
+<div class="container cta-grid">
+<div>
+<h2>Bắt đầu với cấu hình bạn tin dùng.</h2>
+<p class="version-status">Chrome Web Store v1.4.3 · v1.4.5 đang chờ duyệt</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">Tải tệp ZIP của bản v1.4.5 chờ duyệt</a> · 324.775 byte · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">Bản v1.4.5 chờ duyệt bổ sung 7 ngôn ngữ và 3 cấu hình mẫu cục bộ có thể chỉnh sửa khi cài đặt lần đầu. Không cấu hình nào tự kích hoạt. Bạn có thể xem xung đột trước khi nhập hoặc hủy để giữ nguyên cài đặt.</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-vi">Xem v1.4.3 trên Chrome Web Store ↗</a></div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="/vi/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<p>Tiện ích mã nguồn mở để đổi proxy trên Chrome, dành cho phát triển, kiểm thử và mạng doanh nghiệp.</p></div>
+<div class="footer-column">
+<h2>Sản phẩm</h2>
+<ul>
+<li><a href="#features">Tính năng</a></li>
+<li><a href="#download">Cài đặt</a></li>
+<li><a href="/vi/product-facts/">Thông tin sản phẩm</a></li>
+<li><a href="/vi/compare/switchyomega-alternative/">So sánh</a></li></ul></div>
+<div class="footer-column">
+<h2>Hỗ trợ</h2>
+<ul>
+<li><a href="#guides">Hướng dẫn</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/issues">Báo lỗi</a></li>
+<li><a href="mailto:support@proxyfox.io">Liên hệ hỗ trợ</a></li></ul></div>
+<div class="footer-column">
+<h2>Minh bạch</h2>
+<ul>
+<li><a href="/vi/privacy.html">Quyền riêng tư</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox">Mã nguồn</a></li>
+<li><a href="https://github.com/wzfukui/ProxyFox/blob/main/LICENSE">Giấy phép MIT</a></li></ul></div></div>
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span>Không cần tài khoản · Không quảng cáo · Không có công cụ phân tích</span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

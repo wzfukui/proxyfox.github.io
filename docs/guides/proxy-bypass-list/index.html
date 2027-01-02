@@ -1,44 +1,151 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则</title>
-<meta name="description" content="用 ProxyFox 设置 Chrome 代理白名单，让内网域名和指定 IP 直连。对照通配符、CIDR、IPv6 和 &lt;local&gt; 示例，排查域名仍走代理、localhost 测不准等问题。">
-<link rel="canonical" href="https://proxyfox.io/guides/proxy-bypass-list/">
-<link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/guides/proxy-bypass-list/">
-<link rel="alternate" hreflang="en" href="https://proxyfox.io/en/guides/proxy-bypass-list/">
-<link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/guides/proxy-bypass-list/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则">
-<meta property="og:description" content="用 ProxyFox 设置 Chrome 代理白名单，让内网域名和指定 IP 直连。对照通配符、CIDR、IPv6 和 &lt;local&gt; 示例，排查域名仍走代理、localhost 测不准等问题。">
-<meta property="og:url" content="https://proxyfox.io/guides/proxy-bypass-list/">
-<meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../css/styles.css">
-<link rel="icon" href="../../favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则","description":"用 ProxyFox 设置 Chrome 代理白名单，让内网域名和指定 IP 直连。对照通配符、CIDR、IPv6 和 \u003clocal> 示例，排查域名仍走代理、localhost 测不准等问题。","datePublished":"2026-08-30","dateModified":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Organization","name":"ProxyFox","url":"https://proxyfox.io/"},"mainEntityOfPage":"https://proxyfox.io/guides/proxy-bypass-list/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProxyFox","item":"https://proxyfox.io/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://proxyfox.io/#guides"},{"@type":"ListItem","position":3,"name":"代理白名单与内网直连","item":"https://proxyfox.io/guides/proxy-bypass-list/"}]}]}</script>
+<meta content="用 ProxyFox 设置 Chrome 代理白名单，让内网域名和指定 IP 直连。对照通配符、CIDR、IPv6 和 &lt;local&gt; 示例，排查域名仍走代理、localhost 测不准等问题。" name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/proxy-bypass-list/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/proxy-bypass-list/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/proxy-bypass-list/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则" property="og:title"/>
+  <meta content="用 ProxyFox 设置 Chrome 代理白名单，让内网域名和指定 IP 直连。对照通配符、CIDR、IPv6 和 &lt;local&gt; 示例，排查域名仍走代理、localhost 测不准等问题。" property="og:description"/>
+  <meta content="https://proxyfox.io/guides/proxy-bypass-list/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则" name="twitter:title"/>
+  <meta content="用 ProxyFox 设置 Chrome 代理白名单，让内网域名和指定 IP 直连。对照通配符、CIDR、IPv6 和 &lt;local&gt; 示例，排查域名仍走代理、localhost 测不准等问题。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/guides/proxy-bypass-list/#page",
+      "url": "https://proxyfox.io/guides/proxy-bypass-list/",
+      "name": "Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则",
+      "headline": "Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则",
+      "description": "用 ProxyFox 设置 Chrome 代理白名单，让内网域名和指定 IP 直连。对照通配符、CIDR、IPv6 和 \u003clocal> 示例，排查域名仍走代理、localhost 测不准等问题。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/guides/proxy-bypass-list/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/guides/proxy-bypass-list/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/guides/proxy-bypass-list/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用指南",
+          "item": "https://proxyfox.io/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则",
+          "item": "https://proxyfox.io/guides/proxy-bypass-list/"
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><img src="../../images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="主导航" data-open="false"><a href="/#features">功能</a><a href="/#guides" aria-current="page">指南</a><a href="/product-facts/">产品事实</a><a href="/compare/switchyomega-alternative/">产品比较</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/en/guides/proxy-bypass-list/" hreflang="en">English</a><button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主导航" class="site-nav" data-open="false"><a href="/#features">功能</a><a aria-current="page" href="/#guides">使用指南</a><a href="/product-facts/">产品说明</a><a href="/compare/switchyomega-alternative/">工具对比</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="语言 · 简体中文" class="language-link">简体中文</summary>
+<div class="languages"><a aria-current="page" href="/guides/proxy-bypass-list/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/proxy-bypass-list/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/proxy-bypass-list/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/proxy-bypass-list/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/proxy-bypass-list/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/proxy-bypass-list/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/proxy-bypass-list/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/proxy-bypass-list/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/proxy-bypass-list/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/proxy-bypass-list/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="打开菜单" class="menu-button" type="button">☰</button></div></div></header>
 <main id="main">
-<section class="article-hero"><div class="container">
-<div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><a href="/#guides">指南</a><span>/</span><span>代理白名单与内网直连</span></div>
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><a href="/#guides">使用指南</a><span>/</span><span>代理白名单与内网直连</span></div>
 <div class="article-header">
 <p class="eyebrow">ProxyFox 技术指南</p>
 <h1>Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则</h1>
 <p>同一台内网服务器，用 IP 能打开，换成域名却走了代理？先看地址栏里的主机名。Chrome 决定是否绕过代理时，还没有用 DNS 把域名解析成 IP。</p>
-<div class="article-meta"><span>ProxyFox</span><span>发布于 <time datetime="2026-08-30">2026-08-30</time></span><span>更新于 <time datetime="2027-01-01">2027-01-01</time></span></div>
-</div></div></section>
+<div class="article-meta"><span>ProxyFox</span><span>发布于 <time datetime="2026-08-30">2026-08-30</time></span><span>更新于 <time datetime="2027-01-02">2027-01-02</time></span></div>
+</div></div>
+</section>
 <div class="container article-layout">
 <article class="article-body">
-<div class="answer-block"><strong>只让一个内网站点直连</strong><p>在 ProxyFox 中编辑要使用的代理配置，在白名单里单独写一行 <code>wiki.example.com</code>，换成你的实际域名。保存并启用该配置。用 IP 访问同一站点时，还要单独列出 IP。只需一个站点直连时，写完整主机名即可。</p></div>
+<div class="answer-block"><strong>只让一个内网站点直连</strong>
+<p>在 ProxyFox 里打开要用的代理配置，在白名单里另起一行，填入站点的完整主机名，例如 <code>wiki.example.com</code>。保存并启用这份配置。如果用 IP 访问时也要直连，再单独加一行 IP 地址。</p></div>
 <h2 id="formats">哪些地址会直连？</h2>
 <p>每行是一项独立的 ProxyFox 规则。命中时，Chrome 会对该目标直连。没命中这一条时，其他规则或 Chrome 的默认行为仍可能让它直连。</p>
 <table class="comparison-table">
 <caption>ProxyFox 白名单匹配示例</caption>
-<thead><tr><th scope="col">规则</th><th scope="col">命中</th><th scope="col">未命中</th></tr></thead>
+<thead>
+<tr><th scope="col">规则</th><th scope="col">命中</th><th scope="col">未命中</th></tr></thead>
 <tbody>
 <tr><td><code>wiki.example.com</code></td><td><code>wiki.example.com</code></td><td><code>docs.example.com</code></td></tr>
 <tr><td><code>*.example.com</code></td><td><code>example.com</code></td><td><code>example.net</code></td></tr>
@@ -52,7 +159,7 @@
 </tbody>
 </table>
 <h2 id="wildcard">通配符会包含根域名吗？</h2>
-<p>在 ProxyFox 白名单中，<code>*.example.com</code> 和 <code>.example.com</code> 都会覆盖 <code>example.com</code> 及其子域名。<a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">ProxyFox 的 expandWhitelist</a> 会把根域名补到交给 Chrome 的列表里。直接使用 <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass-list">Chrome 的 bypassList</a> 时，这两种写法本身只匹配子域名。</p>
+<p>在 ProxyFox 白名单中，<code>*.example.com</code> 和 <code>.example.com</code> 都会覆盖 <code>example.com</code> 及其子域名。<a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">ProxyFox 的 expandWhitelist</a> 会把根域名补到交给 Chrome 的列表里。直接使用 <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass_list">Chrome 的 bypassList</a> 时，这两种写法本身只匹配子域名。</p>
 <p>如果只允许某个服务直连，可写 <code>https://wiki.example.com:8443</code> 来限定协议和端口。匹配范围覆盖该服务的所有路径，规则中不要写路径、查询参数或账号信息。</p>
 <h2 id="cidr">为什么加了内网网段，域名仍走代理？</h2>
 <p>假设内网 DNS 把 <code>wiki.example.com</code> 解析到 <code>10.20.30.8</code>。白名单只有 <code>10.20.30.0/24</code> 时，<code>http://10.20.30.8/</code> 命中，<code>http://wiki.example.com/</code> 不命中。Chrome 的 CIDR 规则只匹配 URL 里直接写出的 IP 地址。两种访问方式都需要直连时，可以按下面的格式逐行填写。</p>
@@ -63,24 +170,36 @@ wiki.example.com
 <h2 id="local">localhost 和 &lt;local&gt; 有什么区别？</h2>
 <p>Chrome 默认对 <code>localhost</code>、<code>127.0.0.1</code> 和 <code>[::1]</code> 等回环目标直连。访问本地开发页面无法验证代理出口。即便你的<strong>代理服务器</strong>位于 <code>127.0.0.1:7890</code>，Chrome 判断直连时看的仍是<strong>目标网址</strong>。详见 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 关于隐式直连和 IP 网段的说明</a>。</p>
 <p><code>&lt;local&gt;</code> 匹配不含点号的非 IP 主机名，例如 <code>printer</code>。它不覆盖 <code>printer.example.com</code> 或整个局域网。如果只有一台打印机需要直连，直接写 <code>printer</code> 范围更小。</p>
-<h2 id="scope">怎样合并全局和配置级白名单？</h2>
+<h2 id="scope">怎么同时使用全局白名单和当前配置的白名单？</h2>
 <p>例如，把 <code>wiki.example.com</code> 放在“全局白名单”，把 <code>build.example.com</code> 放在“办公”配置里。勾选“使用全局白名单”后，“办公”配置会让两个站点都直连。取消勾选后，这两条中只有 <code>build.example.com</code> 仍生效。</p>
 <p id="limits">遇到意外直连，先检查当前配置、全局列表和通配符覆盖范围。白名单只决定是否绕过当前代理，无法按网站自动选择其他代理。</p>
 <h2 id="practice">如何验证直连规则生效？</h2>
-<ol><li><strong>选一对地址。</strong>在获准测试的环境中，选一个应直连的内网站点，以及一个应经过代理的对照站点。确认对照站点不在两份白名单内。使用你有权限查看日志的服务。</li>
+<ol>
+<li><strong>选两个地址。</strong>找一个应该直连的内网站点，再找一个应该走代理的站点。确认后者不在两份白名单里。只测试你获准访问并能查看日志的服务。</li>
 <li><strong>对照日志。</strong>启用目标配置，分别打开两页并确认服务端收到新请求。对照站点应出现在代理记录中，直连站点应只在目标服务端留下对应记录。仅凭页面打开或某条日志缺失，无法确认实际路径。</li>
 <li><strong>查看实际跳转。</strong>如果文档站打开后跳到另一台登录服务器，Chrome 会对新主机重新匹配。请先确认登录服务是否也应直连，再决定是否另加精确规则。</li></ol>
-<div class="callout"><strong>商店版 v1.4.3 与候选版 v1.4.5</strong><p>商店版的连接测试即使成功，请求也可能走了直连。使用 v1.4.5 候选版时，可以在“测试设置”里临时把目标改为 <code>http://localhost/</code>。默认规则下应提示跳过，不切换代理、不发测试请求，也无法验证代理。试完请恢复原测试地址。</p>
-<p>候选版测试未命中直连规则时，会临时应用配置，且不跟随重定向。设置已应用、目标可达、设置已恢复是三项独立结果，均不能证明代理出口。</p></div>
+<div class="callout"><strong>商店版 v1.4.3 与候选版 v1.4.5</strong>
+<p>商店版的连接测试即使成功，请求也可能走了直连。使用 v1.4.5 候选版时，可以在“测试设置”里临时把目标改为 <code>http://localhost/</code>。默认规则下应提示跳过，不切换代理、不发测试请求，也无法验证代理。试完请恢复原测试地址。</p>
+<p>如果没有命中直连规则，候选版会临时应用待测配置，测试时不会跟随重定向。请分别看设置有没有生效、目标能不能访问、原设置有没有恢复。这三项结果都无法单独证明请求从哪个 IP 发出。</p></div>
 <h2 id="next">相关排查</h2>
 <p>先核对<a href="/guides/chrome-local-proxy/">本地代理的地址、协议和端口</a>。使用 SOCKS 时，可查看 <a href="/guides/socks5-proxy-chrome/">Chrome SOCKS5 设置与认证限制</a>。如果对照站点也无法访问，继续<a href="/guides/chrome-proxy-not-working/">排查 Chrome 代理未生效</a>。看到 407 时，请检查<a href="/guides/chrome-proxy-authentication-407/">代理认证</a>。</p>
+<a class="all-guides" href="/#guides">← 查看全部指南</a>
 </article>
-<aside class="article-aside"><h2>本页内容</h2><ol>
+<aside class="article-aside">
+<h2>本页内容</h2>
+<ol>
 <li><a href="#formats">规则对照表</a></li>
 <li><a href="#wildcard">域名与通配符</a></li>
 <li><a href="#cidr">CIDR 与 IPv6</a></li>
 <li><a href="#local">本机和短主机名</a></li>
 <li><a href="#scope">全局与配置级规则</a></li>
 <li><a href="#practice">验证直连</a></li>
-<li><a href="#next">相关排查</a></li>
-</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-zh">安装 ProxyFox</a></aside></div></main><footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/privacy.html">隐私政策</a> · <a href="https://github.com/wzfukui/ProxyFox">源代码</a></span></div></div></footer><script src="../../js/main.js"></script></body></html>
+<li><a href="#next">故障排查</a></li>
+</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-zh">安装 ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/privacy.html">隐私政策</a> · <a href="https://github.com/wzfukui/ProxyFox">源代码</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

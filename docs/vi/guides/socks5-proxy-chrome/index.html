@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực | ProxyFox</title>
+<meta content="Thiết lập SOCKS5 trên Chrome bằng địa chỉ máy chủ và cổng, kiểm tra proxy cục bộ tại 127.0.0.1 và tìm hiểu vì sao Chrome không thể dùng tên người dùng và mật khẩu cho SOCKS5." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/socks5-proxy-chrome/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/socks5-proxy-chrome/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/socks5-proxy-chrome/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/socks5-proxy-chrome/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/socks5-proxy-chrome/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực | ProxyFox" property="og:title"/>
+  <meta content="Thiết lập SOCKS5 trên Chrome bằng địa chỉ máy chủ và cổng, kiểm tra proxy cục bộ tại 127.0.0.1 và tìm hiểu vì sao Chrome không thể dùng tên người dùng và mật khẩu cho SOCKS5." property="og:description"/>
+  <meta content="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="vi_VN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực | ProxyFox" name="twitter:title"/>
+  <meta content="Thiết lập SOCKS5 trên Chrome bằng địa chỉ máy chủ và cổng, kiểm tra proxy cục bộ tại 127.0.0.1 và tìm hiểu vì sao Chrome không thể dùng tên người dùng và mật khẩu cho SOCKS5." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/vi/guides/socks5-proxy-chrome/#page",
+      "url": "https://proxyfox.io/vi/guides/socks5-proxy-chrome/",
+      "name": "Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực | ProxyFox",
+      "headline": "Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực",
+      "description": "Thiết lập SOCKS5 trên Chrome bằng địa chỉ máy chủ và cổng, kiểm tra proxy cục bộ tại 127.0.0.1 và tìm hiểu vì sao Chrome không thể dùng tên người dùng và mật khẩu cho SOCKS5.",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/vi/guides/socks5-proxy-chrome/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/vi/guides/socks5-proxy-chrome/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/vi/guides/socks5-proxy-chrome/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hướng dẫn",
+          "item": "https://proxyfox.io/vi/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực",
+          "item": "https://proxyfox.io/vi/guides/socks5-proxy-chrome/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/vi/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Điều hướng chính" class="site-nav" data-open="false"><a href="/vi/#features">Tính năng</a><a aria-current="page" href="/vi/#guides">Hướng dẫn</a><a href="/vi/product-facts/">Thông tin sản phẩm</a><a href="/vi/compare/switchyomega-alternative/">So sánh</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Ngôn ngữ · Tiếng Việt" class="language-link">VI</summary>
+<div class="languages"><a href="/guides/socks5-proxy-chrome/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/socks5-proxy-chrome/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/socks5-proxy-chrome/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/socks5-proxy-chrome/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/socks5-proxy-chrome/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/socks5-proxy-chrome/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/socks5-proxy-chrome/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/socks5-proxy-chrome/" hreflang="ru" lang="ru">Русский</a><a aria-current="page" href="/vi/guides/socks5-proxy-chrome/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/socks5-proxy-chrome/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Mở trình đơn" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/vi/">ProxyFox</a><span>/</span><a href="/vi/#guides">Hướng dẫn</a><span>/</span><span>SOCKS5</span></div>
+<div class="article-header">
+<p class="eyebrow">SOCKS5 / Chrome</p>
+<h1>Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực</h1>
+<p>Chrome có thể dùng proxy SOCKS5 nhưng không thể xác thực với proxy đó bằng tên người dùng và mật khẩu. Trước khi nhập thông tin, hãy kiểm tra yêu cầu của máy chủ mà Chrome sẽ kết nối tới.</p>
+<div class="article-meta"><span>ProxyFox</span><span>Cập nhật ngày 2027-01-02</span><span>Hướng dẫn kỹ thuật · 4 phút</span></div>
+</div>
+</div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Proxy của bạn có cần mật khẩu không?</strong>
+<p>Nếu ứng dụng đáng tin cậy trên máy tính mở cổng SOCKS5 cục bộ không yêu cầu xác thực, hãy dùng địa chỉ và cổng ứng dụng hiển thị. Bạn vẫn có thể phải đăng nhập vào chính ứng dụng đó. Nếu máy chủ SOCKS5 yêu cầu Chrome gửi thông tin xác thực, kết nối sẽ thất bại dù mật khẩu đúng.</p></div>
+<h2 id="prepare">Kiểm tra proxy trước khi bắt đầu</h2>
+<p>ProxyFox giúp Chrome chuyển đổi giữa các proxy bạn đã có. Tiện ích không chạy máy chủ SOCKS5. Hãy kiểm tra giao thức, địa chỉ máy chủ và cổng trong ứng dụng hoặc hỏi quản trị viên mạng. Địa chỉ <code>127.0.0.1</code> trỏ đến chính máy tính này. Địa chỉ đó chỉ hoạt động nếu có ứng dụng trên máy đang nhận kết nối tại đó.</p>
+<p>Ví dụ, nếu ứng dụng hiển thị <code>SOCKS5 127.0.0.1:1080</code>, hãy nhập từng giá trị vào ô riêng. Nếu ứng dụng hiển thị cổng khác, hãy dùng số cổng đó. Xem <a href="/vi/guides/chrome-local-proxy/">hướng dẫn về proxy cục bộ</a> để biết các cổng thường dùng khác.</p>
+<table class="comparison-table">
+<thead>
+<tr><th scope="col">Trường trong ProxyFox</th><th scope="col">Ví dụ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Giao thức</th><td>SOCKS5</td></tr>
+<tr><th scope="row">Địa chỉ máy chủ proxy</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Cổng</th><td><code>1080</code></td></tr>
+<tr><th scope="row">Tên người dùng và mật khẩu</th><td>Để trống cả hai ô.</td></tr>
+</tbody>
+</table>
+<h2 id="configure">Thiết lập cấu hình trên Chrome</h2>
+<p class="locale-note">Tên các nút bằng tiếng Việt dưới đây là của bản ứng viên phát hành v1.4.5. Bản v1.4.3 trên Chrome Web Store chưa có giao diện tiếng Việt.</p>
+<ol>
+<li>Mở ProxyFox, chọn <strong>Quản lý proxy</strong>, sau đó chọn <strong>Thêm proxy</strong>. Đặt tên dễ nhận biết cho cấu hình.</li>
+<li>Chọn <strong>SOCKS5</strong>. Chỉ nhập tên máy chủ hoặc địa chỉ IP, không kèm <code>socks5://</code> hay số cổng. Nhập cổng vào ô riêng.</li>
+<li>Xem lại danh sách ngoại lệ của cấu hình. Nếu bạn chọn <strong>Kết hợp ngoại lệ chung với các quy tắc bên dưới</strong>, Chrome cũng sẽ kết nối trực tiếp đến các máy chủ khớp với ngoại lệ chung.</li>
+<li>Kiểm tra cấu hình theo hướng dẫn bên dưới. Chọn <strong>Lưu</strong> để dùng sau hoặc <strong>Lưu và dùng</strong> để Chrome chuyển ngay sang cấu hình này.</li>
+</ol>
+<div class="callout"><strong>Bạn đang dùng phiên bản nào?</strong>Bản v1.4.3 trên Chrome Web Store vẫn hiển thị các ô thông tin xác thực ngay cả với SOCKS. Hãy để trống các ô này. Bản v1.4.5 chờ duyệt vô hiệu hóa các ô đó với SOCKS4 và SOCKS5. Các cấu hình mẫu khi cài lần đầu có một cấu hình SOCKS5 cục bộ dùng cổng 1080. Cấu hình này chỉ được kích hoạt khi bạn chọn.</div>
+<h2 id="auth">Vì sao tên người dùng và mật khẩu không dùng được với SOCKS5?</h2>
+<p>Giao thức SOCKS5 cho phép xác thực, nhưng Chrome không hỗ trợ tính năng này khi dùng SOCKS. Giới hạn này cũng áp dụng cho SOCKS4. <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Tài liệu proxy của Chromium</a> mô tả các phương thức được hỗ trợ cho từng giao thức.</p>
+<p>Nếu bắt buộc phải dùng mật khẩu, hãy hỏi nhà cung cấp hoặc quản trị viên xem họ có proxy HTTP hoặc HTTPS hỗ trợ xác thực hay không. Dùng đúng giao thức và cổng họ chỉ định. Chỉ đổi mục đã chọn trong danh sách giao thức không thể biến máy chủ SOCKS5 thành proxy HTTP.</p>
+<h2 id="verify">Kết quả kiểm tra cho biết điều gì?</h2>
+<p>Trong <strong>Cài đặt kiểm tra kết nối</strong>, chọn địa chỉ HTTPS đáng tin cậy trả ngay mã thành công như 200 hoặc 204. Tránh trang đăng nhập, chuyển hướng và các địa chỉ trong danh sách ngoại lệ. Chọn <strong>Kiểm tra</strong> khi việc tạm thay đổi cài đặt proxy của hồ sơ Chrome không làm gián đoạn các thẻ khác.</p>
+<p>Trong v1.4.3, yêu cầu thành công vẫn có thể đã đi thẳng đến đích. Bản v1.4.5 chờ duyệt không gửi yêu cầu nếu phát hiện tuyến trực tiếp và không đi theo chuyển hướng. Khi kiểm tra cấu hình, tiện ích báo ba kết quả riêng.</p>
+<ul>
+<li><strong>Đã áp dụng cài đặt</strong> nghĩa là Chrome đã chấp nhận cài đặt tạm thời.</li>
+<li><strong>Địa chỉ đích đã phản hồi</strong> nghĩa là URL kiểm tra trả về phản hồi HTTP thành công. Chỉ riêng kết quả này chưa xác minh được IP đầu ra.</li>
+<li><strong>Đã khôi phục cài đặt</strong> nghĩa là thay đổi tạm thời đã được hoàn tác. Nếu khôi phục thất bại hoặc công cụ khác thay đổi cài đặt, hãy kiểm tra cấu hình đang dùng trước khi tiếp tục.</li>
+</ul>
+<h2 id="troubleshoot">Bạn gặp triệu chứng nào?</h2>
+<h3>Trình duyệt hiển thị HTTP 407</h3>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/407">HTTP 407</a> là yêu cầu xác thực từ proxy HTTP. SOCKS5 có cơ chế thương lượng xác thực riêng. Hãy kiểm tra proxy nào đang hoạt động và có proxy HTTP nào tham gia kết nối hay không, rồi làm theo <a href="/vi/guides/chrome-proxy-authentication-407/">hướng dẫn xử lý lỗi 407</a>.</p>
+<h3>Không tải được trang nào hoặc chỉ một trang đi theo tuyến khác</h3>
+<p>Nếu mọi yêu cầu đều thất bại, hãy xác nhận ứng dụng trên máy đang chạy, cổng đã chọn hỗ trợ SOCKS5 và máy chủ chấp nhận kết nối không cần xác thực SOCKS. Nếu chỉ một trang hoạt động khác thường, hãy đối chiếu tên máy chủ với <a href="/vi/guides/proxy-bypass-list/">quy tắc ngoại lệ chung và riêng của cấu hình</a>. Nếu cài đặt liên tục thay đổi, hãy xem <a href="/vi/guides/chrome-proxy-not-working/">cách khắc phục sự cố proxy trên Chrome</a>.</p>
+<h2 id="faq">Câu hỏi thường gặp</h2>
+<h3 id="dns">Ai phân giải tên máy chủ đích?</h3>
+<p>Với các yêu cầu Chrome gửi qua SOCKS5, proxy sẽ phân giải tên máy chủ đích. Điều này không cho biết cách phân giải tên cho yêu cầu trực tiếp hoặc ứng dụng khác trên máy.</p>
+<h3>Sau khi kiểm tra, Chrome có tiếp tục dùng SOCKS5 không?</h3>
+<p>Khi kiểm tra xong, tiện ích sẽ thử khôi phục cài đặt trước đó. Để tiếp tục dùng cấu hình này, hãy kích hoạt cấu hình và kiểm tra proxy hiện tại trong cửa sổ bật lên. Khi dùng xong, hãy chọn lại cấu hình trước đó.</p>
+<a class="all-guides" href="/vi/#guides">← Xem tất cả hướng dẫn</a>
+</article>
+<aside class="article-aside">
+<h2>Trong trang này</h2>
+<ol>
+<li><a href="#prepare">Địa chỉ và cổng</a></li>
+<li><a href="#configure">Thêm cấu hình</a></li>
+<li><a href="#auth">Giới hạn xác thực</a></li>
+<li><a href="#verify">Kết quả kiểm tra</a></li>
+<li><a href="#troubleshoot">Khắc phục sự cố</a></li>
+<li><a href="#faq">Câu hỏi thường gặp</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=socks5-proxy-chrome-vi">Cài đặt ProxyFox</a></aside>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/vi/privacy.html">Quyền riêng tư</a> · <a href="https://github.com/wzfukui/ProxyFox">Mã nguồn</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

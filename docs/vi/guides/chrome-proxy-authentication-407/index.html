@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Xác thực proxy và lỗi 407 trên Chrome</title><meta content="Từng bước chẩn đoán an toàn để xử lý lỗi thông tin xác thực proxy, yêu cầu đăng nhập liên tục và lỗi HTTP 407 Proxy Authentication Required trên Chrome." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-authentication-407/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-authentication-407/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-authentication-407/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Xác thực proxy và lỗi 407 trên Chrome" property="og:title"/>
+  <meta content="Từng bước chẩn đoán an toàn để xử lý lỗi thông tin xác thực proxy, yêu cầu đăng nhập liên tục và lỗi HTTP 407 Proxy Authentication Required trên Chrome." property="og:description"/>
+  <meta content="https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="vi_VN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Xác thực proxy và lỗi 407 trên Chrome" name="twitter:title"/>
+  <meta content="Từng bước chẩn đoán an toàn để xử lý lỗi thông tin xác thực proxy, yêu cầu đăng nhập liên tục và lỗi HTTP 407 Proxy Authentication Required trên Chrome." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/#page",
+      "url": "https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/",
+      "name": "Xác thực proxy và lỗi 407 trên Chrome",
+      "headline": "Xác thực proxy và lỗi 407 trên Chrome",
+      "description": "Từng bước chẩn đoán an toàn để xử lý lỗi thông tin xác thực proxy, yêu cầu đăng nhập liên tục và lỗi HTTP 407 Proxy Authentication Required trên Chrome.",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hướng dẫn",
+          "item": "https://proxyfox.io/vi/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Xác thực proxy và lỗi 407 trên Chrome",
+          "item": "https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/vi/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Điều hướng chính" class="site-nav" data-open="false"><a href="/vi/#features">Tính năng</a><a aria-current="page" href="/vi/#guides">Hướng dẫn</a><a href="/vi/product-facts/">Thông tin sản phẩm</a><a href="/vi/compare/switchyomega-alternative/">So sánh</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Ngôn ngữ · Tiếng Việt" class="language-link">VI</summary>
+<div class="languages"><a href="/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-authentication-407/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-authentication-407/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-authentication-407/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" lang="ru">Русский</a><a aria-current="page" href="/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-authentication-407/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Mở trình đơn" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/vi/">ProxyFox</a><span>/</span><a href="/vi/#guides">Hướng dẫn</a><span>/</span><span>Xác thực và lỗi 407</span></div>
+<div class="article-header">
+<p class="eyebrow">Xác thực proxy</p>
+<h1>Xác thực proxy và lỗi 407 trên Chrome</h1>
+<p>HTTP 407 có nghĩa là proxy yêu cầu xác thực. Mã này có thể xuất hiện ngay ở yêu cầu đầu tiên, trước khi trình duyệt gửi thông tin xác thực. Nguyên nhân thường nằm ở giao thức, địa chỉ máy chủ, thông tin xác thực hoặc cách cấp quyền, ít khi do trang web đích.</p>
+<div class="article-meta"><span>Đăng ngày 3 tháng 10 năm 2026</span><span>Hướng dẫn kỹ thuật · 6 phút</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Ba việc cần làm trước tiên</strong>
+<p>Xác nhận chính xác giao thức, địa chỉ máy chủ và cổng với nhà cung cấp. Gõ lại tên người dùng và mật khẩu để loại bỏ khoảng trắng khó thấy. Kiểm tra tiện ích hoặc chính sách nào đang quản lý proxy. Nếu vẫn gặp lỗi 407, hãy kiểm tra xem nhà cung cấp có yêu cầu đưa IP vào danh sách cho phép thay vì xác thực bằng tên người dùng và mật khẩu hay không.</p></div>
+<h2 id="meaning">Mã 407 có nghĩa là gì?</h2>
+<p>Máy chủ proxy trả về <code>407 Proxy Authentication Required</code>, còn trang web đích trả về <code>401 Unauthorized</code>. Việc Chrome liên tục hỏi thông tin đăng nhập thường có nghĩa là proxy đã từ chối thông tin Chrome gửi.</p>
+<h2 id="checklist">Kiểm tra theo thứ tự sau</h2>
+<ol>
+<li><strong>Giao thức.</strong> Xác nhận máy chủ nhận kết nối HTTP hay HTTPS. Chrome không hỗ trợ xác thực SOCKS4 hoặc SOCKS5.</li>
+<li><strong>Địa chỉ máy chủ.</strong> Chỉ nhập tên máy chủ hoặc IP, không kèm <code>http://</code>, đường dẫn hay tên người dùng.</li>
+<li><strong>Cổng.</strong> Đảm bảo đây không phải là cổng của bảng điều khiển, cổng API hay cổng tạm đã hết hạn.</li>
+<li><strong>Thông tin xác thực.</strong> Kiểm tra chữ hoa, chữ thường, khoảng trắng ở cuối, tiền tố của gói dịch vụ và tham số vị trí. Một số nhà cung cấp đưa tùy chọn khu vực hoặc phiên vào tên người dùng.</li>
+<li><strong>Cấp quyền.</strong> Tên người dùng và mật khẩu có thể không dùng được nếu nhà cung cấp yêu cầu thêm IP công cộng của bạn vào danh sách cho phép.</li>
+<li><strong>Xung đột.</strong> Chỉ một tiện ích có thể thực sự kiểm soát cài đặt proxy của Chrome tại một thời điểm. Kiểm tra các tiện ích proxy khác và chính sách bắt buộc. Nếu thiết bị do tổ chức quản lý, hãy hỏi quản trị viên.</li></ol>
+<h2 id="proxyfox">Cách ProxyFox xử lý thông tin xác thực</h2>
+<p>ProxyFox chỉ cung cấp thông tin xác thực khi địa chỉ máy chủ và cổng trong yêu cầu xác thực khớp chính xác với cấu hình HTTP hoặc HTTPS đang dùng hoặc đang kiểm tra. Nhờ đó, mật khẩu của một proxy sẽ không bị gửi đến máy chủ khác không liên quan. Thông tin xác thực được lưu trong <code>chrome.storage.local</code> của hồ sơ Chrome hiện tại và không được tải lên dịch vụ nào của ProxyFox.</p>
+<div class="callout"><strong>Đừng giảm mức bảo mật của trình duyệt để sửa lỗi 407.</strong>Tắt xác minh TLS, bỏ qua cảnh báo chứng chỉ hoặc gửi cùng một thông tin xác thực cho mọi yêu cầu đều không giải quyết được lỗi xác thực proxy.</div>
+<h2 id="isolate">Kiểm tra nhanh để khoanh vùng lỗi</h2>
+<ol>
+<li>Chuyển sang Kết nối trực tiếp và xác nhận kết nối mạng bình thường.</li>
+<li>Tạo cấu hình mới chỉ có địa chỉ máy chủ, cổng và thông tin xác thực. Để trống danh sách ngoại lệ.</li>
+<li>Dùng địa chỉ kiểm tra của nhà cung cấp hoặc địa chỉ HTTPS mà bạn tin tưởng.</li>
+<li>Nếu yêu cầu từ dòng lệnh cũng thất bại, hãy chạy lại đúng ví dụ <code>curl</code> trong tài liệu của nhà cung cấp. Nếu cả hai đều thất bại, hãy liên hệ nhà cung cấp proxy trước.</li>
+<li>Nếu dòng lệnh hoạt động nhưng Chrome gặp lỗi, hãy xem chính sách doanh nghiệp tại <code>chrome://policy</code> và kiểm tra xem có xung đột giữa các tiện ích proxy hay không.</li></ol>
+<h2 id="next">Bước tiếp theo</h2>
+<p>Nếu xác thực thành công nhưng vẫn không tải được trang, hãy xem <a href="/vi/guides/chrome-proxy-not-working/">Proxy không hoạt động trên Chrome</a>. Nếu chưa biết nên chọn HTTP hay SOCKS5, hãy đọc <a href="/vi/guides/http-https-socks5-vpn/">So sánh HTTP, HTTPS, SOCKS5 và VPN</a>.</p><a class="all-guides" href="/vi/#guides">← Xem tất cả hướng dẫn</a>
+</article>
+<aside class="article-aside">
+<h2>Trong trang này</h2>
+<ol>
+<li><a href="#meaning">Ý nghĩa mã 407</a></li>
+<li><a href="#checklist">Danh sách kiểm tra</a></li>
+<li><a href="#proxyfox">Xử lý thông tin xác thực</a></li>
+<li><a href="#isolate">Khoanh vùng lỗi</a></li>
+<li><a href="#next">Bước tiếp theo</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-authentication-407-vi">Cài đặt ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/vi/product-facts/">Thông tin sản phẩm</a> · <a href="/vi/privacy.html">Quyền riêng tư</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

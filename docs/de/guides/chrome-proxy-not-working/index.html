@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Der Proxy funktioniert in Chrome nicht? Checkliste zur Diagnose</title><meta content="Chrome lädt keine Seiten über den Proxy, die IP bleibt gleich oder Einstellungen gehen verloren? Prüfen Sie Netzwerk, Profil, Ausnahmen, Erweiterungen und Richtlinien." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-not-working/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-not-working/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-not-working/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-not-working/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-not-working/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-not-working/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-not-working/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-not-working/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-not-working/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-not-working/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Der Proxy funktioniert in Chrome nicht? Checkliste zur Diagnose" property="og:title"/>
+  <meta content="Chrome lädt keine Seiten über den Proxy, die IP bleibt gleich oder Einstellungen gehen verloren? Prüfen Sie Netzwerk, Profil, Ausnahmen, Erweiterungen und Richtlinien." property="og:description"/>
+  <meta content="https://proxyfox.io/de/guides/chrome-proxy-not-working/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="de_DE" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Der Proxy funktioniert in Chrome nicht? Checkliste zur Diagnose" name="twitter:title"/>
+  <meta content="Chrome lädt keine Seiten über den Proxy, die IP bleibt gleich oder Einstellungen gehen verloren? Prüfen Sie Netzwerk, Profil, Ausnahmen, Erweiterungen und Richtlinien." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/de/guides/chrome-proxy-not-working/#page",
+      "url": "https://proxyfox.io/de/guides/chrome-proxy-not-working/",
+      "name": "Der Proxy funktioniert in Chrome nicht? Checkliste zur Diagnose",
+      "headline": "Der Proxy funktioniert in Chrome nicht? Checkliste zur Diagnose",
+      "description": "Chrome lädt keine Seiten über den Proxy, die IP bleibt gleich oder Einstellungen gehen verloren? Prüfen Sie Netzwerk, Profil, Ausnahmen, Erweiterungen und Richtlinien.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/de/guides/chrome-proxy-not-working/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/de/guides/chrome-proxy-not-working/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/de/guides/chrome-proxy-not-working/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Anleitungen",
+          "item": "https://proxyfox.io/de/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Der Proxy funktioniert in Chrome nicht? Checkliste zur Diagnose",
+          "item": "https://proxyfox.io/de/guides/chrome-proxy-not-working/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/de/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Hauptnavigation" class="site-nav" data-open="false"><a href="/de/#features">Funktionen</a><a aria-current="page" href="/de/#guides">Anleitungen</a><a href="/de/product-facts/">Produktdetails</a><a href="/de/compare/switchyomega-alternative/">Vergleich</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Sprache · Deutsch" class="language-link">DE</summary>
+<div class="languages"><a href="/guides/chrome-proxy-not-working/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-not-working/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-not-working/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-not-working/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-not-working/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-not-working/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-not-working/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a aria-current="page" href="/de/guides/chrome-proxy-not-working/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-not-working/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-not-working/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-not-working/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/chrome-proxy-not-working/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Menü öffnen" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/de/">ProxyFox</a><span>/</span><a href="/de/#guides">Anleitungen</a><span>/</span><span>Proxy funktioniert nicht</span></div>
+<div class="article-header">
+<p class="eyebrow">Schritt für Schritt zur Fehlerursache</p>
+<h1>Der Proxy funktioniert in Chrome nicht? Checkliste zur Diagnose</h1>
+<p>„Der Proxy funktioniert nicht“ kann vieles heißen. Seiten laden nicht rechtzeitig, die Ausgangs-IP bleibt unverändert, die Anmeldung schlägt fehl oder eine andere Einstellung hat Vorrang. Bestimmen Sie zuerst das genaue Problem, bevor Sie die Konfiguration ändern.</p>
+<div class="article-meta"><span>Veröffentlicht am 3. Oktober 2026</span><span>Technische Anleitung · 7 Min.</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Schnelldiagnose</strong>
+<p>Wechseln Sie zuerst zur Direktverbindung. Scheitert auch diese, beheben Sie zuerst das Netzwerkproblem. Funktioniert die Direktverbindung, aber der Proxy nicht, prüfen Sie Protokoll, Host, Port und Zugriffsfreigabe. Wird das Profil als aktiv angezeigt, während die Ausgangs-IP gleich bleibt, prüfen Sie Ausnahmen, Systemproxy, andere Erweiterungen und Unternehmensrichtlinien.</p></div>
+<h2 id="symptom">Symptome zuordnen</h2>
+<table class="comparison-table"><thead>
+<tr><th>Symptom</th><th>Zuerst prüfen</th></tr></thead><tbody>
+<tr><td>Zeitüberschreitung bei jeder Seite</td><td>Erreichbarkeit des Endpunkts, Protokoll und Port, ausgehende Netzwerkverbindungen</td></tr>
+<tr><td>Fehler 407 oder Anmeldeaufforderung</td><td>Anmeldedaten, IP-Freigabeliste, Host und Port der Anmeldeanfrage</td></tr>
+<tr><td>Ausgangs-IP bleibt gleich</td><td>Aktives Profil, zutreffende Ausnahme oder Systemproxy</td></tr>
+<tr><td>Einstellungen setzen sich von selbst zurück</td><td>Weitere Proxyerweiterung, Chrome-Unternehmensrichtlinie oder zentral verwaltete Software</td></tr></tbody></table>
+<h2 id="layers">Sechs Punkte zur Diagnose</h2>
+<p>Läuft der Client auf diesem Computer? <a href="/de/guides/chrome-local-proxy/">Stimmen Sie das Profil in Chrome auf den lokalen Dienst unter 127.0.0.1 ab</a>, bevor Sie testen. Port 7890 allein verrät noch nicht, welches Protokoll Sie wählen sollten.</p>
+<ol>
+<li><strong>Netzwerk</strong> – Wechseln Sie zur Direktverbindung und öffnen Sie zwei voneinander unabhängige Websites. Ändern Sie die Proxyeinstellungen nicht weiter, solange die Netzwerkverbindung gestört ist.</li>
+<li><strong>Endpunkt</strong> – Kopieren Sie Host und Port erneut aus dem Dashboard des Anbieters. Prüfen Sie, ob Ihr Tarif aktiv ist und Verbindungen aus Ihrem aktuellen Netzwerk zulässt.</li>
+<li><strong>Protokoll</strong> – HTTP, HTTPS, SOCKS4 und SOCKS5 sind nicht austauschbar. Wählen Sie das vom Anbieter angegebene Protokoll.</li>
+<li><strong>Anmeldung</strong> – Folgen Sie bei Fehler 407 der <a href="/de/guides/chrome-proxy-authentication-407/">Checkliste zur Proxyanmeldung</a>.</li>
+<li><strong>Routing</strong> – Prüfen Sie, ob für das Ziel globale oder profilspezifische Ausnahmen gelten. Nutzen Sie für den Vergleich ein separates Testprofil, damit Ihre Einstellungen erhalten bleiben.</li>
+<li><strong>Steuerung</strong> – Lassen Sie unter <code>chrome://extensions</code> nur eine Proxyerweiterung aktiviert. Prüfen Sie unter <code>chrome://policy</code> die verbindlichen Einstellungen.</li></ol>
+<h2 id="modes">Direktverbindung, Systemproxy und eigener Proxy</h2>
+<p>Die Direktverbindung dient als Vergleich ohne Proxy der Erweiterung. Beim Systemproxy übernimmt Chrome die Einstellungen des Betriebssystems. Die Erweiterung wählt dann keinen Endpunkt. ProxyFox gibt nur bei aktivem HTTP-, HTTPS- oder SOCKS-Profil einen Endpunkt vor. Die Auswahl eines Profils allein belegt noch nicht, dass der Endpunkt erreichbar ist.</p>
+<h2 id="test">Den Verbindungstest richtig nutzen</h2>
+<p>Erkennt der Release Candidate v1.4.5, dass Chrome das Ziel direkt aufrufen würde, überspringt er den Test ohne Anfrage. Der Proxy lässt sich dann nicht prüfen. Tests folgen keinen Weiterleitungen. Die Erreichbarkeit des Ziels allein bestätigt die Ausgangs-IP nicht. Prüfen Sie bei einem Test, ob die Einstellungen angewendet wurden, das Ziel geantwortet hat und die vorherigen Einstellungen wiederhergestellt wurden.</p>
+<div class="callout"><strong>Ein Zertifikatsfehler beweist nicht, dass Chrome die Proxyeinstellungen abgelehnt hat.</strong>Möglicherweise prüft ein Proxy oder ein Unternehmensgateway den TLS-Verkehr. Bitten Sie Ihre IT-Administration, ein vertrauenswürdiges Zertifikat bereitzustellen. Umgehen Sie die Warnungen von Chrome nicht.</div>
+<h2 id="evidence">Angaben für eine Supportanfrage sammeln</h2>
+<ul>
+<li>Chrome-Version und Betriebssystem</li>
+<li>Proxyprotokoll, unkenntlich gemachter Host und Port</li>
+<li>Funktioniert die Direktverbindung?</li>
+<li>Genauer Fehlercode, etwa <code>ERR_PROXY_CONNECTION_FAILED</code>, <code>ERR_TUNNEL_CONNECTION_FAILED</code> oder 407</li>
+<li>Unternehmensrichtlinien und weitere Proxyerweiterungen</li>
+<li>Fehlgeschlagener Testschritt und Zeitpunkt. Geben Sie keine Passwörter oder vollständigen Profilexporte weiter.</li></ul>
+<p>Besteht das Problem weiter, melden Sie es unter <a href="https://github.com/wzfukui/ProxyFox/issues">GitHub Issues</a> und schwärzen Sie vertrauliche Angaben.</p><a class="all-guides" href="/de/#guides">← Alle Anleitungen ansehen</a>
+</article>
+<aside class="article-aside">
+<h2>Auf dieser Seite</h2>
+<ol>
+<li><a href="#symptom">Symptome zuordnen</a></li>
+<li><a href="#layers">Sechs Prüfpunkte</a></li>
+<li><a href="#modes">Verbindungsmodi</a></li>
+<li><a href="#test">Verbindungstest</a></li>
+<li><a href="#evidence">Angaben sammeln</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-not-working-de">ProxyFox installieren</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/de/product-facts/">Produktdetails</a> · <a href="/de/privacy.html">Datenschutz</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

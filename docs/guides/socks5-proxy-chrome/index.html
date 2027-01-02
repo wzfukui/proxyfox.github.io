@@ -1,90 +1,204 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？｜ProxyFox</title>
-  <meta name="description" content="以本机 127.0.0.1 和端口 1080 为例，了解如何在 Chrome 中设置和测试 SOCKS5 代理，区分 SOCKS5 认证限制、HTTP 407 和直连规则。">
-  <link rel="canonical" href="https://proxyfox.io/guides/socks5-proxy-chrome/">
-  <link rel="alternate" hreflang="zh-CN" href="https://proxyfox.io/guides/socks5-proxy-chrome/">
-  <link rel="alternate" hreflang="en" href="https://proxyfox.io/en/guides/socks5-proxy-chrome/">
-  <link rel="alternate" hreflang="x-default" href="https://proxyfox.io/en/guides/socks5-proxy-chrome/">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？">
-  <meta property="og:description" content="以本机 127.0.0.1 和端口 1080 为例，了解如何在 Chrome 中设置和测试 SOCKS5 代理，区分 SOCKS5 认证限制、HTTP 407 和直连规则。">
-  <meta property="og:url" content="https://proxyfox.io/guides/socks5-proxy-chrome/">
-  <meta property="og:image" content="https://proxyfox.io/images/proxyfox-social-card.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="icon" href="../../favicon.ico">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？","description":"以本机 127.0.0.1 和端口 1080 为例，了解如何在 Chrome 中设置和测试 SOCKS5 代理，区分 SOCKS5 认证限制、HTTP 407 和直连规则。","datePublished":"2026-08-30","dateModified":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Organization","name":"ProxyFox","url":"https://proxyfox.io/"},"mainEntityOfPage":"https://proxyfox.io/guides/socks5-proxy-chrome/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ProxyFox","item":"https://proxyfox.io/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://proxyfox.io/#guides"},{"@type":"ListItem","position":3,"name":"SOCKS5","item":"https://proxyfox.io/guides/socks5-proxy-chrome/"}]}]}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？｜ProxyFox</title>
+<meta content="以本机 127.0.0.1 和端口 1080 为例，了解如何在 Chrome 中设置和测试 SOCKS5 代理，区分 SOCKS5 认证限制、HTTP 407 和直连规则。" name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/guides/socks5-proxy-chrome/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/socks5-proxy-chrome/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/socks5-proxy-chrome/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/socks5-proxy-chrome/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/socks5-proxy-chrome/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/socks5-proxy-chrome/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？｜ProxyFox" property="og:title"/>
+  <meta content="以本机 127.0.0.1 和端口 1080 为例，了解如何在 Chrome 中设置和测试 SOCKS5 代理，区分 SOCKS5 认证限制、HTTP 407 和直连规则。" property="og:description"/>
+  <meta content="https://proxyfox.io/guides/socks5-proxy-chrome/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="zh_CN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？｜ProxyFox" name="twitter:title"/>
+  <meta content="以本机 127.0.0.1 和端口 1080 为例，了解如何在 Chrome 中设置和测试 SOCKS5 代理，区分 SOCKS5 认证限制、HTTP 407 和直连规则。" name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/guides/socks5-proxy-chrome/#page",
+      "url": "https://proxyfox.io/guides/socks5-proxy-chrome/",
+      "name": "Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？｜ProxyFox",
+      "headline": "Chrome 怎么设置 SOCKS5 代理？为什么填了用户名和密码也没用？",
+      "description": "以本机 127.0.0.1 和端口 1080 为例，了解如何在 Chrome 中设置和测试 SOCKS5 代理，区分 SOCKS5 认证限制、HTTP 407 和直连规则。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/guides/socks5-proxy-chrome/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/guides/socks5-proxy-chrome/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/guides/socks5-proxy-chrome/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用指南",
+          "item": "https://proxyfox.io/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome 怎么设置 SOCKS5 代理？为什么填了用户名和密码也没用？",
+          "item": "https://proxyfox.io/guides/socks5-proxy-chrome/"
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><img src="../../images/proxyfox-logo-128.png" width="38" height="38" alt=""><span>ProxyFox</span></a><nav class="site-nav" aria-label="主导航" data-open="false"><a href="/#features">功能</a><a href="/#guides" aria-current="page">指南</a><a href="/product-facts/">产品事实</a><a href="/compare/switchyomega-alternative/">产品比较</a></nav><div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a><a class="language-link" href="/en/guides/socks5-proxy-chrome/" hreflang="en">English</a><button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="主导航" class="site-nav" data-open="false"><a href="/#features">功能</a><a aria-current="page" href="/#guides">使用指南</a><a href="/product-facts/">产品说明</a><a href="/compare/switchyomega-alternative/">工具对比</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="语言 · 简体中文" class="language-link">简体中文</summary>
+<div class="languages"><a aria-current="page" href="/guides/socks5-proxy-chrome/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/socks5-proxy-chrome/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/socks5-proxy-chrome/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/socks5-proxy-chrome/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/socks5-proxy-chrome/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/socks5-proxy-chrome/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/socks5-proxy-chrome/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/socks5-proxy-chrome/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/socks5-proxy-chrome/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/socks5-proxy-chrome/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="打开菜单" class="menu-button" type="button">☰</button></div></div></header>
 <main id="main">
-<section class="article-hero"><div class="container">
-  <div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><a href="/#guides">指南</a><span>/</span><span>SOCKS5</span></div>
-  <div class="article-header">
-    <p class="eyebrow">SOCKS5 / Chrome</p>
-    <h1>Chrome 配置 SOCKS5 代理，为什么用户名和密码不生效？</h1>
-    <p>Chrome 支持 SOCKS5 代理，但不支持 SOCKS5 用户名和密码认证。配置前，先确认 Chrome 要连接的那个端口是否要求登录。</p>
-    <div class="article-meta"><span>ProxyFox</span><span>更新于 2027-01-01</span><span>技术指南 · 约 4 分钟</span></div>
-  </div>
-</div></section>
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/">ProxyFox</a><span>/</span><a href="/#guides">使用指南</a><span>/</span><span>SOCKS5</span></div>
+<div class="article-header">
+<p class="eyebrow">SOCKS5 / Chrome</p>
+<h1>Chrome 怎么设置 SOCKS5 代理？为什么填了用户名和密码也没用？</h1>
+<p>Chrome 支持 SOCKS5 代理，但不支持 SOCKS5 用户名和密码认证。配置前，先确认 Chrome 要连接的那个端口是否要求登录。</p>
+<div class="article-meta"><span>ProxyFox</span><span>更新于 2027-01-02</span><span>技术指南 · 约 4 分钟</span></div>
+</div>
+</div>
+</section>
 <div class="container article-layout">
 <article class="article-body">
-<div class="answer-block"><strong>先分清要登录的是哪一端</strong>
-<p>本机代理软件可能需要您登录账号，但它提供给 Chrome 的本地 SOCKS5 端口可能无需认证。这时只需填写本地地址和端口。若服务器要求 Chrome 在建立 SOCKS5 连接时提交用户名和密码，即使密码正确也无法连接。</p></div>
-
+<div class="answer-block"><strong>先弄清楚谁在要求登录</strong>
+<p>本机代理软件可能需要你登录账号，但它提供给 Chrome 的本地 SOCKS5 端口可能无需认证。这时只需填写本地地址和端口。若服务器要求 Chrome 在建立 SOCKS5 连接时提交用户名和密码，即使密码正确也无法连接。</p></div>
 <h2 id="prepare">准备好地址、端口和协议</h2>
 <p>ProxyFox 负责切换 Chrome 使用的代理，不提供 SOCKS5 服务器。请先查看本机软件显示的协议和端口，或向网络管理员确认。<code>127.0.0.1</code> 指当前电脑，只有本机软件已在相应端口提供代理服务时才可使用。</p>
 <p>例如，软件显示 <code>SOCKS5 127.0.0.1:1080</code> 时，请拆开填写下面几个字段。如果显示的端口不同，以实际值为准。其他常见端口可参考<a href="/guides/chrome-local-proxy/">本地代理设置指南</a>。</p>
 <table class="comparison-table">
-  <thead><tr><th scope="col">ProxyFox 字段</th><th scope="col">填写示例</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">代理类型</th><td>SOCKS5</td></tr>
-    <tr><th scope="row">代理主机/IP</th><td><code>127.0.0.1</code></td></tr>
-    <tr><th scope="row">代理端口</th><td><code>1080</code></td></tr>
-    <tr><th scope="row">用户名和密码</th><td>两项都留空。</td></tr>
-  </tbody>
+<thead>
+<tr><th scope="col">ProxyFox 字段</th><th scope="col">填写示例</th></tr></thead>
+<tbody>
+<tr><th scope="row">代理类型</th><td>SOCKS5</td></tr>
+<tr><th scope="row">代理主机/IP</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">代理端口</th><td><code>1080</code></td></tr>
+<tr><th scope="row">用户名和密码</th><td>两项都留空。</td></tr>
+</tbody>
 </table>
-
 <h2 id="configure">在 Chrome 中添加配置</h2>
 <ol>
-  <li>打开 ProxyFox，点击<strong>管理代理设置</strong>，再点击<strong>添加代理</strong>，填写便于识别的配置名称。</li>
-  <li>选择 <strong>SOCKS5</strong>。主机字段只填域名或 IP，省略 <code>socks5://</code> 和端口。端口单独填写。</li>
-  <li>检查当前配置中不使用代理的规则。若勾选了<strong>使用全局白名单</strong>，命中全局规则的请求也会直连。</li>
-  <li>按下文的方法测试。点击<strong>保存</strong>可留待以后使用，点击<strong>保存并使用</strong>则立即切换。</li>
+<li>打开 ProxyFox，点击<strong>管理代理设置</strong>，再点击<strong>添加代理</strong>，填写便于识别的配置名称。</li>
+<li>选择 <strong>SOCKS5</strong>。主机字段只填域名或 IP，省略 <code>socks5://</code> 和端口。端口单独填写。</li>
+<li>检查当前配置中不使用代理的规则。若勾选了<strong>使用全局白名单</strong>，命中全局规则的请求也会直连。</li>
+<li>按下文的方法测试。点击<strong>保存</strong>可留待以后使用，点击<strong>保存并使用</strong>则立即切换。</li>
 </ol>
 <div class="callout"><strong>请先核对版本</strong>Chrome 商店版 v1.4.3 选择 SOCKS 后仍显示认证输入框，请留空。候选版 v1.4.5 为 SOCKS4 和 SOCKS5 禁用了认证字段。候选版首次安装时提供本地 SOCKS5 1080 示例，不会自动启用。</div>
-
 <h2 id="auth">为什么 SOCKS5 用户名和密码不生效？</h2>
 <p>SOCKS5 协议本身允许认证，但 Chrome 没有实现 SOCKS5 代理认证，也不支持 SOCKS4 代理认证。可查阅 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 官方代理文档</a>中各协议的支持范围。</p>
-<p>如果服务器要求密码，请向服务商或管理员确认是否另有支持认证的 HTTP 或 HTTPS 代理，并按对方提供的协议和端口配置。修改下拉框里的协议名称，无法让仅支持 SOCKS5 的端口处理 HTTP 代理请求。</p>
-
+<p>如果代理服务器要求密码，请向服务商或管理员确认有没有支持认证的 HTTP 或 HTTPS 代理，再按实际协议和端口配置。只改下拉框里的协议，无法让 SOCKS5 专用端口接受 HTTP 代理请求。</p>
 <h2 id="verify">如何判断连接测试结果？</h2>
-<p>打开<strong>测试设置</strong>，选择您信任、可直接返回 200 或 204 等成功状态的 HTTPS 地址。避开登录页、跳转链接和已加入直连规则的地址。点击<strong>测试连接</strong>会短暂改变当前 Chrome 配置文件的代理设置，可能影响其他标签页，请避开重要操作。</p>
+<p>打开<strong>测试设置</strong>，选择你信任、可直接返回 200 或 204 等成功状态的 HTTPS 地址。避开登录页、跳转链接和已加入直连规则的地址。点击<strong>测试连接</strong>会短暂改变当前 Chrome 配置文件的代理设置，可能影响其他标签页，请避开重要操作。</p>
 <p>在 v1.4.3 中，即使测试请求成功，也可能是直连。候选版 v1.4.5 检测到目标命中直连规则时会跳过测试，不发送请求，也无法验证代理。测试时不跟随重定向。实际执行测试时，请分开看三项结果。</p>
 <ul>
-  <li><strong>配置已应用</strong>表示 Chrome 已接受临时代理设置。</li>
-  <li><strong>目标可达</strong>表示测试地址返回了成功的 HTTP 响应。仅凭此项无法确认出口 IP。</li>
-  <li><strong>原设置已恢复</strong>表示临时变更已经撤销。如果提示恢复失败或设置已被外部更改，请先核对当前配置再继续。</li>
+<li><strong>配置已应用</strong>表示 Chrome 已接受临时代理设置。</li>
+<li><strong>目标可达</strong>表示测试地址返回了成功的 HTTP 响应。仅凭此项无法确认出口 IP。</li>
+<li><strong>原设置已恢复</strong>表示临时变更已经撤销。如果提示恢复失败或设置已被外部更改，请先核对当前配置再继续。</li>
 </ul>
-
 <h2 id="troubleshoot">按症状排查</h2>
 <h3>遇到 HTTP 407</h3>
-<p><a href="https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Status/407">HTTP 407</a> 表示 HTTP 代理要求认证。SOCKS5 使用独立的认证协商机制。请先确认当前启用了哪个代理、连接过程中是否还有 HTTP 代理，再参考 <a href="/guides/chrome-proxy-authentication-407/">407 认证排查指南</a>。</p>
-<h3>所有网站都打不开，或仅个别网站走了其他路径</h3>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/407">HTTP 407</a> 表示 HTTP 代理要求认证。SOCKS5 使用独立的认证协商机制。请先确认当前启用了哪个代理、连接过程中是否还有 HTTP 代理，再参考 <a href="/guides/chrome-proxy-authentication-407/">407 认证排查指南</a>。</p>
+<h3>所有网站都打不开，还是只有部分网站没走代理？</h3>
 <p>如果全部失败，先确认本机软件正在运行、端口支持 SOCKS5，并且允许无 SOCKS 认证的连接。如果只有个别网站表现不同，请核对目标域名是否命中<a href="/guides/proxy-bypass-list/">全局或配置级直连规则</a>。如果设置反复变化，请继续阅读 <a href="/guides/chrome-proxy-not-working/">Chrome 代理未生效排查</a>。</p>
-
 <h2 id="faq">常见问题</h2>
 <h3 id="dns">目标域名由谁解析？</h3>
 <p>对于 Chrome 通过 SOCKS5 发送的请求，代理负责解析目标域名。直连请求和电脑上其他应用的 DNS 行为需要分别判断。</p>
 <h3>测试后，Chrome 会继续使用这份 SOCKS5 配置吗？</h3>
 <p>测试结束时扩展会尝试恢复先前的设置。要持续使用这份配置，请主动启用，并在弹窗查看当前代理。使用结束后，再切回之前的配置。</p>
+<a class="all-guides" href="/#guides">← 查看全部指南</a>
 </article>
-<aside class="article-aside"><h2>本页内容</h2><ol><li><a href="#prepare">地址与端口</a></li><li><a href="#configure">添加配置</a></li><li><a href="#auth">认证限制</a></li><li><a href="#verify">测试结果</a></li><li><a href="#troubleshoot">故障排查</a></li><li><a href="#faq">常见问题</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=socks5-proxy-chrome-zh">安装 ProxyFox</a></aside>
+<aside class="article-aside">
+<h2>本页内容</h2>
+<ol>
+<li><a href="#prepare">地址与端口</a></li>
+<li><a href="#configure">添加配置</a></li>
+<li><a href="#auth">认证限制</a></li>
+<li><a href="#verify">测试结果</a></li>
+<li><a href="#troubleshoot">故障排查</a></li>
+<li><a href="#faq">常见问题</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=socks5-proxy-chrome-zh">安装 ProxyFox</a></aside>
 </div>
 </main>
-<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/privacy.html">隐私政策</a> · <a href="https://github.com/wzfukui/ProxyFox">源代码</a></span></div></div></footer><script src="../../js/main.js"></script></body></html>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/privacy.html">隐私政策</a> · <a href="https://github.com/wzfukui/ProxyFox">源代码</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

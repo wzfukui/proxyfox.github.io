@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Исключения прокси Chrome для локальных сетей, доменов и CIDR</title>
+<meta content="Настройте в ProxyFox исключения для внутренних сайтов в Chrome. Сравните имена хостов, маски, диапазоны IP-адресов, IPv6 и &lt;local&gt;, а затем проверьте, какие запросы идут напрямую." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/proxy-bypass-list/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/proxy-bypass-list/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/proxy-bypass-list/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Исключения прокси Chrome для локальных сетей, доменов и CIDR" property="og:title"/>
+  <meta content="Настройте в ProxyFox исключения для внутренних сайтов в Chrome. Сравните имена хостов, маски, диапазоны IP-адресов, IPv6 и &lt;local&gt;, а затем проверьте, какие запросы идут напрямую." property="og:description"/>
+  <meta content="https://proxyfox.io/ru/guides/proxy-bypass-list/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ru_RU" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Исключения прокси Chrome для локальных сетей, доменов и CIDR" name="twitter:title"/>
+  <meta content="Настройте в ProxyFox исключения для внутренних сайтов в Chrome. Сравните имена хостов, маски, диапазоны IP-адресов, IPv6 и &lt;local&gt;, а затем проверьте, какие запросы идут напрямую." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ru/guides/proxy-bypass-list/#page",
+      "url": "https://proxyfox.io/ru/guides/proxy-bypass-list/",
+      "name": "Исключения прокси Chrome для локальных сетей, доменов и CIDR",
+      "headline": "Исключения прокси Chrome для локальных сетей, доменов и CIDR",
+      "description": "Настройте в ProxyFox исключения для внутренних сайтов в Chrome. Сравните имена хостов, маски, диапазоны IP-адресов, IPv6 и \u003clocal>, а затем проверьте, какие запросы идут напрямую.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ru/guides/proxy-bypass-list/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/ru/guides/proxy-bypass-list/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ru/guides/proxy-bypass-list/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Руководства",
+          "item": "https://proxyfox.io/ru/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Исключения прокси Chrome для локальных сетей, доменов и CIDR",
+          "item": "https://proxyfox.io/ru/guides/proxy-bypass-list/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ru/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Основная навигация" class="site-nav" data-open="false"><a href="/ru/#features">Возможности</a><a aria-current="page" href="/ru/#guides">Руководства</a><a href="/ru/product-facts/">О продукте</a><a href="/ru/compare/switchyomega-alternative/">Сравнение</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Язык · Русский" class="language-link">RU</summary>
+<div class="languages"><a href="/guides/proxy-bypass-list/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/proxy-bypass-list/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/proxy-bypass-list/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/proxy-bypass-list/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/proxy-bypass-list/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/proxy-bypass-list/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/proxy-bypass-list/" hreflang="fr" lang="fr">Français</a><a aria-current="page" href="/ru/guides/proxy-bypass-list/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/proxy-bypass-list/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/proxy-bypass-list/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Открыть меню" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ru/">ProxyFox</a><span>/</span><a href="/ru/#guides">Руководства</a><span>/</span><span>Исключения прокси</span></div>
+<div class="article-header">
+<p class="eyebrow">Руководство по ProxyFox</p>
+<h1>Исключения прокси Chrome для локальных сетей, доменов и CIDR</h1>
+<p>Внутренний сайт открывается по IP-адресу напрямую, а по имени хоста — через прокси? Посмотрите, что указано в адресной строке. Chrome выбирает прокси до того, как определит IP-адрес по имени хоста.</p>
+<div class="article-meta"><span>ProxyFox</span><span>Опубликовано <time datetime="2026-08-30">2026-08-30</time></span><span>Обновлено <time datetime="2027-01-02">2027-01-02</time></span></div>
+</div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Как настроить прямой доступ к одному сайту</strong>
+<p>Откройте профиль прокси в ProxyFox для редактирования. В списке исключений укажите точное имя хоста, например <code>wiki.example.com</code>, на отдельной строке. Сохраните и включите профиль. Если вы также открываете сайт по IP-адресу, добавьте этот адрес отдельной строкой.</p></div>
+<h2 id="formats">К каким адресам Chrome подключается напрямую?</h2>
+<p>Каждая строка — отдельное правило ProxyFox. При совпадении запрос идёт напрямую к получателю. Если совпадения нет, прямое подключение всё же возможно по другим правилам или стандартным настройкам Chrome.</p>
+<table class="comparison-table">
+<caption>Примеры исключений ProxyFox</caption>
+<thead>
+<tr><th scope="col">Правило</th><th scope="col">Подходит</th><th scope="col">Не подходит</th></tr></thead>
+<tbody>
+<tr><td><code>wiki.example.com</code></td><td><code>wiki.example.com</code></td><td><code>docs.example.com</code></td></tr>
+<tr><td><code>*.example.com</code></td><td><code>example.com</code></td><td><code>example.net</code></td></tr>
+<tr><td><code>.example.com</code></td><td><code>docs.example.com</code></td><td><code>myexample.com</code></td></tr>
+<tr><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com</code></td></tr>
+<tr><td><code>10.20.30.8</code></td><td><code>10.20.30.8</code></td><td><code>10.20.30.9</code></td></tr>
+<tr><td><code>10.20.30.0/24</code></td><td><code>10.20.30.8</code></td><td><code>wiki.example.com</code></td></tr>
+<tr><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::6]</code></td></tr>
+<tr><td><code>2001:db8::/32</code></td><td><code>[2001:db8::6]</code></td><td><code>[2001:db9::6]</code></td></tr>
+<tr><td><code>&lt;local&gt;</code></td><td><code>printer</code></td><td><code>printer.example.com</code></td></tr>
+</tbody>
+</table>
+<h2 id="wildcard">Включают ли маски основной домен?</h2>
+<p>В ProxyFox обе маски, <code>*.example.com</code> и <code>.example.com</code>, охватывают <code>example.com</code> и его поддомены. Прежде чем передать список в Chrome, <a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">функция expandWhitelist в ProxyFox</a> добавляет основной домен. В <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass_list">стандартном списке bypassList в Chrome</a> каждая из этих масок сама по себе охватывает только поддомены.</p>
+<p>Чтобы ограничить исключение конкретным сервисом, добавьте схему и порт, например <code>https://wiki.example.com:8443</code>. Правило действует для всех путей этого сервиса. Не указывайте путь, строку запроса и учётные данные.</p>
+<h2 id="cidr">Почему правило CIDR не срабатывает для имени хоста во внутренней сети?</h2>
+<p>Допустим, внутренний DNS возвращает для <code>wiki.example.com</code> адрес <code>10.20.30.8</code>. Одно правило <code>10.20.30.0/24</code> сработает для <code>http://10.20.30.8/</code>, но пропустит <code>http://wiki.example.com/</code>. Chrome применяет правила CIDR только к IP-адресам, которые указаны прямо в URL. Чтобы охватить оба варианта доступа к серверу, добавьте две строки.</p>
+<pre><code># Внутренняя документация
+wiki.example.com
+10.20.30.8  # Только этот хост</code></pre>
+<p>При разборе правил ProxyFox игнорирует комментарии, начинающиеся с <code>#</code>. Одиночный адрес IPv6 заключайте в квадратные скобки, например <code>[2001:db8::5]</code>. Для диапазона скобки не нужны, например <code>2001:db8::/32</code>. Эти адреса приведены для примера. Подставляйте только хосты или диапазоны, разрешённые в вашей сети.</p>
+<h2 id="local">Чем localhost отличается от &lt;local&gt;?</h2>
+<p>Обычно Chrome подключается напрямую к петлевым адресам, таким как <code>localhost</code>, <code>127.0.0.1</code> и <code>[::1]</code>. Страница локального сервера разработки не позволяет проверить выходной IP-адрес прокси. Даже если <strong>прокси-сервер</strong> работает на <code>127.0.0.1:7890</code>, Chrome проверяет на совпадение с исключениями именно <strong>URL назначения</strong>. См. <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">примечания Chromium о неявных исключениях и диапазонах IP-адресов</a>.</p>
+<p>Правило <code>&lt;local&gt;</code> охватывает простые имена хостов без точек, кроме IP-адресов. Под него попадает <code>printer</code>, но не <code>printer.example.com</code> и не диапазоны IP-адресов локальной сети. Если нужен только один принтер, ограничьте исключение точным именем <code>printer</code>.</p>
+<h2 id="scope">Как сочетаются общие исключения и исключения профиля?</h2>
+<p class="locale-note">Русские названия кнопок приведены для версии v1.4.5, которая проходит проверку. В версии v1.4.3 из Интернет-магазина Chrome русского интерфейса пока нет.</p>
+<p>Допустим, вы добавили <code>wiki.example.com</code> в раздел «Общие исключения», а <code>build.example.com</code> — в профиль «Офис». Установите флажок «Добавлять общие исключения к правилам ниже», и в профиле «Офис» оба сайта будут открываться напрямую. Если снять флажок, в профиле останется только правило для <code>build.example.com</code>.</p>
+<p id="limits">Если сайт неожиданно открывается напрямую, проверьте точные имена и пересечения масок в обоих списках. Исключения позволяют направить запрос в обход активного прокси. Выбрать другой профиль прокси для конкретного сайта они не могут.</p>
+<h2 id="practice">Как проверить, что исключение работает?</h2>
+<ol>
+<li><strong>Выберите два сайта.</strong> В разрешённой тестовой среде выберите внутренний сайт для прямого доступа и второй сайт для доступа через прокси. Убедитесь, что второй сайт не входит ни в один список исключений. Используйте сервисы, журналы которых вам разрешено просматривать.</li>
+<li><strong>Сравните журналы.</strong> Включите профиль и откройте обе страницы. Убедитесь, что каждый сервер получил новый запрос. В журнале прокси должен появиться второй сайт. Для первого сайта ожидается запись только на самом сервере назначения. Успешная загрузка страницы или отсутствие записи в журнале сами по себе не подтверждают маршрут.</li>
+<li><strong>Проверьте перенаправления.</strong> Если внутренний сайт перенаправляет вас на отдельный сервер входа, Chrome проверяет его имя отдельно. Прежде чем добавить для него правило, уточните, должен ли трафик при входе тоже идти напрямую.</li></ol>
+<div class="callout"><strong>Версия v1.4.3 из магазина и релиз-кандидат v1.4.5</strong>
+<p>В версии из магазина проверка подключения может завершиться успешно и при прямом запросе. В релиз-кандидате v1.4.5 попробуйте временно указать <code>http://localhost/</code> в разделе «Параметры проверки подключения». При стандартных правилах Chrome расширение ProxyFox должно пропустить проверку без изменения настроек прокси и отправки запроса. Проверить прокси в этом случае не удастся. Затем верните исходный URL проверки.</p>
+<p>Для адресов вне списка исключений релиз-кандидат временно применяет профиль и не следует перенаправлениям. Он отдельно показывает, применились ли настройки, доступен ли адрес и удалось ли восстановить настройки. Ни один результат не подтверждает, какой выходной IP-адрес использовался.</p></div>
+<h2 id="next">Другие неполадки</h2>
+<p>Проверьте <a href="/ru/guides/chrome-local-proxy/">адрес, протокол и порт локального прокси</a> или изучите <a href="/ru/guides/socks5-proxy-chrome/">настройку SOCKS5 в Chrome и ограничения аутентификации</a>. Если второй сайт тоже не открывается, <a href="/ru/guides/chrome-proxy-not-working/">проверьте подключение Chrome к прокси</a>. При ошибке HTTP 407 проверьте <a href="/ru/guides/chrome-proxy-authentication-407/">аутентификацию на прокси</a>.</p>
+<a class="all-guides" href="/ru/#guides">← Все руководства</a>
+</article>
+<aside class="article-aside">
+<h2>На этой странице</h2>
+<ol>
+<li><a href="#formats">Примеры правил</a></li>
+<li><a href="#wildcard">Домены и маски</a></li>
+<li><a href="#cidr">CIDR и IPv6</a></li>
+<li><a href="#local">Localhost и короткие имена</a></li>
+<li><a href="#scope">Общие правила и правила профиля</a></li>
+<li><a href="#practice">Проверка исключений</a></li>
+<li><a href="#next">Устранение неполадок</a></li>
+</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-ru">Установить ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ru/privacy.html">Конфиденциальность</a> · <a href="https://github.com/wzfukui/ProxyFox">Исходный код</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

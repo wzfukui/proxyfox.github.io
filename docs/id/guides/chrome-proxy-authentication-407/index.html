@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Autentikasi proksi Chrome dan error 407</title><meta content="Atasi masalah kredensial proksi Chrome, permintaan login berulang, dan HTTP 407 Proxy Authentication Required dengan langkah diagnosis yang aman." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-authentication-407/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-proxy-authentication-407/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-proxy-authentication-407/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-proxy-authentication-407/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-proxy-authentication-407/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Autentikasi proksi Chrome dan error 407" property="og:title"/>
+  <meta content="Atasi masalah kredensial proksi Chrome, permintaan login berulang, dan HTTP 407 Proxy Authentication Required dengan langkah diagnosis yang aman." property="og:description"/>
+  <meta content="https://proxyfox.io/id/guides/chrome-proxy-authentication-407/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="id_ID" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Autentikasi proksi Chrome dan error 407" name="twitter:title"/>
+  <meta content="Atasi masalah kredensial proksi Chrome, permintaan login berulang, dan HTTP 407 Proxy Authentication Required dengan langkah diagnosis yang aman." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/id/guides/chrome-proxy-authentication-407/#page",
+      "url": "https://proxyfox.io/id/guides/chrome-proxy-authentication-407/",
+      "name": "Autentikasi proksi Chrome dan error 407",
+      "headline": "Autentikasi proksi Chrome dan error 407",
+      "description": "Atasi masalah kredensial proksi Chrome, permintaan login berulang, dan HTTP 407 Proxy Authentication Required dengan langkah diagnosis yang aman.",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/id/guides/chrome-proxy-authentication-407/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/id/guides/chrome-proxy-authentication-407/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/id/guides/chrome-proxy-authentication-407/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Panduan",
+          "item": "https://proxyfox.io/id/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Autentikasi proksi Chrome dan error 407",
+          "item": "https://proxyfox.io/id/guides/chrome-proxy-authentication-407/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/id/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigasi utama" class="site-nav" data-open="false"><a href="/id/#features">Fitur</a><a aria-current="page" href="/id/#guides">Panduan</a><a href="/id/product-facts/">Fakta produk</a><a href="/id/compare/switchyomega-alternative/">Bandingkan</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Bahasa · Bahasa Indonesia" class="language-link">ID</summary>
+<div class="languages"><a href="/guides/chrome-proxy-authentication-407/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-proxy-authentication-407/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-proxy-authentication-407/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-proxy-authentication-407/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-proxy-authentication-407/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-proxy-authentication-407/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-proxy-authentication-407/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-proxy-authentication-407/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-proxy-authentication-407/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-proxy-authentication-407/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-proxy-authentication-407/" hreflang="vi" lang="vi">Tiếng Việt</a><a aria-current="page" href="/id/guides/chrome-proxy-authentication-407/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Buka menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/id/">ProxyFox</a><span>/</span><a href="/id/#guides">Panduan</a><span>/</span><span>Autentikasi dan 407</span></div>
+<div class="article-header">
+<p class="eyebrow">Autentikasi proksi</p>
+<h1>Autentikasi proksi Chrome dan error 407</h1>
+<p>HTTP 407 berarti proksi memerlukan autentikasi. Kode ini bisa muncul pada permintaan pertama sebelum browser mengirim kredensial. Sumber masalah biasanya ada pada protokol, alamat layanan, kredensial, atau metode otorisasi. Situs tujuan jarang menjadi penyebabnya.</p>
+<div class="article-meta"><span>Diterbitkan 3 Oktober 2026</span><span>Panduan teknis · 6 menit</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Lakukan tiga hal ini terlebih dahulu</strong>
+<p>Konfirmasikan protokol, host, dan port yang tepat kepada penyedia. Ketik ulang nama pengguna dan sandi untuk menghilangkan spasi tersembunyi. Periksa ekstensi atau kebijakan yang mengatur proksi. Jika 407 tetap muncul, periksa apakah penyedia mengharuskan IP Anda masuk daftar izin sebagai pengganti autentikasi dengan nama pengguna dan sandi.</p></div>
+<h2 id="meaning">Arti 407</h2>
+<p><code>407 Proxy Authentication Required</code> berasal dari server proksi, sedangkan <code>401 Unauthorized</code> berasal dari situs tujuan. Permintaan login berulang biasanya berarti proksi menolak kredensial yang sudah diberikan Chrome.</p>
+<h2 id="checklist">Urutan pemeriksaan</h2>
+<ol>
+<li><strong>Protokol.</strong> Pastikan layanan yang dituju menggunakan HTTP atau HTTPS. Chrome tidak mendukung autentikasi SOCKS4 atau SOCKS5.</li>
+<li><strong>Host.</strong> Masukkan nama host atau IP saja, tanpa <code>http://</code>, jalur URL, atau nama pengguna.</li>
+<li><strong>Port.</strong> Pastikan Anda tidak memakai port dasbor, port API, atau port sementara yang sudah kedaluwarsa.</li>
+<li><strong>Kredensial.</strong> Periksa huruf besar dan kecil, spasi di akhir, awalan paket layanan, dan parameter lokasi. Beberapa penyedia menyertakan opsi wilayah atau sesi di nama pengguna.</li>
+<li><strong>Otorisasi.</strong> Nama pengguna dan sandi mungkin tidak berfungsi jika penyedia mengharuskan IP publik Anda masuk daftar izin.</li>
+<li><strong>Konflik.</strong> Hanya satu ekstensi yang bisa mengendalikan setelan proksi Chrome pada satu waktu. Periksa ekstensi proksi lain atau kebijakan yang diberlakukan. Jika perangkat dikelola organisasi, hubungi administrator.</li></ol>
+<h2 id="proxyfox">Cara ProxyFox menangani kredensial</h2>
+<p>ProxyFox hanya memberikan kredensial jika host dan port pada permintaan autentikasi sama persis dengan yang ada di profil HTTP atau HTTPS aktif atau yang sedang diuji. Dengan begitu, sandi untuk satu proksi tidak dikirim ke server lain yang tidak terkait. Kredensial disimpan di <code>chrome.storage.local</code> pada profil Chrome saat ini dan tidak diunggah ke layanan ProxyFox.</p>
+<div class="callout"><strong>Jangan kurangi keamanan browser untuk mengatasi 407.</strong>Menonaktifkan pemeriksaan TLS, mengabaikan peringatan sertifikat, atau mengirim kredensial yang sama untuk setiap permintaan tidak akan memperbaiki autentikasi proksi.</div>
+<h2 id="isolate">Uji sederhana untuk menemukan sumber masalah</h2>
+<ol>
+<li>Pilih Koneksi langsung dan pastikan jaringan berfungsi.</li>
+<li>Buat profil baru yang hanya berisi host, port, dan kredensial. Kosongkan aturan pengecualian.</li>
+<li>Gunakan alamat uji dari penyedia atau alamat HTTPS yang Anda percaya.</li>
+<li>Jika permintaan lewat baris perintah juga gagal, coba ulangi contoh <code>curl</code> dari dokumentasi penyedia. Jika keduanya gagal, hubungi penyedia proksi terlebih dahulu.</li>
+<li>Jika baris perintah berhasil tetapi Chrome gagal, periksa kebijakan perusahaan di <code>chrome://policy</code> dan cari ekstensi proksi lain yang mungkin menimbulkan konflik.</li></ol>
+<h2 id="next">Langkah berikutnya</h2>
+<p>Jika autentikasi berhasil tetapi halaman tetap tidak terbuka, lanjutkan ke <a href="/id/guides/chrome-proxy-not-working/">Proksi Chrome tidak berfungsi</a>. Jika Anda ragu memilih HTTP atau SOCKS5, baca <a href="/id/guides/http-https-socks5-vpn/">HTTP vs HTTPS vs SOCKS5 vs VPN</a>.</p><a class="all-guides" href="/id/#guides">← Lihat semua panduan</a>
+</article>
+<aside class="article-aside">
+<h2>Di halaman ini</h2>
+<ol>
+<li><a href="#meaning">Arti 407</a></li>
+<li><a href="#checklist">Daftar periksa</a></li>
+<li><a href="#proxyfox">Penanganan kredensial</a></li>
+<li><a href="#isolate">Uji sumber masalah</a></li>
+<li><a href="#next">Langkah berikutnya</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-proxy-authentication-407-id">Pasang ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/id/product-facts/">Fakta produk</a> · <a href="/id/privacy.html">Privasi</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

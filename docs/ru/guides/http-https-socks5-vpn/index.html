@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Сравнение HTTP-, HTTPS- и SOCKS5-прокси с VPN</title><meta content="Сравните HTTP, HTTPS, SOCKS4, SOCKS5, системный прокси и VPN по охвату трафика, аутентификации, работе с DNS, шифрованию и применению в Chrome." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/http-https-socks5-vpn/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/http-https-socks5-vpn/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/http-https-socks5-vpn/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/http-https-socks5-vpn/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/http-https-socks5-vpn/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/http-https-socks5-vpn/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Сравнение HTTP-, HTTPS- и SOCKS5-прокси с VPN" property="og:title"/>
+  <meta content="Сравните HTTP, HTTPS, SOCKS4, SOCKS5, системный прокси и VPN по охвату трафика, аутентификации, работе с DNS, шифрованию и применению в Chrome." property="og:description"/>
+  <meta content="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ru_RU" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Сравнение HTTP-, HTTPS- и SOCKS5-прокси с VPN" name="twitter:title"/>
+  <meta content="Сравните HTTP, HTTPS, SOCKS4, SOCKS5, системный прокси и VPN по охвату трафика, аутентификации, работе с DNS, шифрованию и применению в Chrome." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ru/guides/http-https-socks5-vpn/#page",
+      "url": "https://proxyfox.io/ru/guides/http-https-socks5-vpn/",
+      "name": "Сравнение HTTP-, HTTPS- и SOCKS5-прокси с VPN",
+      "headline": "Сравнение HTTP-, HTTPS- и SOCKS5-прокси с VPN",
+      "description": "Сравните HTTP, HTTPS, SOCKS4, SOCKS5, системный прокси и VPN по охвату трафика, аутентификации, работе с DNS, шифрованию и применению в Chrome.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ru/guides/http-https-socks5-vpn/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/ru/guides/http-https-socks5-vpn/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ru/guides/http-https-socks5-vpn/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Руководства",
+          "item": "https://proxyfox.io/ru/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Сравнение HTTP-, HTTPS- и SOCKS5-прокси с VPN",
+          "item": "https://proxyfox.io/ru/guides/http-https-socks5-vpn/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ru/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Основная навигация" class="site-nav" data-open="false"><a href="/ru/#features">Возможности</a><a aria-current="page" href="/ru/#guides">Руководства</a><a href="/ru/product-facts/">О продукте</a><a href="/ru/compare/switchyomega-alternative/">Сравнение</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Язык · Русский" class="language-link">RU</summary>
+<div class="languages"><a href="/guides/http-https-socks5-vpn/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/http-https-socks5-vpn/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/http-https-socks5-vpn/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/http-https-socks5-vpn/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/http-https-socks5-vpn/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/http-https-socks5-vpn/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/http-https-socks5-vpn/" hreflang="fr" lang="fr">Français</a><a aria-current="page" href="/ru/guides/http-https-socks5-vpn/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/http-https-socks5-vpn/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/http-https-socks5-vpn/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Открыть меню" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ru/">ProxyFox</a><span>/</span><a href="/ru/#guides">Руководства</a><span>/</span><span>Протоколы прокси и VPN</span></div>
+<div class="article-header">
+<p class="eyebrow">Как выбрать маршрут</p>
+<h1>Сравнение HTTP-, HTTPS- и SOCKS5-прокси с VPN</h1>
+<p>Все эти способы могут менять маршрут части трафика, но работают на разных уровнях, охватывают разный трафик и обеспечивают разную защиту. При выборе HTTPS-прокси шифрование не включается автоматически на всех участках соединения.</p>
+<div class="article-meta"><span>Опубликовано 3 октября 2026 г.</span><span>Основы · 7 мин</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Краткие рекомендации</strong>
+<p>Для веб-трафика Chrome через известный прокси выберите именно тот протокол, который указал поставщик, — HTTP или HTTPS. Если нужен более универсальный транспорт и поставщик поддерживает SOCKS5, выберите его. Для всего устройства или трафика вне браузера используйте одобренный системный VPN. Расширение браузера для этого не подходит.</p></div>
+<h2 id="table">Основные различия</h2>
+<table class="comparison-table"><thead>
+<tr><th>Способ</th><th>Охват</th><th>Типичное применение</th><th>Важное ограничение</th></tr></thead><tbody>
+<tr><td>HTTP-прокси</td><td>HTTP- и HTTPS-запросы Chrome</td><td>Тестирование сайтов, проверка геолокации, отладка</td><td>Шифрование на участке до прокси зависит от типа подключения</td></tr>
+<tr><td>HTTPS-прокси</td><td>Веб-запросы Chrome</td><td>Те же задачи, с TLS на участке до прокси</td><td>Не заменяет HTTPS на стороне сайта</td></tr>
+<tr><td>SOCKS4</td><td>Пересылка TCP-трафика</td><td>Совместимость со старыми SOCKS-серверами</td><td>Chrome не поддерживает аутентификацию SOCKS4</td></tr>
+<tr><td>SOCKS5</td><td>Более универсальный транспорт через прокси</td><td>Разработка, тестирование, маршруты SOCKS от поставщика</td><td>Chrome не поддерживает аутентификацию SOCKS5. Сам по себе SOCKS5 не обеспечивает сквозное шифрование</td></tr>
+<tr><td>Системный прокси</td><td>Определяется операционной системой</td><td>Устройства под управлением организации или корпоративная сеть</td><td>ProxyFox не выбирает сервер</td></tr>
+<tr><td>VPN</td><td>Обычно всё устройство или отдельные приложения</td><td>Сетевой туннель на уровне системы</td><td>Работает вне настроек прокси Chrome и предполагает другую модель доверия</td></tr></tbody></table>
+<h2 id="https">Чего не гарантирует HTTPS-прокси</h2>
+<p>HTTPS в названии прокси указывает, как браузер подключается к прокси. HTTPS на стороне сайта защищает данные приложения при передаче на сайт. Прокси, корпоративный шлюз или неверная локальная настройка сертификатов по-прежнему могут вызвать предупреждения TLS. Не игнорируйте ошибку сертификата только потому, что в профиле выбран HTTPS.</p>
+<h2 id="dns">DNS и выходной IP-адрес</h2>
+<p>Будет ли прокси определять IP-адрес по имени хоста, зависит от протокола, поведения Chrome и реализации прокси. Смена выходного IP-адреса сама по себе не доказывает, что все DNS-запросы шли через прокси. Для анализа утечек, проверки соответствия требованиям или исследований с конфиденциальными данными используйте сетевые тесты с проверяемыми результатами и рекомендации администратора по архитектуре сети.</p>
+<h2 id="fit">Роль ProxyFox</h2>
+<p>Через API <code>proxy</code> в Chrome расширение ProxyFox применяет настройки прямого подключения, системного прокси, HTTP, HTTPS, SOCKS4 или SOCKS5. Оно не создаёт маршрут через прокси, не подключает систему к VPN и не обещает анонимности. Его задача — сделать выбор профиля, аутентификацию, проверку, переключение и откат предсказуемыми.</p>
+<div class="callout"><strong>Выбирайте протокол, прямо указанный в документации поставщика.</strong>Один и тот же сервер может поддерживать разные протоколы на разных портах. Не пытайтесь определить протокол, перебирая порты наугад.</div>
+<h2 id="decision">Рекомендации для разных задач</h2>
+<div class="decision-grid">
+<section class="decision-card">
+<h3>Разработка и тестирование</h3>
+<p>Используйте одобренный командой HTTP-, HTTPS- или SOCKS5-прокси. Дайте среде понятное имя и используйте прямое подключение для сравнения.</p>
+</section>
+<section class="decision-card">
+<h3>Корпоративная сеть</h3>
+<p>Выберите «Системный прокси», если маршрутизацией должна управлять политика устройства. Если настройки организации имеют приоритет над расширением, проверьте <code>chrome://policy</code>.</p>
+</section>
+<section class="decision-card">
+<h3>Прокси с аутентификацией</h3>
+<p>Уточните, нужны ли имя и пароль или доступ по списку разрешённых IP-адресов, затем откройте <a href="/ru/guides/chrome-proxy-authentication-407/">руководство по ошибке 407</a>.</p>
+</section>
+<section class="decision-card">
+<h3>Защита всего устройства</h3>
+<p>Расширение браузера не заменяет VPN. Используйте одобренное организацией системное решение, работу которого можно проверить.</p>
+</section></div><a class="all-guides" href="/ru/#guides">← Все руководства</a>
+</article>
+<aside class="article-aside">
+<h2>На этой странице</h2>
+<ol>
+<li><a href="#table">Различия</a></li>
+<li><a href="#https">Границы защиты HTTPS</a></li>
+<li><a href="#dns">DNS и выходной IP-адрес</a></li>
+<li><a href="#fit">Роль ProxyFox</a></li>
+<li><a href="#decision">Рекомендации</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=http-https-socks5-vpn-ru">Установить ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ru/product-facts/">О продукте</a> · <a href="/ru/privacy.html">Конфиденциальность</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

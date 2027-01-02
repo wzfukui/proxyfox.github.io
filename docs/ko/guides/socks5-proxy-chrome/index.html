@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Chrome SOCKS5 프록시 설정과 인증 제한 | ProxyFox</title>
+<meta content="호스트와 포트로 Chrome에서 SOCKS5를 설정하고 127.0.0.1의 로컬 프록시를 점검하세요. Chrome에서 SOCKS5 사용자 이름과 비밀번호를 쓸 수 없는 이유도 알아보세요." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/socks5-proxy-chrome/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/socks5-proxy-chrome/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/socks5-proxy-chrome/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/socks5-proxy-chrome/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/socks5-proxy-chrome/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Chrome SOCKS5 프록시 설정과 인증 제한 | ProxyFox" property="og:title"/>
+  <meta content="호스트와 포트로 Chrome에서 SOCKS5를 설정하고 127.0.0.1의 로컬 프록시를 점검하세요. Chrome에서 SOCKS5 사용자 이름과 비밀번호를 쓸 수 없는 이유도 알아보세요." property="og:description"/>
+  <meta content="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ko_KR" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Chrome SOCKS5 프록시 설정과 인증 제한 | ProxyFox" name="twitter:title"/>
+  <meta content="호스트와 포트로 Chrome에서 SOCKS5를 설정하고 127.0.0.1의 로컬 프록시를 점검하세요. Chrome에서 SOCKS5 사용자 이름과 비밀번호를 쓸 수 없는 이유도 알아보세요." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ko/guides/socks5-proxy-chrome/#page",
+      "url": "https://proxyfox.io/ko/guides/socks5-proxy-chrome/",
+      "name": "Chrome SOCKS5 프록시 설정과 인증 제한 | ProxyFox",
+      "headline": "Chrome SOCKS5 프록시 설정과 인증 제한",
+      "description": "호스트와 포트로 Chrome에서 SOCKS5를 설정하고 127.0.0.1의 로컬 프록시를 점검하세요. Chrome에서 SOCKS5 사용자 이름과 비밀번호를 쓸 수 없는 이유도 알아보세요.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ko/guides/socks5-proxy-chrome/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/ko/guides/socks5-proxy-chrome/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ko/guides/socks5-proxy-chrome/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://proxyfox.io/ko/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chrome SOCKS5 프록시 설정과 인증 제한",
+          "item": "https://proxyfox.io/ko/guides/socks5-proxy-chrome/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ko/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="주 메뉴" class="site-nav" data-open="false"><a href="/ko/#features">기능</a><a aria-current="page" href="/ko/#guides">가이드</a><a href="/ko/product-facts/">제품 정보</a><a href="/ko/compare/switchyomega-alternative/">비교</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="언어 · 한국어" class="language-link">KO</summary>
+<div class="languages"><a href="/guides/socks5-proxy-chrome/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/socks5-proxy-chrome/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/socks5-proxy-chrome/" hreflang="ja" lang="ja">日本語</a><a aria-current="page" href="/ko/guides/socks5-proxy-chrome/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/socks5-proxy-chrome/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/socks5-proxy-chrome/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/socks5-proxy-chrome/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/socks5-proxy-chrome/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/socks5-proxy-chrome/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/socks5-proxy-chrome/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="메뉴 열기" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ko/">ProxyFox</a><span>/</span><a href="/ko/#guides">가이드</a><span>/</span><span>SOCKS5</span></div>
+<div class="article-header">
+<p class="eyebrow">SOCKS5 / Chrome</p>
+<h1>Chrome SOCKS5 프록시 설정과 인증 제한</h1>
+<p>Chrome에서 SOCKS5 프록시를 사용할 수 있지만 사용자 이름과 비밀번호로 인증할 수는 없습니다. 설정을 입력하기 전에 Chrome이 연결할 서버의 인증 요건을 확인하세요.</p>
+<div class="article-meta"><span>ProxyFox</span><span>수정일 2027-01-02</span><span>기술 가이드 · 4분</span></div>
+</div>
+</div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>프록시에 비밀번호가 필요한가요?</strong>
+<p>컴퓨터에서 신뢰할 수 있는 앱이 인증이 필요 없는 로컬 SOCKS5 포트를 제공한다면 앱에 표시된 호스트와 포트를 사용하세요. 앱 자체에는 로그인해야 할 수도 있습니다. SOCKS5 서버에서 Chrome에 인증 정보 전송을 요구하면 비밀번호가 맞아도 연결에 실패합니다.</p></div>
+<h2 id="prepare">시작하기 전에 프록시 확인하기</h2>
+<p>ProxyFox는 이미 준비된 프록시 간에 Chrome 연결을 전환합니다. SOCKS5 서버를 실행하지는 않습니다. 앱에서 프로토콜, 호스트, 포트를 확인하거나 네트워크 관리자에게 문의하세요. <code>127.0.0.1</code>은 현재 컴퓨터를 가리킵니다. 로컬 앱이 이 주소에서 연결을 받을 때만 사용할 수 있습니다.</p>
+<p>예를 들어 앱에 <code>SOCKS5 127.0.0.1:1080</code>이 표시되면 아래처럼 값을 나누어 입력하세요. 포트 번호가 다르면 앱에 표시된 번호를 사용하세요. 자주 쓰는 다른 포트는 <a href="/ko/guides/chrome-local-proxy/">로컬 프록시 가이드</a>를 참고하세요.</p>
+<table class="comparison-table">
+<thead>
+<tr><th scope="col">ProxyFox 입력 항목</th><th scope="col">예시</th></tr></thead>
+<tbody>
+<tr><th scope="row">프로토콜</th><td>SOCKS5</td></tr>
+<tr><th scope="row">프록시 서버 주소</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">포트</th><td><code>1080</code></td></tr>
+<tr><th scope="row">사용자 이름 및 비밀번호</th><td>둘 다 비워 두세요.</td></tr>
+</tbody>
+</table>
+<h2 id="configure">Chrome에서 프로필 설정하기</h2>
+<ol>
+<li>ProxyFox를 열고 <strong>프록시 설정 관리</strong>를 선택한 다음 <strong>프록시 추가</strong>를 선택하세요. 알아보기 쉬운 프로필 이름을 지정하세요.</li>
+<li><strong>SOCKS5</strong>를 선택하세요. <code>socks5://</code>나 포트 없이 호스트 이름 또는 IP 주소만 입력하세요. 포트는 별도 입력란에 입력하세요.</li>
+<li>프로필의 직접 연결 목록을 확인하세요. <strong>글로벌 화이트리스트 사용</strong>을 선택하면 Chrome은 해당 목록과 일치하는 호스트에도 직접 연결합니다.</li>
+<li>아래 설명에 따라 프로필을 테스트하세요. 나중에 쓰려면 <strong>저장</strong>을, 지금 바로 Chrome에서 전환하려면 <strong>저장하고 사용</strong>을 선택하세요.</li>
+</ol>
+<div class="callout"><strong>어떤 버전을 사용 중인가요?</strong>Chrome 웹 스토어 버전인 v1.4.3에서는 SOCKS를 선택해도 인증 정보 입력란이 표시됩니다. 비워 두세요. v1.4.5 출시 후보 버전에서는 SOCKS4 및 SOCKS5를 선택하면 입력란이 비활성화됩니다. 최초 설치 예시에는 1080 포트를 쓰는 로컬 SOCKS5 프로필이 포함되며 직접 선택하기 전까지는 비활성 상태입니다.</div>
+<h2 id="auth">SOCKS5 사용자 이름과 비밀번호로 인증할 수 없는 이유</h2>
+<p>SOCKS5 프로토콜에는 인증 기능이 있지만 Chrome의 SOCKS 구현은 이를 지원하지 않습니다. SOCKS4에도 같은 제한이 적용됩니다. 프로토콜별 지원 방식은 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 프록시 문서</a>를 참고하세요.</p>
+<p>비밀번호가 필수라면 인증을 지원하는 HTTP 또는 HTTPS 프록시를 제공하는지 제공업체나 관리자에게 문의하세요. 안내받은 프로토콜과 포트를 정확히 사용하세요. 드롭다운에서 프로토콜만 변경한다고 해서 SOCKS5 서버가 HTTP 프록시로 바뀌지는 않습니다.</p>
+<h2 id="verify">테스트로 확인할 수 있는 범위</h2>
+<p><strong>테스트 설정</strong>에서 200이나 204 같은 성공 상태 코드를 바로 반환하는 신뢰할 수 있는 HTTPS 주소를 선택하세요. 로그인 페이지, 리디렉션되는 주소, 직접 연결 목록에 있는 주소는 피하세요. 현재 Chrome 프로필의 프록시 설정을 잠시 바꿔도 다른 탭 사용에 지장이 없을 때 <strong>연결 테스트</strong>를 선택하세요.</p>
+<p>v1.4.3에서는 요청에 성공해도 대상에 직접 연결된 것일 수 있습니다. v1.4.5 출시 후보 버전은 직접 연결 경로를 감지하면 요청을 건너뛰며 리디렉션을 따르지 않습니다. 프로필을 테스트하면 세 가지 결과를 따로 표시합니다.</p>
+<ul>
+<li><strong>설정 적용됨</strong>은 Chrome이 임시 설정을 받아들였다는 뜻입니다.</li>
+<li><strong>대상에 연결됨</strong>은 테스트 URL이 성공을 나타내는 HTTP 응답을 반환했다는 뜻입니다. 이 결과만으로는 출구 IP를 확인할 수 없습니다.</li>
+<li><strong>이전 설정 복원됨</strong>은 임시로 변경한 설정이 원래대로 돌아갔다는 뜻입니다. 복원에 실패하거나 다른 도구가 설정을 바꿨다면 계속하기 전에 현재 프로필을 확인하세요.</li>
+</ul>
+<h2 id="troubleshoot">어떤 증상이 나타나나요?</h2>
+<h3>브라우저에 HTTP 407이 표시됩니다</h3>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/407">HTTP 407</a>은 HTTP 프록시가 인증을 요구하는 응답입니다. SOCKS5는 별도 절차로 인증 방식을 협상합니다. 현재 활성화된 프록시가 무엇인지, 연결 경로에 HTTP 프록시가 있는지 확인한 다음 <a href="/ko/guides/chrome-proxy-authentication-407/">407 문제 해결 가이드</a>를 따르세요.</p>
+<h3>모든 사이트가 열리지 않거나 한 사이트만 다른 경로로 연결됩니다</h3>
+<p>모든 요청이 실패하면 로컬 앱이 실행 중인지, 선택한 포트가 SOCKS5를 지원하는지, 서버가 SOCKS 인증 없이 연결을 허용하는지 확인하세요. 한 사이트만 다르게 동작하면 해당 호스트 이름이 <a href="/ko/guides/proxy-bypass-list/">공통 및 프로필별 직접 연결 규칙</a>과 일치하는지 확인하세요. 설정이 계속 바뀌면 <a href="/ko/guides/chrome-proxy-not-working/">Chrome 프록시 문제 해결</a>을 참고하세요.</p>
+<h2 id="faq">자주 묻는 질문</h2>
+<h3 id="dns">대상 호스트 이름을 IP 주소로 변환하는 곳은 어디인가요?</h3>
+<p>Chrome이 SOCKS5를 통해 요청을 보내면 프록시가 대상 호스트 이름을 IP 주소로 변환합니다. 직접 연결한 요청이나 컴퓨터의 다른 앱에도 같은 방식이 적용된다는 뜻은 아닙니다.</p>
+<h3>테스트가 끝나도 Chrome에서 SOCKS5를 계속 사용하나요?</h3>
+<p>테스트 후에는 이전 설정으로 복원을 시도합니다. 프로필을 계속 사용하려면 활성화한 뒤 팝업에서 현재 프록시를 확인하세요. 사용을 마치면 이전 프로필을 다시 선택하세요.</p>
+<a class="all-guides" href="/ko/#guides">← 모든 가이드 보기</a>
+</article>
+<aside class="article-aside">
+<h2>이 페이지의 목차</h2>
+<ol>
+<li><a href="#prepare">호스트와 포트</a></li>
+<li><a href="#configure">프로필 추가</a></li>
+<li><a href="#auth">인증 제한</a></li>
+<li><a href="#verify">테스트 결과</a></li>
+<li><a href="#troubleshoot">문제 해결</a></li>
+<li><a href="#faq">자주 묻는 질문</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=socks5-proxy-chrome-ko">ProxyFox 설치</a></aside>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ko/privacy.html">개인정보 처리방침</a> · <a href="https://github.com/wzfukui/ProxyFox">소스 코드</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

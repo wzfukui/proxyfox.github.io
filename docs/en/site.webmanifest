@@ -1,0 +1,22 @@
+{
+  "name": "ProxyFox",
+  "short_name": "ProxyFox",
+  "description": "ProxyFox is an open-source extension for desktop Chrome. Switch between your own HTTP, HTTPS and SOCKS proxies. ProxyFox doesn’t provide proxy servers or work as an anti-block browser.",
+  "start_url": "/en/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0d2b3b",
+  "icons": [
+    {
+      "src": "/images/proxyfox-logo-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/proxyfox-logo-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en"
+}

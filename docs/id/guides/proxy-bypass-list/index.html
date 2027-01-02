@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR</title>
+<meta content="Atur pengecualian proksi Chrome di ProxyFox untuk situs intranet. Bandingkan nama host, karakter pengganti, rentang IP, IPv6, dan &lt;local&gt;, lalu periksa permintaan mana yang dikirim langsung." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/proxy-bypass-list/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/proxy-bypass-list/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/proxy-bypass-list/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/proxy-bypass-list/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/proxy-bypass-list/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/proxy-bypass-list/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/proxy-bypass-list/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/proxy-bypass-list/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/proxy-bypass-list/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/proxy-bypass-list/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR" property="og:title"/>
+  <meta content="Atur pengecualian proksi Chrome di ProxyFox untuk situs intranet. Bandingkan nama host, karakter pengganti, rentang IP, IPv6, dan &lt;local&gt;, lalu periksa permintaan mana yang dikirim langsung." property="og:description"/>
+  <meta content="https://proxyfox.io/id/guides/proxy-bypass-list/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="id_ID" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR" name="twitter:title"/>
+  <meta content="Atur pengecualian proksi Chrome di ProxyFox untuk situs intranet. Bandingkan nama host, karakter pengganti, rentang IP, IPv6, dan &lt;local&gt;, lalu periksa permintaan mana yang dikirim langsung." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/id/guides/proxy-bypass-list/#page",
+      "url": "https://proxyfox.io/id/guides/proxy-bypass-list/",
+      "name": "Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR",
+      "headline": "Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR",
+      "description": "Atur pengecualian proksi Chrome di ProxyFox untuk situs intranet. Bandingkan nama host, karakter pengganti, rentang IP, IPv6, dan \u003clocal>, lalu periksa permintaan mana yang dikirim langsung.",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/id/guides/proxy-bypass-list/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/id/guides/proxy-bypass-list/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/id/guides/proxy-bypass-list/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Panduan",
+          "item": "https://proxyfox.io/id/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR",
+          "item": "https://proxyfox.io/id/guides/proxy-bypass-list/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/id/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigasi utama" class="site-nav" data-open="false"><a href="/id/#features">Fitur</a><a aria-current="page" href="/id/#guides">Panduan</a><a href="/id/product-facts/">Fakta produk</a><a href="/id/compare/switchyomega-alternative/">Bandingkan</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Bahasa · Bahasa Indonesia" class="language-link">ID</summary>
+<div class="languages"><a href="/guides/proxy-bypass-list/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/proxy-bypass-list/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/proxy-bypass-list/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/proxy-bypass-list/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/proxy-bypass-list/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/proxy-bypass-list/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/proxy-bypass-list/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/proxy-bypass-list/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/proxy-bypass-list/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/proxy-bypass-list/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/proxy-bypass-list/" hreflang="vi" lang="vi">Tiếng Việt</a><a aria-current="page" href="/id/guides/proxy-bypass-list/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Buka menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/id/">ProxyFox</a><span>/</span><a href="/id/#guides">Panduan</a><span>/</span><span>Daftar pengecualian proksi</span></div>
+<div class="article-header">
+<p class="eyebrow">Panduan ProxyFox</p>
+<h1>Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR</h1>
+<p>Bisa membuka situs intranet lewat alamat IP, tetapi koneksi lewat nama host masih melalui proksi? Periksa host di kolom alamat. Chrome memilih proksi sebelum menerjemahkan nama host menjadi alamat IP.</p>
+<div class="article-meta"><span>ProxyFox</span><span>Diterbitkan <time datetime="2026-08-30">2026-08-30</time></span><span>Diperbarui <time datetime="2027-01-02">2027-01-02</time></span></div>
+</div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Cara mengakses satu situs tanpa proksi</strong>
+<p>Edit profil proksi di ProxyFox. Masukkan nama host yang tepat, misalnya <code>wiki.example.com</code>, di baris tersendiri dalam daftar pengecualian. Simpan dan aktifkan profil. Jika Anda juga membuka situs lewat alamat IP, tambahkan alamat itu di baris lain.</p></div>
+<h2 id="formats">Alamat mana yang diakses langsung?</h2>
+<p>Tiap baris adalah aturan ProxyFox tersendiri. Jika cocok, permintaan dikirim langsung ke tujuan. Permintaan yang tidak cocok pun bisa dikirim langsung karena aturan lain atau setelan default Chrome.</p>
+<table class="comparison-table">
+<caption>Contoh aturan pengecualian ProxyFox</caption>
+<thead>
+<tr><th scope="col">Aturan</th><th scope="col">Cocok</th><th scope="col">Tidak cocok</th></tr></thead>
+<tbody>
+<tr><td><code>wiki.example.com</code></td><td><code>wiki.example.com</code></td><td><code>docs.example.com</code></td></tr>
+<tr><td><code>*.example.com</code></td><td><code>example.com</code></td><td><code>example.net</code></td></tr>
+<tr><td><code>.example.com</code></td><td><code>docs.example.com</code></td><td><code>myexample.com</code></td></tr>
+<tr><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com:8443</code></td><td><code>https://wiki.example.com</code></td></tr>
+<tr><td><code>10.20.30.8</code></td><td><code>10.20.30.8</code></td><td><code>10.20.30.9</code></td></tr>
+<tr><td><code>10.20.30.0/24</code></td><td><code>10.20.30.8</code></td><td><code>wiki.example.com</code></td></tr>
+<tr><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::5]</code></td><td><code>[2001:db8::6]</code></td></tr>
+<tr><td><code>2001:db8::/32</code></td><td><code>[2001:db8::6]</code></td><td><code>[2001:db9::6]</code></td></tr>
+<tr><td><code>&lt;local&gt;</code></td><td><code>printer</code></td><td><code>printer.example.com</code></td></tr>
+</tbody>
+</table>
+<h2 id="wildcard">Apakah karakter pengganti mencakup domain utama?</h2>
+<p>Di ProxyFox, <code>*.example.com</code> dan <code>.example.com</code> sama-sama mencakup <code>example.com</code> beserta subdomainnya. <a href="https://github.com/wzfukui/ProxyFox/blob/main/js/utils/config.js">Fungsi expandWhitelist di ProxyFox</a> menambahkan domain utama sebelum menyerahkan daftar ke Chrome. Di <a href="https://developer.chrome.com/docs/extensions/reference/api/proxy#bypass_list">bypassList bawaan Chrome</a>, masing-masing pola tersebut hanya cocok dengan subdomain.</p>
+<p>Untuk membatasi pengecualian pada layanan tertentu, sertakan skema dan port seperti pada <code>https://wiki.example.com:8443</code>. Aturan ini mencakup semua jalur di layanan tersebut. Jangan sertakan jalur, string kueri, atau kredensial dalam aturan.</p>
+<h2 id="cidr">Mengapa nama host intranet tidak cocok dengan aturan CIDR?</h2>
+<p>Misalnya, DNS internal Anda menerjemahkan <code>wiki.example.com</code> menjadi <code>10.20.30.8</code>. Aturan <code>10.20.30.0/24</code> cocok dengan <code>http://10.20.30.8/</code> tetapi tidak dengan <code>http://wiki.example.com/</code>. Chrome hanya menerapkan aturan CIDR pada alamat IP yang ditulis langsung di URL. Gunakan dua baris untuk mencakup kedua cara mengakses server yang sama.</p>
+<pre><code># Dokumentasi internal
+wiki.example.com
+10.20.30.8  # Hanya host ini</code></pre>
+<p>Saat membaca aturan, ProxyFox mengabaikan komentar yang diawali <code>#</code>. Untuk IPv6, gunakan tanda kurung siku untuk satu alamat seperti <code>[2001:db8::5]</code>. Hilangkan tanda kurung untuk rentang seperti <code>2001:db8::/32</code>. Alamat ini hanya contoh format. Ganti dengan host atau rentang yang diizinkan di jaringan Anda.</p>
+<h2 id="local">Apa bedanya localhost dan &lt;local&gt;?</h2>
+<p>Chrome biasanya terhubung langsung ke alamat loopback seperti <code>localhost</code>, <code>127.0.0.1</code>, dan <code>[::1]</code>. Halaman pengembangan lokal tidak bisa memverifikasi IP keluar proksi. Meski <strong>server proksi</strong> Anda berjalan di <code>127.0.0.1:7890</code>, Chrome memeriksa <strong>URL tujuan</strong> untuk menentukan apakah pengecualian berlaku. Lihat <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">catatan Chromium tentang aturan pengecualian implisit dan rentang IP</a>.</p>
+<p><code>&lt;local&gt;</code> cocok dengan nama host sederhana tanpa titik yang bukan alamat IP. Aturan ini mencakup <code>printer</code>, tetapi tidak mencakup <code>printer.example.com</code> atau rentang IP di LAN Anda. Jika hanya perlu mengakses satu printer, gunakan nama persisnya, <code>printer</code>, agar pengecualian tetap terbatas.</p>
+<h2 id="scope">Bagaimana aturan global dan profil digabungkan?</h2>
+<p class="locale-note">Nama tombol dalam bahasa Indonesia di bawah ini mengacu pada kandidat rilis v1.4.5. Versi v1.4.3 di Chrome Web Store belum memiliki antarmuka bahasa Indonesia.</p>
+<p>Misalnya, Anda memasukkan <code>wiki.example.com</code> ke Pengecualian global dan <code>build.example.com</code> ke profil Kantor. Centang “Gabungkan pengecualian global dengan aturan di bawah” agar profil Kantor mengakses kedua situs secara langsung. Jika centang dihapus, hanya aturan untuk <code>build.example.com</code> yang berlaku di profil Kantor.</p>
+<p id="limits">Jika situs tiba-tiba diakses langsung, periksa nama host yang sama persis dan pola karakter pengganti yang tumpang tindih di kedua daftar. Aturan pengecualian bisa membuat tujuan tertentu diakses tanpa proksi aktif. Aturan ini tidak bisa memilih profil proksi lain berdasarkan situs.</p>
+<h2 id="practice">Bagaimana cara memverifikasi pengecualian?</h2>
+<ol>
+<li><strong>Pilih dua tujuan.</strong> Di lingkungan uji yang disetujui, pilih satu situs intranet yang harus diakses langsung dan satu situs lain yang harus melalui proksi. Pastikan situs kedua tidak termasuk dalam kedua daftar. Gunakan layanan yang lognya boleh Anda periksa.</li>
+<li><strong>Bandingkan log.</strong> Aktifkan profil dan buka kedua halaman. Pastikan masing-masing server menerima permintaan baru. Log proksi seharusnya mencatat tujuan kedua. Untuk situs yang diakses langsung, permintaan seharusnya hanya tercatat di server tujuan. Halaman yang berhasil dimuat atau entri log yang tidak ditemukan saja belum cukup untuk memastikan rute.</li>
+<li><strong>Periksa pengalihan.</strong> Jika situs intranet mengalihkan Anda ke host login terpisah, Chrome mengevaluasi host itu secara terpisah. Sebelum menambahkan aturan khusus, pastikan apakah lalu lintas login juga harus terhubung langsung.</li></ol>
+<div class="callout"><strong>Versi toko v1.4.3 dan kandidat rilis v1.4.5</strong>
+<p>Di versi toko, uji koneksi bisa berhasil meski permintaan dikirim langsung. Di kandidat rilis v1.4.5, coba ubah tujuan untuk sementara menjadi <code>http://localhost/</code> di “Setelan uji koneksi”. Dengan aturan default Chrome, ProxyFox seharusnya melewati uji tanpa mengubah setelan proksi atau mengirim permintaan. Dalam kondisi ini, proksi tidak bisa diverifikasi. Setelah itu, kembalikan URL uji seperti semula.</p>
+<p>Untuk tujuan di luar aturan pengecualian, versi kandidat menerapkan profil untuk sementara dan tidak mengikuti pengalihan. Hasil penerapan setelan, akses ke tujuan, dan pemulihan setelan dilaporkan secara terpisah. Tidak satu pun dari ketiga hasil ini membuktikan IP keluar yang digunakan.</p></div>
+<h2 id="next">Pemecahan masalah terkait</h2>
+<p>Periksa <a href="/id/guides/chrome-local-proxy/">alamat, protokol, dan port proksi lokal</a> atau baca <a href="/id/guides/socks5-proxy-chrome/">panduan penyiapan SOCKS5 di Chrome dan batasan autentikasi</a>. Jika situs kedua juga gagal diakses, <a href="/id/guides/chrome-proxy-not-working/">telusuri masalah koneksi proksi Chrome</a>. Untuk HTTP 407, periksa <a href="/id/guides/chrome-proxy-authentication-407/">autentikasi proksi</a>.</p>
+<a class="all-guides" href="/id/#guides">← Lihat semua panduan</a>
+</article>
+<aside class="article-aside">
+<h2>Di halaman ini</h2>
+<ol>
+<li><a href="#formats">Contoh aturan</a></li>
+<li><a href="#wildcard">Domain dan karakter pengganti</a></li>
+<li><a href="#cidr">CIDR dan IPv6</a></li>
+<li><a href="#local">Localhost dan nama singkat</a></li>
+<li><a href="#scope">Aturan global dan profil</a></li>
+<li><a href="#practice">Verifikasi pengecualian</a></li>
+<li><a href="#next">Pemecahan masalah</a></li>
+</ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=proxy-bypass-list-id">Pasang ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/id/privacy.html">Privasi</a> · <a href="https://github.com/wzfukui/ProxyFox">Kode sumber</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

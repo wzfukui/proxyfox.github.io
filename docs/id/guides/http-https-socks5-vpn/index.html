@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Perbandingan proksi HTTP, HTTPS, SOCKS5, dan VPN</title><meta content="Bandingkan HTTP, HTTPS, SOCKS4, SOCKS5, proksi sistem, dan VPN berdasarkan cakupan, autentikasi, DNS, enkripsi, dan penggunaannya di Chrome." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/id/guides/http-https-socks5-vpn/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/http-https-socks5-vpn/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/http-https-socks5-vpn/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/http-https-socks5-vpn/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/http-https-socks5-vpn/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/http-https-socks5-vpn/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/http-https-socks5-vpn/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Perbandingan proksi HTTP, HTTPS, SOCKS5, dan VPN" property="og:title"/>
+  <meta content="Bandingkan HTTP, HTTPS, SOCKS4, SOCKS5, proksi sistem, dan VPN berdasarkan cakupan, autentikasi, DNS, enkripsi, dan penggunaannya di Chrome." property="og:description"/>
+  <meta content="https://proxyfox.io/id/guides/http-https-socks5-vpn/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="id_ID" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Perbandingan proksi HTTP, HTTPS, SOCKS5, dan VPN" name="twitter:title"/>
+  <meta content="Bandingkan HTTP, HTTPS, SOCKS4, SOCKS5, proksi sistem, dan VPN berdasarkan cakupan, autentikasi, DNS, enkripsi, dan penggunaannya di Chrome." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/id/guides/http-https-socks5-vpn/#page",
+      "url": "https://proxyfox.io/id/guides/http-https-socks5-vpn/",
+      "name": "Perbandingan proksi HTTP, HTTPS, SOCKS5, dan VPN",
+      "headline": "Perbandingan proksi HTTP, HTTPS, SOCKS5, dan VPN",
+      "description": "Bandingkan HTTP, HTTPS, SOCKS4, SOCKS5, proksi sistem, dan VPN berdasarkan cakupan, autentikasi, DNS, enkripsi, dan penggunaannya di Chrome.",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/id/guides/http-https-socks5-vpn/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/id/guides/http-https-socks5-vpn/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/id/guides/http-https-socks5-vpn/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Panduan",
+          "item": "https://proxyfox.io/id/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Perbandingan proksi HTTP, HTTPS, SOCKS5, dan VPN",
+          "item": "https://proxyfox.io/id/guides/http-https-socks5-vpn/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/id/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigasi utama" class="site-nav" data-open="false"><a href="/id/#features">Fitur</a><a aria-current="page" href="/id/#guides">Panduan</a><a href="/id/product-facts/">Fakta produk</a><a href="/id/compare/switchyomega-alternative/">Bandingkan</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Bahasa · Bahasa Indonesia" class="language-link">ID</summary>
+<div class="languages"><a href="/guides/http-https-socks5-vpn/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/http-https-socks5-vpn/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/http-https-socks5-vpn/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/http-https-socks5-vpn/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/http-https-socks5-vpn/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/http-https-socks5-vpn/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/http-https-socks5-vpn/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/http-https-socks5-vpn/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/http-https-socks5-vpn/" hreflang="vi" lang="vi">Tiếng Việt</a><a aria-current="page" href="/id/guides/http-https-socks5-vpn/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Buka menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/id/">ProxyFox</a><span>/</span><a href="/id/#guides">Panduan</a><span>/</span><span>Protokol proksi dan VPN</span></div>
+<div class="article-header">
+<p class="eyebrow">Pilih rute yang tepat</p>
+<h1>Perbandingan proksi HTTP, HTTPS, SOCKS5, dan VPN</h1>
+<p>Setiap metode bisa mengubah rute sebagian lalu lintas, tetapi lapisan kerja, cakupan, dan keamanannya berbeda. Istilah “proksi HTTPS” tidak berarti semua bagian koneksi otomatis terenkripsi.</p>
+<div class="article-meta"><span>Diterbitkan 3 Oktober 2026</span><span>Panduan dasar · 7 menit</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Cara cepat memilih</strong>
+<p>Untuk lalu lintas web Chrome melalui server yang sudah dikenal, pilih HTTP atau HTTPS sesuai jenis yang ditentukan penyedia. Pilih SOCKS5 jika Anda memerlukan dukungan untuk lebih banyak jenis lalu lintas dan penyedia mendukungnya. Untuk lalu lintas seluruh perangkat atau aplikasi di luar browser, gunakan VPN tingkat sistem yang telah disetujui. Ekstensi proksi browser tidak mencakup lalu lintas tersebut.</p></div>
+<h2 id="table">Perbedaan utama</h2>
+<table class="comparison-table"><thead>
+<tr><th>Metode</th><th>Cakupan</th><th>Penggunaan umum</th><th>Batasan penting</th></tr></thead><tbody>
+<tr><td>Proksi HTTP</td><td>Permintaan HTTP/HTTPS di Chrome</td><td>Pengujian web, pemeriksaan lokasi, pelacakan bug</td><td>Enkripsi koneksi ke proksi bergantung pada jenis koneksi</td></tr>
+<tr><td>Proksi HTTPS</td><td>Permintaan web di Chrome</td><td>Penggunaan serupa dengan TLS pada koneksi ke server proksi</td><td>Tidak menggantikan HTTPS di situs tujuan</td></tr>
+<tr><td>SOCKS4</td><td>Penerusan lalu lintas TCP secara umum</td><td>Kompatibilitas dengan server SOCKS lama</td><td>Chrome tidak mendukung autentikasi SOCKS4</td></tr>
+<tr><td>SOCKS5</td><td>Penerusan lebih banyak jenis lalu lintas melalui proksi</td><td>Pengembangan, pengujian, rute SOCKS dari penyedia</td><td>Chrome tidak mendukung autentikasi SOCKS5. SOCKS5 sendiri tidak menyediakan enkripsi ujung ke ujung</td></tr>
+<tr><td>Proksi sistem</td><td>Ditentukan oleh sistem operasi</td><td>Perangkat yang dikelola organisasi atau jaringan perusahaan</td><td>ProxyFox tidak memilih server</td></tr>
+<tr><td>VPN</td><td>Biasanya satu perangkat atau aplikasi tertentu</td><td>Terowongan jaringan tingkat sistem</td><td>Diatur di luar setelan proksi Chrome dengan model kepercayaan yang berbeda</td></tr></tbody></table>
+<h2 id="https">Batas perlindungan proksi HTTPS</h2>
+<p>Proksi HTTPS menjelaskan cara browser terhubung ke proksi. HTTPS di situs tujuan melindungi data aplikasi yang dikirim ke situs tersebut. Proksi, gateway perusahaan, atau konfigurasi sertifikat lokal yang keliru tetap bisa memicu peringatan TLS. Jangan abaikan error sertifikat hanya karena profil yang dipilih bertuliskan HTTPS.</p>
+<h2 id="dns">DNS dan IP keluar</h2>
+<p>Protokol, cara kerja Chrome, dan implementasi proksi menentukan apakah proksi yang menerjemahkan nama host menjadi alamat IP. Perubahan IP keluar saja tidak membuktikan bahwa setiap pencarian DNS melalui proksi. Untuk menilai risiko kebocoran, memenuhi persyaratan kepatuhan, atau melakukan riset sensitif, gunakan uji jaringan yang bisa diaudit dan ikuti panduan arsitektur dari administrator.</p>
+<h2 id="fit">Peran ProxyFox</h2>
+<p>ProxyFox menggunakan API <code>proxy</code> Chrome untuk menerapkan setelan Koneksi langsung, Proksi sistem, HTTP, HTTPS, SOCKS4, atau SOCKS5. ProxyFox tidak menyediakan rute proksi, membuat VPN tingkat sistem operasi, atau menjamin anonimitas. ProxyFox membantu Anda memilih profil, melakukan autentikasi, menguji dan mengganti proksi, serta mengupayakan pemulihan setelan secara konsisten.</p>
+<div class="callout"><strong>Gunakan protokol yang tercantum dalam dokumentasi penyedia.</strong>Satu nama host bisa menyediakan protokol berbeda di port yang berbeda. Jangan menebak protokol dengan mencoba nomor port secara acak.</div>
+<h2 id="decision">Rekomendasi sesuai kebutuhan</h2>
+<div class="decision-grid">
+<section class="decision-card">
+<h3>Pengembangan dan QA</h3>
+<p>Gunakan server HTTP/HTTPS atau SOCKS5 yang disetujui tim. Beri nama yang jelas untuk setiap lingkungan dan gunakan Koneksi langsung sebagai pembanding.</p>
+</section>
+<section class="decision-card">
+<h3>Jaringan perusahaan</h3>
+<p>Pilih Proksi sistem jika kebijakan perangkat harus mengatur perutean. Periksa <code>chrome://policy</code> jika setelan yang dikelola organisasi menimpa setelan ekstensi.</p>
+</section>
+<section class="decision-card">
+<h3>Proksi dengan autentikasi</h3>
+<p>Pastikan apakah penyedia meminta nama pengguna dan sandi atau mengharuskan IP masuk daftar izin, lalu ikuti <a href="/id/guides/chrome-proxy-authentication-407/">panduan 407</a>.</p>
+</section>
+<section class="decision-card">
+<h3>Perlindungan seluruh perangkat</h3>
+<p>Ekstensi browser bukan VPN. Gunakan produk tingkat sistem yang disetujui organisasi dan bisa diaudit.</p>
+</section></div><a class="all-guides" href="/id/#guides">← Lihat semua panduan</a>
+</article>
+<aside class="article-aside">
+<h2>Di halaman ini</h2>
+<ol>
+<li><a href="#table">Perbedaan</a></li>
+<li><a href="#https">Batas perlindungan HTTPS</a></li>
+<li><a href="#dns">DNS dan IP keluar</a></li>
+<li><a href="#fit">Peran ProxyFox</a></li>
+<li><a href="#decision">Rekomendasi</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=http-https-socks5-vpn-id">Pasang ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/id/product-facts/">Fakta produk</a> · <a href="/id/privacy.html">Privasi</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

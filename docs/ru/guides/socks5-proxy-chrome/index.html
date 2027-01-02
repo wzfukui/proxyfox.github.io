@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Настройка SOCKS5-прокси в Chrome и ограничения аутентификации | ProxyFox</title>
+<meta content="Укажите адрес и порт SOCKS5-прокси в Chrome, проверьте локальный прокси на 127.0.0.1 и узнайте, почему Chrome не может использовать имя и пароль для SOCKS5." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/socks5-proxy-chrome/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/socks5-proxy-chrome/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/socks5-proxy-chrome/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/socks5-proxy-chrome/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/socks5-proxy-chrome/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Настройка SOCKS5-прокси в Chrome и ограничения аутентификации | ProxyFox" property="og:title"/>
+  <meta content="Укажите адрес и порт SOCKS5-прокси в Chrome, проверьте локальный прокси на 127.0.0.1 и узнайте, почему Chrome не может использовать имя и пароль для SOCKS5." property="og:description"/>
+  <meta content="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="ru_RU" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Настройка SOCKS5-прокси в Chrome и ограничения аутентификации | ProxyFox" name="twitter:title"/>
+  <meta content="Укажите адрес и порт SOCKS5-прокси в Chrome, проверьте локальный прокси на 127.0.0.1 и узнайте, почему Chrome не может использовать имя и пароль для SOCKS5." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/ru/guides/socks5-proxy-chrome/#page",
+      "url": "https://proxyfox.io/ru/guides/socks5-proxy-chrome/",
+      "name": "Настройка SOCKS5-прокси в Chrome и ограничения аутентификации | ProxyFox",
+      "headline": "Настройка SOCKS5-прокси в Chrome и ограничения аутентификации",
+      "description": "Укажите адрес и порт SOCKS5-прокси в Chrome, проверьте локальный прокси на 127.0.0.1 и узнайте, почему Chrome не может использовать имя и пароль для SOCKS5.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/ru/guides/socks5-proxy-chrome/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/ru/guides/socks5-proxy-chrome/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/ru/guides/socks5-proxy-chrome/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Руководства",
+          "item": "https://proxyfox.io/ru/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Настройка SOCKS5-прокси в Chrome и ограничения аутентификации",
+          "item": "https://proxyfox.io/ru/guides/socks5-proxy-chrome/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/ru/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Основная навигация" class="site-nav" data-open="false"><a href="/ru/#features">Возможности</a><a aria-current="page" href="/ru/#guides">Руководства</a><a href="/ru/product-facts/">О продукте</a><a href="/ru/compare/switchyomega-alternative/">Сравнение</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Язык · Русский" class="language-link">RU</summary>
+<div class="languages"><a href="/guides/socks5-proxy-chrome/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/socks5-proxy-chrome/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/socks5-proxy-chrome/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/socks5-proxy-chrome/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/socks5-proxy-chrome/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/socks5-proxy-chrome/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/socks5-proxy-chrome/" hreflang="fr" lang="fr">Français</a><a aria-current="page" href="/ru/guides/socks5-proxy-chrome/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/socks5-proxy-chrome/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/socks5-proxy-chrome/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Открыть меню" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/ru/">ProxyFox</a><span>/</span><a href="/ru/#guides">Руководства</a><span>/</span><span>SOCKS5</span></div>
+<div class="article-header">
+<p class="eyebrow">SOCKS5 / Chrome</p>
+<h1>Настройка SOCKS5-прокси в Chrome и ограничения аутентификации</h1>
+<p>Chrome может работать через SOCKS5-прокси, но не поддерживает вход по имени пользователя и паролю. Прежде чем вводить параметры, проверьте требования сервера, к которому подключится Chrome.</p>
+<div class="article-meta"><span>ProxyFox</span><span>Обновлено 2027-01-02</span><span>Техническое руководство · 4 мин</span></div>
+</div>
+</div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Ваш прокси требует пароль?</strong>
+<p>Если доверенное приложение на компьютере предоставляет локальный порт SOCKS5 без аутентификации, укажите адрес и порт из приложения. При этом может потребоваться вход в само приложение. Если сервер SOCKS5 требует, чтобы Chrome передал учётные данные, подключиться не удастся даже с правильным паролем.</p></div>
+<h2 id="prepare">Сначала проверьте прокси</h2>
+<p>ProxyFox переключает Chrome между уже доступными вам прокси. Само расширение не запускает сервер SOCKS5. Уточните протокол, адрес и порт в приложении или у администратора сети. Адрес <code>127.0.0.1</code> означает этот компьютер. Он работает, только если локальное приложение принимает на нём подключения.</p>
+<p>Например, если в приложении указано <code>SOCKS5 127.0.0.1:1080</code>, введите эти значения по отдельности. Если указан другой порт, используйте его номер. Другие распространённые порты описаны в <a href="/ru/guides/chrome-local-proxy/">руководстве по локальному прокси</a>.</p>
+<table class="comparison-table">
+<thead>
+<tr><th scope="col">Поле в ProxyFox</th><th scope="col">Пример</th></tr></thead>
+<tbody>
+<tr><th scope="row">Протокол</th><td>SOCKS5</td></tr>
+<tr><th scope="row">Адрес прокси</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Порт</th><td><code>1080</code></td></tr>
+<tr><th scope="row">Имя пользователя и пароль</th><td>Оставьте оба поля пустыми.</td></tr>
+</tbody>
+</table>
+<h2 id="configure">Настройка профиля в Chrome</h2>
+<p class="locale-note">Русские названия кнопок приведены для версии v1.4.5, которая проходит проверку. В версии v1.4.3 из Интернет-магазина Chrome русского интерфейса пока нет.</p>
+<ol>
+<li>Откройте ProxyFox, выберите <strong>«Настроить прокси»</strong>, затем <strong>«Добавить прокси»</strong>. Дайте профилю понятное имя.</li>
+<li>Выберите <strong>SOCKS5</strong>. Введите только имя хоста или IP-адрес, без <code>socks5://</code> и порта. Для порта есть отдельное поле.</li>
+<li>Проверьте исключения профиля. Если установлен флажок <strong>«Добавлять общие исключения к правилам ниже»</strong>, Chrome также подключается напрямую к адресам, попадающим под общие правила.</li>
+<li>Проверьте профиль, как описано ниже. Нажмите <strong>«Сохранить»</strong>, чтобы использовать профиль позже, или <strong>«Сохранить и включить»</strong>, чтобы переключить Chrome сразу.</li>
+</ol>
+<div class="callout"><strong>Какой версией вы пользуетесь?</strong>В версии v1.4.3 из Интернет-магазина Chrome поля учётных данных видны даже для SOCKS. Оставьте их пустыми. В релиз-кандидате v1.4.5 эти поля отключены для SOCKS4 и SOCKS5. Среди примеров при первой установке есть локальный профиль SOCKS5 с портом 1080. Он неактивен, пока вы его не выберете.</div>
+<h2 id="auth">Почему имя пользователя и пароль не работают с SOCKS5</h2>
+<p>Протокол SOCKS5 допускает аутентификацию, но в реализации SOCKS в Chrome она не поддерживается. Это ограничение касается и SOCKS4. В <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">документации Chromium по прокси</a> указаны поддерживаемые способы для каждого протокола.</p>
+<p>Если пароль обязателен, уточните у поставщика или администратора, доступен ли HTTP- или HTTPS-прокси с аутентификацией. Укажите именно тот протокол и порт, которые вам назовут. Выбор другого протокола в списке не превращает сервер SOCKS5 в HTTP-прокси.</p>
+<h2 id="verify">Что подтверждает проверка</h2>
+<p>В разделе <strong>«Параметры проверки подключения»</strong> укажите доверенный HTTPS-адрес, который сразу возвращает код успеха, например 200 или 204. Избегайте страниц входа, перенаправлений и адресов из списков исключений. Нажмите <strong>«Проверить»</strong>, когда кратковременная смена настроек прокси в вашем профиле Chrome не помешает работе других вкладок.</p>
+<p>В версии v1.4.3 даже успешный запрос может пройти напрямую. Релиз-кандидат v1.4.5 пропускает запрос, если обнаруживает прямой маршрут, и не следует перенаправлениям. При проверке профиля он показывает три отдельных результата.</p>
+<ul>
+<li><strong>«Настройки применены»</strong> означает, что Chrome принял временные настройки.</li>
+<li><strong>«Адрес доступен»</strong> означает, что по указанному URL получен успешный HTTP-ответ. Сам по себе он не подтверждает выходной IP-адрес.</li>
+<li><strong>«Настройки восстановлены»</strong> означает, что временное изменение отменено. Если восстановление не удалось или настройки изменил другой инструмент, проверьте текущий профиль, прежде чем продолжить.</li>
+</ul>
+<h2 id="troubleshoot">Какая проблема возникла?</h2>
+<h3>Браузер показывает HTTP 407</h3>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/407">HTTP 407</a> — запрос аутентификации от HTTP-прокси. В SOCKS5 способ аутентификации согласуется отдельно. Проверьте, какой прокси активен и участвует ли в соединении HTTP-прокси, затем следуйте <a href="/ru/guides/chrome-proxy-authentication-407/">руководству по устранению ошибки 407</a>.</p>
+<h3>Не открывается ни один сайт или для одного сайта меняется маршрут</h3>
+<p>Если не проходит ни один запрос, убедитесь, что локальное приложение запущено, выбранный порт поддерживает SOCKS5, а сервер принимает подключения без аутентификации SOCKS. Если только один сайт ведёт себя иначе, сверьте имя хоста с <a href="/ru/guides/proxy-bypass-list/">общими исключениями и исключениями профиля</a>. Если настройки постоянно меняются, см. <a href="/ru/guides/chrome-proxy-not-working/">руководство по диагностике прокси в Chrome</a>.</p>
+<h2 id="faq">Частые вопросы</h2>
+<h3 id="dns">Кто определяет IP-адрес сайта по имени хоста?</h3>
+<p>Когда Chrome отправляет запрос через SOCKS5, IP-адрес по имени хоста определяет прокси. Это касается только таких запросов и ничего не говорит о прямых подключениях или других приложениях на компьютере.</p>
+<h3>Останется ли Chrome на SOCKS5 после проверки?</h3>
+<p>После проверки расширение пытается восстановить прежние настройки. Чтобы продолжить работу с профилем, включите его и проверьте текущий прокси в меню расширения. Закончив работу, снова выберите прежний профиль.</p>
+<a class="all-guides" href="/ru/#guides">← Все руководства</a>
+</article>
+<aside class="article-aside">
+<h2>На этой странице</h2>
+<ol>
+<li><a href="#prepare">Адрес и порт</a></li>
+<li><a href="#configure">Добавление профиля</a></li>
+<li><a href="#auth">Ограничения аутентификации</a></li>
+<li><a href="#verify">Результаты проверки</a></li>
+<li><a href="#troubleshoot">Устранение неполадок</a></li>
+<li><a href="#faq">Частые вопросы</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=socks5-proxy-chrome-ru">Установить ProxyFox</a></aside>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/ru/privacy.html">Конфиденциальность</a> · <a href="https://github.com/wzfukui/ProxyFox">Исходный код</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

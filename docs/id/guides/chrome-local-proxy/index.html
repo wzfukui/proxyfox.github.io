@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Cara menyiapkan proksi lokal di Chrome pada 127.0.0.1</title><meta content="Pilih HTTP atau SOCKS5 untuk port 8080, 1080, dan 7890 di Chrome pada komputer. Periksa port campuran Clash atau Mihomo dan pastikan permintaan sampai ke proksi lokal Anda." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/id/guides/chrome-local-proxy/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/chrome-local-proxy/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/chrome-local-proxy/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/chrome-local-proxy/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/chrome-local-proxy/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/chrome-local-proxy/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/chrome-local-proxy/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/chrome-local-proxy/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/chrome-local-proxy/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/chrome-local-proxy/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/chrome-local-proxy/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Cara menyiapkan proksi lokal di Chrome pada 127.0.0.1" property="og:title"/>
+  <meta content="Pilih HTTP atau SOCKS5 untuk port 8080, 1080, dan 7890 di Chrome pada komputer. Periksa port campuran Clash atau Mihomo dan pastikan permintaan sampai ke proksi lokal Anda." property="og:description"/>
+  <meta content="https://proxyfox.io/id/guides/chrome-local-proxy/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="id_ID" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Cara menyiapkan proksi lokal di Chrome pada 127.0.0.1" name="twitter:title"/>
+  <meta content="Pilih HTTP atau SOCKS5 untuk port 8080, 1080, dan 7890 di Chrome pada komputer. Periksa port campuran Clash atau Mihomo dan pastikan permintaan sampai ke proksi lokal Anda." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/id/guides/chrome-local-proxy/#page",
+      "url": "https://proxyfox.io/id/guides/chrome-local-proxy/",
+      "name": "Cara menyiapkan proksi lokal di Chrome pada 127.0.0.1",
+      "headline": "Cara menyiapkan proksi lokal di Chrome pada 127.0.0.1",
+      "description": "Pilih HTTP atau SOCKS5 untuk port 8080, 1080, dan 7890 di Chrome pada komputer. Periksa port campuran Clash atau Mihomo dan pastikan permintaan sampai ke proksi lokal Anda.",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/id/guides/chrome-local-proxy/#breadcrumb"
+      },
+      "datePublished": "2027-01-01",
+      "mainEntityOfPage": "https://proxyfox.io/id/guides/chrome-local-proxy/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/id/guides/chrome-local-proxy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Panduan",
+          "item": "https://proxyfox.io/id/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cara menyiapkan proksi lokal di Chrome pada 127.0.0.1",
+          "item": "https://proxyfox.io/id/guides/chrome-local-proxy/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/id/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigasi utama" class="site-nav" data-open="false"><a href="/id/#features">Fitur</a><a aria-current="page" href="/id/#guides">Panduan</a><a href="/id/product-facts/">Fakta produk</a><a href="/id/compare/switchyomega-alternative/">Bandingkan</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Bahasa · Bahasa Indonesia" class="language-link">ID</summary>
+<div class="languages"><a href="/guides/chrome-local-proxy/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/chrome-local-proxy/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/chrome-local-proxy/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/chrome-local-proxy/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/chrome-local-proxy/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/chrome-local-proxy/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/chrome-local-proxy/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/chrome-local-proxy/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/chrome-local-proxy/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/chrome-local-proxy/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/chrome-local-proxy/" hreflang="vi" lang="vi">Tiếng Việt</a><a aria-current="page" href="/id/guides/chrome-local-proxy/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Buka menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/id/">ProxyFox</a><span>/</span><a href="/id/#guides">Panduan</a><span>/</span><span>Proksi lokal di Chrome</span></div>
+<div class="article-header">
+<p class="eyebrow">Chrome di komputer</p>
+<h1>Cara menyiapkan proksi lokal di Chrome pada 127.0.0.1</h1>
+<p>Mengapa ada yang menggunakan 127.0.0.1:8080 dan ada pula yang menggunakan 127.0.0.1:7890? Aplikasi yang berjalan di komputer Anda menentukan port dan protokolnya. Panduan ini menggunakan ProxyFox untuk menghubungkan Chrome di komputer ke aplikasi tersebut dan memeriksa rute permintaan.</p>
+<div class="article-meta"><span>2027-01-01</span><span>Panduan teknis · 4 menit baca</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Mulai dari aplikasi lokal</strong>
+<p>Jalankan aplikasi proksi Anda. Jika aplikasi menerima koneksi HTTP di <code>127.0.0.1:8080</code>, pilih HTTP di ProxyFox, lalu masukkan <code>127.0.0.1</code> sebagai host dan <code>8080</code> sebagai port. ProxyFox mengelola setelan proksi Chrome dan tidak menyediakan server proksi.</p></div>
+<h2 id="ports">Protokol apa yang sesuai untuk port 8080, 1080, atau 7890?</h2>
+<p>Contoh berikut mengasumsikan aplikasi berjalan di komputer yang sama dengan Chrome dan menerima koneksi di alamat loopback IPv4. Periksa port dan protokol yang aktif di aplikasi Anda. Nomor port saja tidak cukup untuk menentukan protokol yang harus dipilih.</p>
+<table class="comparison-table"><thead>
+<tr><th scope="col">Koneksi yang diterima aplikasi</th><th scope="col">Protokol</th><th scope="col">Host</th><th scope="col">Port</th></tr></thead><tbody>
+<tr><td>HTTP 127.0.0.1:8080</td><td>HTTP</td><td>127.0.0.1</td><td>8080</td></tr>
+<tr><td>SOCKS5 127.0.0.1:1080</td><td>SOCKS5</td><td>127.0.0.1</td><td>1080</td></tr>
+<tr><td>HTTP atau campuran 127.0.0.1:7890</td><td>HTTP</td><td>127.0.0.1</td><td>7890</td></tr>
+</tbody></table>
+<p>Protokol menentukan cara Chrome terhubung ke aplikasi lokal. Proksi HTTP yang mendukung terowongan CONNECT bisa meneruskan lalu lintas ke situs HTTPS. Pilih HTTPS hanya jika aplikasi Anda secara eksplisit menyediakan port proksi HTTPS.</p>
+<h2 id="mihomo">Cara memeriksa port 7890 di Clash atau Mihomo</h2>
+<p>Periksa konfigurasi aktif di klien Clash Anda. Misalnya, <a href="https://wiki.metacubex.one/en/config/inbound/port/">referensi port resmi Mihomo</a> mencantumkan <code>port</code> untuk HTTP, <code>socks-port</code> untuk SOCKS, dan <code>mixed-port</code> untuk HTTP sekaligus SOCKS5.</p>
+<p>Jika setelannya <code>mixed-port: 7890</code>, Anda bisa menggunakan contoh HTTP di atas. Jika setelannya <code>socks-port: 7890</code>, pilih SOCKS5. Jangan masukkan port dasbor atau API aplikasi ke profil proksi.</p>
+<h2 id="setup">Menambahkan dan mengaktifkan profil di ProxyFox</h2>
+<p class="locale-note">Nama tombol dalam bahasa Indonesia di bawah ini mengacu pada kandidat rilis v1.4.5. Versi v1.4.3 di Chrome Web Store belum memiliki antarmuka bahasa Indonesia.</p>
+<ol>
+<li>Buka ProxyFox dan pilih “Kelola proksi”. Di v1.4.3 dari Chrome Web Store, klik “Tambah proksi” untuk memasukkan setelan secara manual.</li>
+<li>Beri nama yang mudah dikenali, misalnya “HTTP Lokal 8080”. Pilih protokol, lalu masukkan host dan port secara terpisah. Jangan sertakan <code>http://</code> atau jalur URL di kolom host.</li>
+<li>Masukkan kredensial hanya jika proksi HTTP atau HTTPS lokal memerlukannya. Chrome tidak mendukung autentikasi proksi SOCKS4 atau SOCKS5. Lihat <a href="/id/guides/socks5-proxy-chrome/">penyiapan dan batasan SOCKS5 di Chrome</a>.</li>
+<li>Klik “Simpan” untuk menyimpan profil agar bisa diuji. Jika sudah siap, pilih profil di menu pop-up ekstensi. Kembali ke mode sebelumnya sebelum menutup aplikasi lokal.</li></ol>
+<div class="callout"><strong>Contoh di kandidat rilis v1.4.5.</strong> Ketiga contoh di atas bisa diedit dan hanya muncul saat pemasangan pertama jika belum ada profil khusus. Contoh tetap nonaktif sampai Anda memilihnya. Pembaruan tidak menambahkan contoh, dan contoh yang dihapus tidak muncul lagi.</div>
+<h2 id="verify">Cara memastikan permintaan sampai ke proksi</h2>
+<p>Jika Anda memasukkan <code>127.0.0.1</code> sebagai host proksi, Chrome akan mencari proksi di alamat itu. Jika Anda membuka <code>http://127.0.0.1:8080/</code> di tab, komputer lokal menjadi tujuan permintaan. <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Aturan proksi Chromium</a> biasanya mengarahkan permintaan ke alamat loopback secara langsung. Membuka alamat itu tidak membuktikan bahwa proksi meneruskan permintaan.</p>
+<ol>
+<li>Pilih URL HTTPS eksternal tepercaya yang merespons tanpa pengalihan. Pastikan URL tidak cocok dengan aturan dalam <a href="/id/guides/proxy-bypass-list/">daftar pengecualian proksi</a> global maupun profil.</li>
+<li>Klik “Uji koneksi”. Pengujian mengubah setelan proksi Chrome untuk sementara sehingga bisa memengaruhi tab lain. Setelah uji selesai, pastikan setelan sebelumnya sudah kembali.</li>
+<li>Cari host tujuan dan waktu pengujian di log koneksi aplikasi Anda. Permintaan yang cocok membuktikan bahwa lalu lintas sampai ke port lokal aplikasi. Aturan di aplikasi menentukan rute berikutnya.</li></ol>
+<p>Keberhasilan mengakses tujuan saja tidak membuktikan rute yang dipakai Chrome. Versi toko v1.4.3 bisa melaporkan uji berhasil meski koneksinya langsung. Kandidat rilis v1.4.5 melewati tujuan yang terdeteksi sebagai pengecualian tanpa mengirim permintaan. Uji ini tidak mengikuti pengalihan.</p>
+<h2 id="errors">Yang perlu diperiksa jika koneksi gagal</h2>
+<ul>
+<li><strong><code>ERR_PROXY_CONNECTION_FAILED</code>.</strong> Pastikan aplikasi berjalan, menerima koneksi di <code>127.0.0.1</code>, dan masih menggunakan port yang sama setelah dimulai ulang.</li>
+<li><strong>HTTP 407 atau permintaan login berulang.</strong> Periksa apakah proksi lokal memerlukan kredensial. Ikuti <a href="/id/guides/chrome-proxy-authentication-407/">panduan autentikasi proksi dan error 407</a>.</li>
+<li><strong>Beberapa situs tidak pernah muncul di log.</strong> Periksa daftar pengecualian Chrome terlebih dahulu, lalu aturan perutean aplikasi. Jika Chrome terus menimpa setelan Anda, periksa apakah ada ekstensi proksi lain atau tanyakan kepada administrator perangkat. Lihat <a href="/id/guides/chrome-proxy-not-working/">cara mengatasi masalah setelan proksi Chrome</a>.</li></ul>
+<a class="all-guides" href="/id/#guides">← Lihat semua panduan</a>
+</article>
+<aside class="article-aside">
+<h2>Di halaman ini</h2>
+<ol>
+<li><a href="#ports">Protokol dan port</a></li>
+<li><a href="#mihomo">Clash dan Mihomo</a></li>
+<li><a href="#setup">Siapkan profil</a></li>
+<li><a href="#verify">Verifikasi koneksi</a></li>
+<li><a href="#errors">Masalah umum</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=chrome-local-proxy-id">Pasang ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/id/product-facts/">Fakta produk</a> · <a href="/id/privacy.html">Privasi</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

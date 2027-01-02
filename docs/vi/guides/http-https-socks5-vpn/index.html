@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>So sánh proxy HTTP, HTTPS, SOCKS5 và VPN</title><meta content="So sánh HTTP, HTTPS, SOCKS4, SOCKS5, proxy hệ thống và VPN theo phạm vi, xác thực, DNS, mã hóa và cách dùng trên Chrome." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/http-https-socks5-vpn/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/http-https-socks5-vpn/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/http-https-socks5-vpn/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/http-https-socks5-vpn/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/http-https-socks5-vpn/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/http-https-socks5-vpn/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="So sánh proxy HTTP, HTTPS, SOCKS5 và VPN" property="og:title"/>
+  <meta content="So sánh HTTP, HTTPS, SOCKS4, SOCKS5, proxy hệ thống và VPN theo phạm vi, xác thực, DNS, mã hóa và cách dùng trên Chrome." property="og:description"/>
+  <meta content="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="vi_VN" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="So sánh proxy HTTP, HTTPS, SOCKS5 và VPN" name="twitter:title"/>
+  <meta content="So sánh HTTP, HTTPS, SOCKS4, SOCKS5, proxy hệ thống và VPN theo phạm vi, xác thực, DNS, mã hóa và cách dùng trên Chrome." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/vi/guides/http-https-socks5-vpn/#page",
+      "url": "https://proxyfox.io/vi/guides/http-https-socks5-vpn/",
+      "name": "So sánh proxy HTTP, HTTPS, SOCKS5 và VPN",
+      "headline": "So sánh proxy HTTP, HTTPS, SOCKS5 và VPN",
+      "description": "So sánh HTTP, HTTPS, SOCKS4, SOCKS5, proxy hệ thống và VPN theo phạm vi, xác thực, DNS, mã hóa và cách dùng trên Chrome.",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/vi/guides/http-https-socks5-vpn/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/vi/guides/http-https-socks5-vpn/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/vi/guides/http-https-socks5-vpn/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hướng dẫn",
+          "item": "https://proxyfox.io/vi/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "So sánh proxy HTTP, HTTPS, SOCKS5 và VPN",
+          "item": "https://proxyfox.io/vi/guides/http-https-socks5-vpn/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/vi/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Điều hướng chính" class="site-nav" data-open="false"><a href="/vi/#features">Tính năng</a><a aria-current="page" href="/vi/#guides">Hướng dẫn</a><a href="/vi/product-facts/">Thông tin sản phẩm</a><a href="/vi/compare/switchyomega-alternative/">So sánh</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Ngôn ngữ · Tiếng Việt" class="language-link">VI</summary>
+<div class="languages"><a href="/guides/http-https-socks5-vpn/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/http-https-socks5-vpn/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/http-https-socks5-vpn/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/http-https-socks5-vpn/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/http-https-socks5-vpn/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/http-https-socks5-vpn/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/http-https-socks5-vpn/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/http-https-socks5-vpn/" hreflang="ru" lang="ru">Русский</a><a aria-current="page" href="/vi/guides/http-https-socks5-vpn/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/http-https-socks5-vpn/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Mở trình đơn" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/vi/">ProxyFox</a><span>/</span><a href="/vi/#guides">Hướng dẫn</a><span>/</span><span>Giao thức proxy và VPN</span></div>
+<div class="article-header">
+<p class="eyebrow">Chọn cách kết nối phù hợp</p>
+<h1>So sánh proxy HTTP, HTTPS, SOCKS5 và VPN</h1>
+<p>Mỗi phương án có thể thay đổi đường đi của một phần lưu lượng, nhưng hoạt động ở các tầng khác nhau với phạm vi và đặc tính bảo mật riêng. Dùng “proxy HTTPS” không có nghĩa là mọi chặng kết nối đều tự động được mã hóa.</p>
+<div class="article-meta"><span>Đăng ngày 3 tháng 10 năm 2026</span><span>Hướng dẫn cơ bản · 7 phút</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Chọn nhanh</strong>
+<p>Để chuyển lưu lượng web của Chrome qua máy chủ đã biết, hãy chọn đúng HTTP hoặc HTTPS như nhà cung cấp chỉ định. Chọn SOCKS5 nếu bạn cần chuyển tiếp nhiều loại lưu lượng hơn và nhà cung cấp có hỗ trợ. Với lưu lượng của cả thiết bị hoặc ngoài trình duyệt, hãy dùng VPN cấp hệ thống đã được phê duyệt. Tiện ích proxy trình duyệt không bao phủ phạm vi này.</p></div>
+<h2 id="table">Những khác biệt chính</h2>
+<table class="comparison-table"><thead>
+<tr><th>Phương án</th><th>Phạm vi</th><th>Cách dùng phổ biến</th><th>Giới hạn cần lưu ý</th></tr></thead><tbody>
+<tr><td>Proxy HTTP</td><td>Yêu cầu HTTP/HTTPS của Chrome</td><td>Kiểm thử web, kiểm tra vị trí, gỡ lỗi</td><td>Việc mã hóa kết nối đến proxy tùy thuộc vào loại kết nối</td></tr>
+<tr><td>Proxy HTTPS</td><td>Yêu cầu web của Chrome</td><td>Mục đích tương tự, có TLS trên chặng đến máy chủ proxy</td><td>Không thay thế HTTPS ở trang đích</td></tr>
+<tr><td>SOCKS4</td><td>Chuyển tiếp lưu lượng TCP nói chung</td><td>Tương thích với máy chủ SOCKS đời cũ</td><td>Chrome không hỗ trợ xác thực SOCKS4</td></tr>
+<tr><td>SOCKS5</td><td>Chuyển tiếp nhiều loại lưu lượng qua proxy</td><td>Phát triển, kiểm thử, kết nối qua SOCKS của nhà cung cấp</td><td>Chrome không hỗ trợ xác thực SOCKS5. Bản thân SOCKS5 không cung cấp mã hóa đầu cuối</td></tr>
+<tr><td>Proxy hệ thống</td><td>Do hệ điều hành quyết định</td><td>Thiết bị do tổ chức quản lý hoặc mạng doanh nghiệp</td><td>ProxyFox không chọn máy chủ</td></tr>
+<tr><td>VPN</td><td>Thường là toàn bộ thiết bị hoặc một số ứng dụng được chọn</td><td>Đường hầm mạng cấp hệ thống</td><td>Hoạt động độc lập với cài đặt proxy của Chrome và có mô hình tin cậy khác</td></tr></tbody></table>
+<h2 id="https">Những vấn đề proxy HTTPS không giải quyết được</h2>
+<p>Proxy HTTPS cho biết cách trình duyệt kết nối đến proxy. HTTPS ở trang đích bảo vệ dữ liệu ứng dụng trên đường đến trang web. Proxy, cổng mạng doanh nghiệp hoặc chứng chỉ cục bộ bị cấu hình sai vẫn có thể gây cảnh báo TLS. Dù đã chọn cấu hình HTTPS, bạn vẫn cần xử lý lỗi chứng chỉ.</p>
+<h2 id="dns">DNS và IP đầu ra</h2>
+<p>Việc proxy có phân giải tên máy chủ hay không phụ thuộc vào giao thức, cách Chrome hoạt động và cách triển khai proxy. IP đầu ra thay đổi chưa đủ để chứng minh mọi truy vấn DNS đều đi qua proxy. Khi đánh giá nguy cơ rò rỉ, kiểm tra tuân thủ hoặc nghiên cứu vấn đề nhạy cảm, hãy dùng các phép kiểm tra mạng có thể kiểm chứng và làm theo hướng dẫn của quản trị viên về kiến trúc mạng.</p>
+<h2 id="fit">Vai trò của ProxyFox</h2>
+<p>ProxyFox dùng API <code>proxy</code> của Chrome để áp dụng cài đặt Kết nối trực tiếp, Proxy hệ thống, HTTP, HTTPS, SOCKS4 hoặc SOCKS5. Tiện ích không tự tạo tuyến proxy, không thiết lập VPN cấp hệ điều hành và không cam kết ẩn danh. ProxyFox giúp bạn chủ động chọn cấu hình, xác thực, kiểm tra, đổi proxy và thử khôi phục cài đặt khi cần.</p>
+<div class="callout"><strong>Dùng đúng giao thức ghi trong tài liệu của nhà cung cấp.</strong>Cùng một máy chủ có thể hỗ trợ các giao thức khác nhau trên từng cổng. Đừng thử số cổng ngẫu nhiên để tìm giao thức.</div>
+<h2 id="decision">Gợi ý theo tình huống</h2>
+<div class="decision-grid">
+<section class="decision-card">
+<h3>Phát triển và kiểm thử</h3>
+<p>Dùng máy chủ HTTP/HTTPS hoặc SOCKS5 được nhóm phê duyệt, đặt tên rõ ràng cho môi trường và dùng Kết nối trực tiếp làm mốc so sánh.</p>
+</section>
+<section class="decision-card">
+<h3>Mạng doanh nghiệp</h3>
+<p>Chọn Proxy hệ thống nếu chính sách thiết bị cần kiểm soát việc định tuyến. Xem <code>chrome://policy</code> khi cài đặt do tổ chức quản lý ghi đè cài đặt của tiện ích.</p>
+</section>
+<section class="decision-card">
+<h3>Proxy yêu cầu xác thực</h3>
+<p>Xác nhận nhà cung cấp dùng tên người dùng và mật khẩu hay danh sách IP được phép, sau đó xem <a href="/vi/guides/chrome-proxy-authentication-407/">hướng dẫn xử lý lỗi 407</a>.</p>
+</section>
+<section class="decision-card">
+<h3>Bảo vệ toàn bộ thiết bị</h3>
+<p>Tiện ích trình duyệt không phải là VPN. Hãy dùng sản phẩm cấp hệ thống được tổ chức phê duyệt và có thể kiểm tra độc lập.</p>
+</section></div><a class="all-guides" href="/vi/#guides">← Xem tất cả hướng dẫn</a>
+</article>
+<aside class="article-aside">
+<h2>Trong trang này</h2>
+<ol>
+<li><a href="#table">Điểm khác biệt</a></li>
+<li><a href="#https">Giới hạn của HTTPS</a></li>
+<li><a href="#dns">DNS và IP đầu ra</a></li>
+<li><a href="#fit">Vai trò của ProxyFox</a></li>
+<li><a href="#decision">Gợi ý</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=http-https-socks5-vpn-vi">Cài đặt ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/vi/product-facts/">Thông tin sản phẩm</a> · <a href="/vi/privacy.html">Quyền riêng tư</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

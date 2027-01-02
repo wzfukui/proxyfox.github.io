@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Qué elegir entre un proxy HTTP, HTTPS o SOCKS5 y una VPN</title><meta content="Compara HTTP, HTTPS, SOCKS4, SOCKS5, el proxy del sistema y la VPN según su alcance, autenticación, DNS, cifrado y usos en Chrome." name="description"/><link href="/css/styles.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/es/guides/http-https-socks5-vpn/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/http-https-socks5-vpn/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/http-https-socks5-vpn/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/http-https-socks5-vpn/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/http-https-socks5-vpn/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/http-https-socks5-vpn/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/http-https-socks5-vpn/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/http-https-socks5-vpn/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/http-https-socks5-vpn/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/http-https-socks5-vpn/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/http-https-socks5-vpn/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Qué elegir entre un proxy HTTP, HTTPS o SOCKS5 y una VPN" property="og:title"/>
+  <meta content="Compara HTTP, HTTPS, SOCKS4, SOCKS5, el proxy del sistema y la VPN según su alcance, autenticación, DNS, cifrado y usos en Chrome." property="og:description"/>
+  <meta content="https://proxyfox.io/es/guides/http-https-socks5-vpn/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="es_ES" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Qué elegir entre un proxy HTTP, HTTPS o SOCKS5 y una VPN" name="twitter:title"/>
+  <meta content="Compara HTTP, HTTPS, SOCKS4, SOCKS5, el proxy del sistema y la VPN según su alcance, autenticación, DNS, cifrado y usos en Chrome." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/es/guides/http-https-socks5-vpn/#page",
+      "url": "https://proxyfox.io/es/guides/http-https-socks5-vpn/",
+      "name": "Qué elegir entre un proxy HTTP, HTTPS o SOCKS5 y una VPN",
+      "headline": "Qué elegir entre un proxy HTTP, HTTPS o SOCKS5 y una VPN",
+      "description": "Compara HTTP, HTTPS, SOCKS4, SOCKS5, el proxy del sistema y la VPN según su alcance, autenticación, DNS, cifrado y usos en Chrome.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/es/guides/http-https-socks5-vpn/#breadcrumb"
+      },
+      "datePublished": "2026-10-03",
+      "mainEntityOfPage": "https://proxyfox.io/es/guides/http-https-socks5-vpn/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/es/guides/http-https-socks5-vpn/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guías",
+          "item": "https://proxyfox.io/es/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Qué elegir entre un proxy HTTP, HTTPS o SOCKS5 y una VPN",
+          "item": "https://proxyfox.io/es/guides/http-https-socks5-vpn/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/es/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navegación principal" class="site-nav" data-open="false"><a href="/es/#features">Funciones</a><a aria-current="page" href="/es/#guides">Guías</a><a href="/es/product-facts/">Ficha técnica</a><a href="/es/compare/switchyomega-alternative/">Comparar</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Idioma · Español" class="language-link">ES</summary>
+<div class="languages"><a href="/guides/http-https-socks5-vpn/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/http-https-socks5-vpn/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/http-https-socks5-vpn/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/http-https-socks5-vpn/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/http-https-socks5-vpn/" hreflang="ko" lang="ko">한국어</a><a aria-current="page" href="/es/guides/http-https-socks5-vpn/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/http-https-socks5-vpn/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/http-https-socks5-vpn/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/http-https-socks5-vpn/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/http-https-socks5-vpn/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/http-https-socks5-vpn/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/http-https-socks5-vpn/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Abrir menú" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/es/">ProxyFox</a><span>/</span><a href="/es/#guides">Guías</a><span>/</span><span>Protocolos de proxy y VPN</span></div>
+<div class="article-header">
+<p class="eyebrow">Elige la ruta adecuada</p>
+<h1>Qué elegir entre un proxy HTTP, HTTPS o SOCKS5 y una VPN</h1>
+<p>Cada opción puede cambiar la ruta de parte del tráfico, pero operan en distintas capas y ofrecen diferentes niveles de cobertura y protección. Un «proxy HTTPS» no cifra automáticamente todos los tramos de la conexión.</p>
+<div class="article-meta"><span>Publicado el 3 de octubre de 2026</span><span>Guía básica · 7 min</span></div></div></div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Cómo elegir rápidamente</strong>
+<p>Para enviar el tráfico web de Chrome a través de un servidor conocido, elige el protocolo exacto que indique el proveedor, HTTP o HTTPS. Elige SOCKS5 si necesitas un transporte más versátil y tu proveedor lo admite. Para cubrir todo el dispositivo o el tráfico de otras aplicaciones, utiliza una VPN autorizada a nivel del sistema. Una extensión de proxy solo actúa en el navegador.</p></div>
+<h2 id="table">Diferencias clave</h2>
+<table class="comparison-table"><thead>
+<tr><th>Método</th><th>Alcance</th><th>Uso habitual</th><th>Límite importante</th></tr></thead><tbody>
+<tr><td>Proxy HTTP</td><td>Solicitudes HTTP y HTTPS de Chrome</td><td>Pruebas web, comprobaciones de ubicación y depuración</td><td>El cifrado hasta el proxy depende del tipo de conexión</td></tr>
+<tr><td>Proxy HTTPS</td><td>Solicitudes web de Chrome</td><td>Usos similares, con TLS hasta el servidor proxy</td><td>No sustituye a HTTPS en el sitio de destino</td></tr>
+<tr><td>SOCKS4</td><td>Reenvío de tráfico TCP en general</td><td>Compatibilidad con servidores SOCKS antiguos</td><td>Chrome no admite la autenticación con SOCKS4</td></tr>
+<tr><td>SOCKS5</td><td>Transporte de tráfico más versátil</td><td>Desarrollo, pruebas y rutas SOCKS del proveedor</td><td>Chrome no admite la autenticación con SOCKS5. SOCKS5 por sí solo no ofrece cifrado de extremo a extremo</td></tr>
+<tr><td>Proxy del sistema</td><td>Lo determina el sistema operativo</td><td>Dispositivos administrados o redes de empresa</td><td>ProxyFox no elige el servidor</td></tr>
+<tr><td>VPN</td><td>Por lo general, un dispositivo o determinadas aplicaciones</td><td>Túnel de red a nivel del sistema</td><td>Se configura fuera de los ajustes de proxy de Chrome y usa otro modelo de confianza</td></tr></tbody></table>
+<h2 id="https">Límites de un proxy HTTPS</h2>
+<p>«Proxy HTTPS» indica cómo se conecta el navegador al proxy. El uso de HTTPS en el destino protege los datos de la aplicación en su camino al sitio web. Un proxy, una pasarela de empresa o una mala configuración local de los certificados pueden provocar avisos TLS. Aunque el perfil seleccionado indique HTTPS, no ignores los errores de certificado.</p>
+<h2 id="dns">DNS e IP de salida</h2>
+<p>Que el proxy resuelva un nombre de host depende del protocolo, de cómo se comporte Chrome y de la implementación del proxy. Un cambio de IP de salida no demuestra que todas las consultas DNS hayan pasado por el proxy. Para evaluar posibles fugas, comprobar el cumplimiento normativo o realizar investigaciones sensibles, usa pruebas de red auditables y sigue las recomendaciones de arquitectura de tu administrador.</p>
+<h2 id="fit">Qué función cumple ProxyFox</h2>
+<p>ProxyFox usa la API <code>proxy</code> de Chrome para aplicar los ajustes de Conexión directa, Proxy del sistema, HTTP, HTTPS, SOCKS4 o SOCKS5. No crea rutas de proxy, no establece una VPN para el sistema operativo ni garantiza el anonimato. Su función es facilitar la selección de perfiles, la autenticación, las pruebas, el cambio de proxy y la reversión de cambios de forma previsible.</p>
+<div class="callout"><strong>Usa el protocolo que indique expresamente la documentación del proveedor.</strong>Un mismo servidor puede ofrecer protocolos distintos en diferentes puertos. No intentes identificarlos probando números de puerto al azar.</div>
+<h2 id="decision">Recomendaciones según el uso</h2>
+<div class="decision-grid">
+<section class="decision-card">
+<h3>Desarrollo y pruebas de calidad</h3>
+<p>Usa un servidor HTTP, HTTPS o SOCKS5 aprobado por tu equipo, identifica claramente el entorno en el nombre del perfil y usa Conexión directa como referencia.</p>
+</section>
+<section class="decision-card">
+<h3>Red empresarial</h3>
+<p>Elige Proxy del sistema cuando la política del dispositivo deba determinar las rutas. Revisa <code>chrome://policy</code> si un ajuste administrado se impone a la extensión.</p>
+</section>
+<section class="decision-card">
+<h3>Proxy con autenticación</h3>
+<p>Confirma si el proveedor exige usuario y contraseña o una lista de IP autorizadas. Después consulta la <a href="/es/guides/chrome-proxy-authentication-407/">guía del error 407</a>.</p>
+</section>
+<section class="decision-card">
+<h3>Protección de todo el dispositivo</h3>
+<p>Una extensión del navegador no es una VPN. Usa una solución para todo el sistema que tu organización haya aprobado y que se pueda auditar.</p>
+</section></div><a class="all-guides" href="/es/#guides">← Ver todas las guías</a>
+</article>
+<aside class="article-aside">
+<h2>En esta página</h2>
+<ol>
+<li><a href="#table">Diferencias</a></li>
+<li><a href="#https">Límites de HTTPS</a></li>
+<li><a href="#dns">DNS e IP de salida</a></li>
+<li><a href="#fit">Función de ProxyFox</a></li>
+<li><a href="#decision">Recomendaciones</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=http-https-socks5-vpn-es">Instalar ProxyFox</a></aside></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/es/product-facts/">Ficha técnica</a> · <a href="/es/privacy.html">Privacidad</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

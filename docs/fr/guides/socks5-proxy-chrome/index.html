@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Proxy SOCKS5 dans Chrome et limites de l’authentification | ProxyFox</title>
+<meta content="Configurez SOCKS5 dans Chrome avec un hôte et un port, vérifiez un proxy local sur 127.0.0.1 et découvrez pourquoi Chrome ne peut pas utiliser d’identifiants SOCKS5." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon"/>
+  <link href="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" rel="canonical"/>
+  <link href="https://proxyfox.io/guides/socks5-proxy-chrome/" hreflang="zh-CN" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="en" rel="alternate"/>
+  <link href="https://proxyfox.io/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" rel="alternate"/>
+  <link href="https://proxyfox.io/ja/guides/socks5-proxy-chrome/" hreflang="ja" rel="alternate"/>
+  <link href="https://proxyfox.io/ko/guides/socks5-proxy-chrome/" hreflang="ko" rel="alternate"/>
+  <link href="https://proxyfox.io/es/guides/socks5-proxy-chrome/" hreflang="es" rel="alternate"/>
+  <link href="https://proxyfox.io/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" rel="alternate"/>
+  <link href="https://proxyfox.io/de/guides/socks5-proxy-chrome/" hreflang="de" rel="alternate"/>
+  <link href="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" hreflang="fr" rel="alternate"/>
+  <link href="https://proxyfox.io/ru/guides/socks5-proxy-chrome/" hreflang="ru" rel="alternate"/>
+  <link href="https://proxyfox.io/vi/guides/socks5-proxy-chrome/" hreflang="vi" rel="alternate"/>
+  <link href="https://proxyfox.io/id/guides/socks5-proxy-chrome/" hreflang="id" rel="alternate"/>
+  <link href="https://proxyfox.io/en/guides/socks5-proxy-chrome/" hreflang="x-default" rel="alternate"/>
+  <meta content="article" property="og:type"/>
+  <meta content="ProxyFox" property="og:site_name"/>
+  <meta content="Proxy SOCKS5 dans Chrome et limites de l’authentification | ProxyFox" property="og:title"/>
+  <meta content="Configurez SOCKS5 dans Chrome avec un hôte et un port, vérifiez un proxy local sur 127.0.0.1 et découvrez pourquoi Chrome ne peut pas utiliser d’identifiants SOCKS5." property="og:description"/>
+  <meta content="https://proxyfox.io/fr/guides/socks5-proxy-chrome/" property="og:url"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" property="og:image"/>
+  <meta content="fr_FR" property="og:locale"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Proxy SOCKS5 dans Chrome et limites de l’authentification | ProxyFox" name="twitter:title"/>
+  <meta content="Configurez SOCKS5 dans Chrome avec un hôte et un port, vérifiez un proxy local sur 127.0.0.1 et découvrez pourquoi Chrome ne peut pas utiliser d’identifiants SOCKS5." name="twitter:description"/>
+  <meta content="https://proxyfox.io/images/proxyfox-social-card.png" name="twitter:image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://proxyfox.io/fr/guides/socks5-proxy-chrome/#page",
+      "url": "https://proxyfox.io/fr/guides/socks5-proxy-chrome/",
+      "name": "Proxy SOCKS5 dans Chrome et limites de l’authentification | ProxyFox",
+      "headline": "Configurer un proxy SOCKS5 dans Chrome et comprendre les limites de l’authentification",
+      "description": "Configurez SOCKS5 dans Chrome avec un hôte et un port, vérifiez un proxy local sur 127.0.0.1 et découvrez pourquoi Chrome ne peut pas utiliser d’identifiants SOCKS5.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://proxyfox.io/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://proxyfox.io/fr/guides/socks5-proxy-chrome/#breadcrumb"
+      },
+      "datePublished": "2026-08-30",
+      "mainEntityOfPage": "https://proxyfox.io/fr/guides/socks5-proxy-chrome/",
+      "author": {
+        "@id": "https://proxyfox.io/#organization"
+      },
+      "image": "https://proxyfox.io/images/proxyfox-social-card.png",
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://proxyfox.io/#site",
+      "url": "https://proxyfox.io/",
+      "name": "ProxyFox",
+      "inLanguage": [
+        "zh-CN",
+        "en",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ru",
+        "vi",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://proxyfox.io/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://proxyfox.io/#organization",
+      "name": "ProxyFox",
+      "url": "https://proxyfox.io/",
+      "logo": "https://proxyfox.io/images/proxyfox-logo-128.png",
+      "sameAs": [
+        "https://github.com/wzfukui/ProxyFox"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://proxyfox.io/fr/guides/socks5-proxy-chrome/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProxyFox",
+          "item": "https://proxyfox.io/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://proxyfox.io/fr/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Configurer un proxy SOCKS5 dans Chrome et comprendre les limites de l’authentification",
+          "item": "https://proxyfox.io/fr/guides/socks5-proxy-chrome/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/fr/"><img alt="" height="38" src="/images/proxyfox-logo-128.png" width="38"/><span>ProxyFox</span></a>
+<nav aria-label="Navigation principale" class="site-nav" data-open="false"><a href="/fr/#features">Fonctionnalités</a><a aria-current="page" href="/fr/#guides">Guides</a><a href="/fr/product-facts/">Fiche technique</a><a href="/fr/compare/switchyomega-alternative/">Comparer</a></nav>
+<div class="nav-utility"><a class="github-link" href="https://github.com/wzfukui/ProxyFox">GitHub</a>
+<details class="language-picker"><summary aria-label="Langue · Français" class="language-link">FR</summary>
+<div class="languages"><a href="/guides/socks5-proxy-chrome/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/en/guides/socks5-proxy-chrome/" hreflang="en" lang="en">English</a><a href="/zh-tw/guides/socks5-proxy-chrome/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/guides/socks5-proxy-chrome/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/socks5-proxy-chrome/" hreflang="ko" lang="ko">한국어</a><a href="/es/guides/socks5-proxy-chrome/" hreflang="es" lang="es">Español</a><a href="/pt-br/guides/socks5-proxy-chrome/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/socks5-proxy-chrome/" hreflang="de" lang="de">Deutsch</a><a aria-current="page" href="/fr/guides/socks5-proxy-chrome/" hreflang="fr" lang="fr">Français</a><a href="/ru/guides/socks5-proxy-chrome/" hreflang="ru" lang="ru">Русский</a><a href="/vi/guides/socks5-proxy-chrome/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/id/guides/socks5-proxy-chrome/" hreflang="id" lang="id">Bahasa Indonesia</a></div></details><button aria-expanded="false" aria-label="Ouvrir le menu" class="menu-button" type="button">☰</button></div></div></header>
+<main id="main">
+<section class="article-hero">
+<div class="container">
+<div class="breadcrumbs"><a href="/fr/">ProxyFox</a><span>/</span><a href="/fr/#guides">Guides</a><span>/</span><span>SOCKS5</span></div>
+<div class="article-header">
+<p class="eyebrow">SOCKS5 / Chrome</p>
+<h1>Configurer un proxy SOCKS5 dans Chrome et comprendre les limites de l’authentification</h1>
+<p>Chrome peut utiliser un proxy SOCKS5, mais ne peut pas s’y authentifier avec un nom d’utilisateur et un mot de passe. Avant toute saisie, vérifiez les exigences du serveur auquel Chrome va se connecter.</p>
+<div class="article-meta"><span>ProxyFox</span><span>Mis à jour le 2027-01-02</span><span>Guide technique · 4 min</span></div>
+</div>
+</div>
+</section>
+<div class="container article-layout">
+<article class="article-body">
+<div class="answer-block"><strong>Votre proxy exige-t-il un mot de passe ?</strong>
+<p>Si une application de confiance sur votre ordinateur propose un port SOCKS5 local sans authentification, utilisez l’hôte et le port qu’elle indique. Vous devrez peut-être vous identifier dans l’application elle-même. Si le serveur SOCKS5 exige que Chrome envoie des identifiants, la connexion échouera même avec le bon mot de passe.</p></div>
+<h2 id="prepare">Vérifier le proxy avant de commencer</h2>
+<p>ProxyFox permet à Chrome d’alterner entre les proxys dont vous disposez déjà. Il n’exécute aucun serveur SOCKS5. Vérifiez le protocole, l’hôte et le port dans votre application ou auprès de votre administrateur réseau. L’adresse <code>127.0.0.1</code> désigne cet ordinateur. Elle ne fonctionne que si une application locale y écoute les connexions.</p>
+<p>Par exemple, si l’application affiche <code>SOCKS5 127.0.0.1:1080</code>, saisissez ces valeurs séparément. Si elle affiche un autre port, utilisez le numéro indiqué. Consultez le <a href="/fr/guides/chrome-local-proxy/">guide du proxy local</a> pour les autres ports courants.</p>
+<table class="comparison-table">
+<thead>
+<tr><th scope="col">Champ dans ProxyFox</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><th scope="row">Protocole</th><td>SOCKS5</td></tr>
+<tr><th scope="row">Adresse du serveur proxy</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Port</th><td><code>1080</code></td></tr>
+<tr><th scope="row">Nom d’utilisateur et mot de passe</th><td>Laissez les deux champs vides.</td></tr>
+</tbody>
+</table>
+<h2 id="configure">Configurer le profil dans Chrome</h2>
+<p class="locale-note">Les libellés des boutons en français correspondent à la version candidate v1.4.5. La version v1.4.3 du Chrome Web Store ne propose pas encore d’interface en français.</p>
+<ol>
+<li>Ouvrez ProxyFox, sélectionnez <strong>Gérer les proxys</strong>, puis <strong>Ajouter un proxy</strong>. Donnez au profil un nom facile à reconnaître.</li>
+<li>Choisissez <strong>SOCKS5</strong>. Saisissez uniquement le nom d’hôte ou l’adresse IP, sans <code>socks5://</code> ni numéro de port. Saisissez le port dans le champ prévu à cet effet.</li>
+<li>Vérifiez les exceptions du profil. Si la case <strong>Ajouter les exceptions globales aux règles ci-dessous</strong> est cochée, Chrome se connecte aussi directement aux hôtes correspondant à cette liste.</li>
+<li>Testez le profil comme indiqué ci-dessous. Choisissez <strong>Enregistrer</strong> pour le conserver ou <strong>Enregistrer et activer</strong> pour l’utiliser immédiatement dans Chrome.</li>
+</ol>
+<div class="callout"><strong>Quelle version utilisez-vous ?</strong>La v1.4.3 du Chrome Web Store affiche les champs d’identification même pour SOCKS. Laissez-les vides. La version candidate v1.4.5 désactive ces champs pour SOCKS4 et SOCKS5. Parmi les exemples proposés à la première installation figure un profil SOCKS5 local sur le port 1080. Il reste inactif tant que vous ne le sélectionnez pas.</div>
+<h2 id="auth">Pourquoi les identifiants SOCKS5 ne fonctionnent-ils pas ?</h2>
+<p>SOCKS5 permet l’authentification, mais la mise en œuvre de SOCKS dans Chrome ne la prend pas en charge. Cette limite concerne aussi SOCKS4. La <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">documentation de Chromium sur les proxys</a> décrit les méthodes prises en charge pour chaque protocole.</p>
+<p>Si un mot de passe est obligatoire, demandez au fournisseur ou à l’administrateur s’il propose un proxy HTTP ou HTTPS avec authentification. Utilisez le protocole et le port exacts qu’il indique. Changer de protocole dans le menu déroulant ne transforme pas un serveur SOCKS5 en proxy HTTP.</p>
+<h2 id="verify">Ce que le test permet de vérifier</h2>
+<p>Dans <strong>Options du test</strong>, choisissez une URL HTTPS de confiance qui renvoie directement un code de succès, par exemple 200 ou 204. Évitez les pages de connexion, les redirections et les adresses figurant dans vos exceptions. Sélectionnez <strong>Tester</strong> à un moment où une brève modification des paramètres de proxy de votre profil Chrome ne perturbera pas les autres onglets.</p>
+<p>Dans la v1.4.3, une requête réussie peut avoir atteint la cible en connexion directe. La version candidate v1.4.5 n’envoie aucune requête si elle détecte une connexion directe et ne suit pas les redirections. Le test d’un profil affiche trois résultats distincts.</p>
+<ul>
+<li><strong>Paramètres appliqués</strong> indique que Chrome a accepté les paramètres temporaires.</li>
+<li><strong>Cible accessible</strong> indique que l’URL de test a renvoyé un code HTTP de réussite. Cela ne suffit pas à vérifier l’IP de sortie.</li>
+<li><strong>Paramètres rétablis</strong> indique que la modification temporaire a été annulée. Si la restauration échoue ou si un autre outil modifie les paramètres, vérifiez le profil actif avant de continuer.</li>
+</ul>
+<h2 id="troubleshoot">Quel symptôme observez-vous ?</h2>
+<h3>Le navigateur affiche HTTP 407</h3>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/407">HTTP 407</a> correspond à une demande d’authentification d’un proxy HTTP. SOCKS5 négocie l’authentification séparément. Vérifiez quel proxy est actif et si un proxy HTTP intervient, puis consultez le <a href="/fr/guides/chrome-proxy-authentication-407/">guide de dépannage de l’erreur 407</a>.</p>
+<h3>Aucun site ne se charge ou un seul emprunte un autre trajet</h3>
+<p>Si toutes les requêtes échouent, vérifiez que l’application locale fonctionne, que le port choisi accepte SOCKS5 et que le serveur accepte les connexions sans authentification SOCKS. Si le problème concerne un seul site, comparez son nom d’hôte aux <a href="/fr/guides/proxy-bypass-list/">exceptions globales et à celles du profil</a>. Si les paramètres changent sans cesse, consultez le <a href="/fr/guides/chrome-proxy-not-working/">guide de dépannage du proxy dans Chrome</a>.</p>
+<h2 id="faq">Questions fréquentes</h2>
+<h3 id="dns">Qui résout le nom d’hôte de destination ?</h3>
+<p>Pour les requêtes que Chrome envoie via SOCKS5, le proxy résout le nom d’hôte de destination. On ne peut rien en déduire pour les requêtes directes ou les autres applications de l’ordinateur.</p>
+<h3>Chrome continue-t-il à utiliser SOCKS5 après un test ?</h3>
+<p>Le test tente de rétablir le réglage précédent. Pour continuer à utiliser le profil, activez-le, puis vérifiez le proxy actuel dans le menu de l’extension. Quand vous avez terminé, sélectionnez de nouveau votre profil précédent.</p>
+<a class="all-guides" href="/fr/#guides">← Voir tous les guides</a>
+</article>
+<aside class="article-aside">
+<h2>Sur cette page</h2>
+<ol>
+<li><a href="#prepare">Hôte et port</a></li>
+<li><a href="#configure">Ajouter un profil</a></li>
+<li><a href="#auth">Limites de l’authentification</a></li>
+<li><a href="#verify">Résultats du test</a></li>
+<li><a href="#troubleshoot">Dépannage</a></li>
+<li><a href="#faq">FAQ</a></li></ol><a class="button button-dark" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=socks5-proxy-chrome-fr">Installer ProxyFox</a></aside>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom"><span>© 2027 ProxyFox</span><span><a href="/fr/privacy.html">Confidentialité</a> · <a href="https://github.com/wzfukui/ProxyFox">Code source</a></span></div></div></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>
