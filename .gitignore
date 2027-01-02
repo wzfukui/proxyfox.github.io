@@ -1,0 +1,13 @@
+# Keep local credentials and Search Console exports out of Git.
+*.json
+*.json.*
+*.pem
+*.p12
+*.pfx
+*.key
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+*.csv
