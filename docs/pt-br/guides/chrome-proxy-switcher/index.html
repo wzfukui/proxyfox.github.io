@@ -47,7 +47,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -134,7 +134,6 @@
 <h3>Perfil personalizado</h3>
 <p>O ProxyFox configura o Chrome com o protocolo, o servidor, a porta e as credenciais opcionais que você informar. A mudança vale apenas para esse ambiente do Chrome e não altera a rede de todo o sistema operacional.</p>
 <h2 id="create">Crie seu primeiro perfil</h2>
-<p class="locale-note">Os nomes dos botões em português usados a seguir correspondem à versão candidata v1.4.5. A v1.4.3 disponível na Chrome Web Store ainda não tem interface em português.</p>
 <p>Usa um cliente neste computador? Antes de testar, <a href="/pt-br/guides/chrome-local-proxy/">confira se o perfil do Chrome corresponde ao serviço local em 127.0.0.1</a>. Só o número da porta 7890 não indica qual protocolo selecionar.</p>
 <ol>
 <li>Abra as configurações do ProxyFox e escolha Adicionar proxy.</li>
@@ -145,7 +144,7 @@
 <li>Execute o teste de conexão e escolha “Salvar e ativar” para ativar o perfil.</li></ol>
 <div class="callout"><strong>Não cole a URL completa no campo do servidor.</strong>Informe apenas o nome do servidor ou o IP. O protocolo e a porta têm campos próprios.</div>
 <h2 id="verify">Verifique o resultado</h2>
-<p>Confira o perfil ativo no painel da extensão e acesse um endereço de teste de confiança. O teste antes de salvar aplica temporariamente as configurações propostas e tenta restaurar as anteriores. Na versão candidata v1.4.5, se a extensão detectar que o destino usa conexão direta, ela pula o teste sem enviar nenhuma solicitação e não consegue verificar o proxy. Os testes não seguem redirecionamentos. Conseguir acessar o destino, por si só, não confirma o IP de saída.</p>
+<p>Confira o perfil ativo no painel da extensão e acesse um endereço de teste de confiança. O teste antes de salvar aplica temporariamente as configurações propostas e tenta restaurar as anteriores. Na versão 1.4.5, se a extensão detectar que o destino usa conexão direta, ela pula o teste sem enviar nenhuma solicitação e não consegue verificar o proxy. Os testes não seguem redirecionamentos. Conseguir acessar o destino, por si só, não confirma o IP de saída.</p>
 <h2 id="auth">Proxies com autenticação</h2>
 <p>As credenciais ficam em <code>chrome.storage.local</code> no perfil atual do Chrome. O ProxyFox só as envia quando o servidor e a porta da solicitação de autenticação coincidem exatamente com os do proxy. O armazenamento local não é um cofre criptografado. Evite usar credenciais sensíveis em uma conta compartilhada do sistema operacional.</p>
 <h2 id="trouble">Ordem de diagnóstico</h2>

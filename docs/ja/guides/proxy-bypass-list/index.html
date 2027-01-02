@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">ProxyFox ガイド</p>
 <h1>Chrome のプロキシ除外リストでローカルネットワーク・ドメイン・CIDR を指定する</h1>
 <p>IP アドレスなら直接開ける社内サイトが、ホスト名だとプロキシ経由になりませんか？ アドレスバーのホストを確認しましょう。Chrome はホスト名を IP アドレスに解決する前にプロキシを選びます。</p>
-<div class="article-meta"><span>ProxyFox</span><span>公開日 <time datetime="2026-08-30">2026-08-30</time></span><span>更新日 <time datetime="2027-01-02">2027-01-02</time></span></div>
+<div class="article-meta"><span>ProxyFox</span><span>公開日 <time datetime="2026-08-30">2026-08-30</time></span><span>更新日 <time datetime="2027-01-03">2027-01-03</time></span></div>
 </div></div>
 </section>
 <div class="container article-layout">
@@ -178,9 +178,9 @@ wiki.example.com
 <li><strong>宛先を 2 つ選びます。</strong>承認されたテスト環境で、直接接続する社内サイトと、プロキシを経由する別のサイトを選びます。後者がどちらのリストにも該当しないことを確認します。ログの閲覧許可があるサービスを使ってください。</li>
 <li><strong>ログを比較します。</strong>プロファイルを有効にして両方のページを開き、各サーバーが新しいリクエストを受信したことを確認します。プロキシのログには 2 番目の宛先が記録されるはずです。直接接続のサイトでは、宛先サーバーにだけ該当する記録が残るはずです。ページが開いたことやログに記録がないことだけでは経路を判断できません。</li>
 <li><strong>リダイレクトを確認します。</strong>社内サイトから別のログイン用ホストに転送される場合、Chrome はそのホストを個別に判定します。専用ルールを追加する前に、ログイン時の通信も直接接続にすべきか確認してください。</li></ol>
-<div class="callout"><strong>ストア版 v1.4.3 とリリース候補版 v1.4.5</strong>
-<p>ストア版では、直接接続でも接続テストに成功することがあります。v1.4.5 リリース候補版では「テスト設定」でテスト先を一時的に <code>http://localhost/</code> にしてみてください。Chrome の既定のルールでは、ProxyFox はプロキシ設定を変更せず、リクエストも送信せずにテストを省略するはずです。この場合、プロキシは検証できません。確認後は元のテスト URL に戻してください。</p>
-<p>候補版では、直接接続ルールの対象外の宛先をテストする際にプロファイルを一時的に適用します。リダイレクトは追跡しません。設定の適用、接続先への到達、元の設定への復元の結果を個別に表示します。どの結果からも、使用した出口 IP は特定できません。</p></div>
+<div class="callout"><strong>localhost で直接接続ルールを確認する</strong>
+<p>v1.4.5では「テスト設定」でテスト先を一時的に <code>http://localhost/</code> にしてみてください。Chrome の既定のルールでは、ProxyFox はプロキシ設定を変更せず、リクエストも送信せずにテストを省略するはずです。この場合、プロキシは検証できません。確認後は元のテスト URL に戻してください。</p>
+<p>ProxyFox では、直接接続ルールの対象外の宛先をテストする際にプロファイルを一時的に適用します。リダイレクトは追跡しません。設定の適用、接続先への到達、元の設定への復元の結果を個別に表示します。どの結果からも、使用した出口 IP は特定できません。</p></div>
 <h2 id="next">関連するトラブルシューティング</h2>
 <p><a href="/ja/guides/chrome-local-proxy/">ローカルプロキシのアドレス、プロトコル、ポート</a>を確認するか、「<a href="/ja/guides/socks5-proxy-chrome/">Chrome の SOCKS5 設定と認証の制限</a>」をご覧ください。2 番目のサイトにも接続できない場合は「<a href="/ja/guides/chrome-proxy-not-working/">Chrome のプロキシ接続のトラブルシューティング</a>」、HTTP 407 の場合は「<a href="/ja/guides/chrome-proxy-authentication-407/">プロキシ認証</a>」をご確認ください。</p>
 <a class="all-guides" href="/ja/#guides">← すべてのガイドを見る</a>

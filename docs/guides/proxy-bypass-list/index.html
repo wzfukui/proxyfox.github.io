@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">ProxyFox 技术指南</p>
 <h1>Chrome 代理白名单怎么设置？内网直连、域名和 CIDR 规则</h1>
 <p>同一台内网服务器，用 IP 能打开，换成域名却走了代理？先看地址栏里的主机名。Chrome 决定是否绕过代理时，还没有用 DNS 把域名解析成 IP。</p>
-<div class="article-meta"><span>ProxyFox</span><span>发布于 <time datetime="2026-08-30">2026-08-30</time></span><span>更新于 <time datetime="2027-01-02">2027-01-02</time></span></div>
+<div class="article-meta"><span>ProxyFox</span><span>发布于 <time datetime="2026-08-30">2026-08-30</time></span><span>更新于 <time datetime="2027-01-03">2027-01-03</time></span></div>
 </div></div>
 </section>
 <div class="container article-layout">
@@ -178,9 +178,9 @@ wiki.example.com
 <li><strong>选两个地址。</strong>找一个应该直连的内网站点，再找一个应该走代理的站点。确认后者不在两份白名单里。只测试你获准访问并能查看日志的服务。</li>
 <li><strong>对照日志。</strong>启用目标配置，分别打开两页并确认服务端收到新请求。对照站点应出现在代理记录中，直连站点应只在目标服务端留下对应记录。仅凭页面打开或某条日志缺失，无法确认实际路径。</li>
 <li><strong>查看实际跳转。</strong>如果文档站打开后跳到另一台登录服务器，Chrome 会对新主机重新匹配。请先确认登录服务是否也应直连，再决定是否另加精确规则。</li></ol>
-<div class="callout"><strong>商店版 v1.4.3 与候选版 v1.4.5</strong>
-<p>商店版的连接测试即使成功，请求也可能走了直连。使用 v1.4.5 候选版时，可以在“测试设置”里临时把目标改为 <code>http://localhost/</code>。默认规则下应提示跳过，不切换代理、不发测试请求，也无法验证代理。试完请恢复原测试地址。</p>
-<p>如果没有命中直连规则，候选版会临时应用待测配置，测试时不会跟随重定向。请分别看设置有没有生效、目标能不能访问、原设置有没有恢复。这三项结果都无法单独证明请求从哪个 IP 发出。</p></div>
+<div class="callout"><strong>用 localhost 验证直连规则</strong>
+<p>使用 v1.4.5 时，可以在“测试设置”里临时把目标改为 <code>http://localhost/</code>。默认规则下应提示跳过，不切换代理、不发测试请求，也无法验证代理。试完请恢复原测试地址。</p>
+<p>如果没有命中直连规则，ProxyFox 会临时应用待测配置，测试时不会跟随重定向。请分别看设置有没有生效、目标能不能访问、原设置有没有恢复。这三项结果都无法单独证明请求从哪个 IP 发出。</p></div>
 <h2 id="next">相关排查</h2>
 <p>先核对<a href="/guides/chrome-local-proxy/">本地代理的地址、协议和端口</a>。使用 SOCKS 时，可查看 <a href="/guides/socks5-proxy-chrome/">Chrome SOCKS5 设置与认证限制</a>。如果对照站点也无法访问，继续<a href="/guides/chrome-proxy-not-working/">排查 Chrome 代理未生效</a>。看到 407 时，请检查<a href="/guides/chrome-proxy-authentication-407/">代理认证</a>。</p>
 <a class="all-guides" href="/#guides">← 查看全部指南</a>

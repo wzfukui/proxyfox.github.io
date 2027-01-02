@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -145,18 +145,18 @@
 <p>如果看到 <code>mixed-port: 7890</code>，可以沿用表中的 HTTP 範例。如果看到 <code>socks-port: 7890</code>，就把代理類型改為 SOCKS5。不要填用戶端管理面板或 API 的連接埠。</p>
 <h2 id="setup">在 ProxyFox 中新增並啟用設定</h2>
 <ol>
-<li>開啟 ProxyFox，選擇「管理代理設定」。商店版 v1.4.3 需要點選「新增代理」手動填寫。</li>
+<li>開啟 ProxyFox，選擇「管理代理設定」。編輯現有範例，或點選「新增代理」手動填寫。</li>
 <li>輸入容易辨認的名稱，例如「本機 HTTP 8080」。依表格選擇代理類型，分開填寫主機與連接埠。主機欄位請勿加上 <code>http://</code> 或路徑。</li>
 <li>只有本機 HTTP/HTTPS 代理要求驗證時，才需要填入使用者名稱和密碼。Chrome 不支援 SOCKS4 或 SOCKS5 代理驗證。詳見 <a href="/zh-tw/guides/socks5-proxy-chrome/">Chrome 的 SOCKS5 設定與限制</a>。</li>
 <li>點選「儲存」後可以先測試。準備好讓 Chrome 使用這組設定時，再從擴充功能的彈出視窗選取。用完後，請先切回原本的模式，再關閉本機軟體。</li></ol>
-<div class="callout"><strong>v1.4.5 候選版內建了三個範例</strong> 只有首次安裝且尚無自訂代理時，才會出現上述三個可編輯的範例。這些範例不會自動啟用，升級時不會新增，刪除後也不會重新建立。</div>
+<div class="callout"><strong>首次安裝時的三個範例</strong> 只有首次安裝且尚無自訂代理時，才會出現上述三個可編輯的範例。這些範例不會自動啟用，升級時不會新增，刪除後也不會重新建立。</div>
 <h2 id="verify">怎麼確認要求經過了本機代理？</h2>
 <p>在代理主機欄位填入 <code>127.0.0.1</code>，是要讓 Chrome 連到本機代理。在網址列輸入 <code>http://127.0.0.1:8080/</code>，則是把本機當成要瀏覽的目標。依照 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 的代理規則</a>，瀏覽器通常會直接連線至回送位址，所以無法用這個網址確認代理是否轉送了要求。</p>
 <ol>
 <li>選一個你信任、不必重新導向就能回應的外部 HTTPS 網址。確認它不符合全局白名單或目前代理專用白名單中的<a href="/zh-tw/guides/proxy-bypass-list/">直連規則</a>。</li>
 <li>點選「測試連線」。測試會短暫調整 Chrome 的代理設定，其他分頁也可能受影響。測試結束後請確認原設定已還原。</li>
 <li>在本機軟體的連線記錄中核對測試時間和目標主機。若有相符的記錄，就表示本機代理已收到要求。接下來如何轉送，取決於用戶端本身的規則。</li></ol>
-<p>即使能連線至目標，也無法據此確認要求是否經過代理。商店版 v1.4.3 在直連時也可能顯示成功。v1.4.5 候選版若辨識出直連目標，就會略過測試，不送出要求。測試也不會跟隨重新導向。</p>
+<p>能連上目標網站，不代表要求經過代理。ProxyFox 偵測到目標符合直連規則時，會略過測試，不送出要求。測試時不會跟隨重新導向。</p>
 <h2 id="errors">連線失敗時先查什麼</h2>
 <ul>
 <li><strong>出現 <code>ERR_PROXY_CONNECTION_FAILED</code>。</strong>請確認用戶端仍在執行、監聽位址包含 <code>127.0.0.1</code>，且重新啟動後連接埠沒有改變。</li>

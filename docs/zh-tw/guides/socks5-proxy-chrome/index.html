@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Chrome 怎麼設定 SOCKS5 代理？為什麼填了使用者名稱和密碼也沒用？</h1>
 <p>Chrome 支援 SOCKS5 代理，但不支援 SOCKS5 的使用者名稱和密碼驗證。設定前，請先確認 Chrome 要連線的連接埠是否要求登入。</p>
-<div class="article-meta"><span>ProxyFox</span><span>更新於 2027-01-02</span><span>技術指南 · 約 4 分鐘</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>更新於 2027-01-03</span><span>技術指南 · 約 4 分鐘</span></div>
 </div>
 </div>
 </section>
@@ -161,13 +161,13 @@
 <li>檢查目前代理的直連規則。若已勾選<strong>使用全局白名單</strong>，符合全局規則的要求也會直連。</li>
 <li>依照下方說明測試連線。點選<strong>儲存</strong>可留待日後使用，點選<strong>儲存並使用</strong>則會立即切換。</li>
 </ol>
-<div class="callout"><strong>請先核對版本</strong>在 Chrome 商店版 v1.4.3 選擇 SOCKS 後，仍會看到認證欄位，請保持空白。v1.4.5 候選版已停用 SOCKS4 和 SOCKS5 的認證欄位。首次安裝候選版時會提供本機 SOCKS5 1080 範例，不會自動啟用。</div>
+<div class="callout"><strong>SOCKS 代理的帳號和密碼請留空</strong>Chrome 不支援 SOCKS4 和 SOCKS5 代理驗證，因此選用這兩種通訊協定時，ProxyFox 會停用驗證欄位。首次安裝時提供的本機 SOCKS5 範例使用 1080 連接埠，預設未啟用。</div>
 <h2 id="auth">為什麼 SOCKS5 使用者名稱和密碼不生效？</h2>
 <p>SOCKS5 通訊協定本身允許驗證，但 Chrome 不支援 SOCKS5 或 SOCKS4 代理驗證。各通訊協定的支援範圍可參閱 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 官方代理文件</a>。</p>
 <p>如果代理伺服器要求密碼，請向服務供應商或管理員確認是否提供支援驗證的 HTTP 或 HTTPS 代理，再依實際的通訊協定和連接埠設定。只更改下拉式選單中的通訊協定，無法讓 SOCKS5 專用連接埠接受 HTTP 代理要求。</p>
 <h2 id="verify">如何判斷連線測試結果？</h2>
 <p>開啟<strong>測試設定</strong>，選擇你信任、能直接回傳 200 或 204 等成功狀態碼的 HTTPS 網址。請避開登入頁面、會重新導向的連結和符合直連規則的網址。點選<strong>測試連線</strong>會暫時變更目前 Chrome 個人資料的代理設定，可能影響其他分頁。請避開正在進行重要操作的時段。</p>
-<p>在 v1.4.3 中，即使測試成功，也可能是直連。v1.4.5 候選版若發現目標符合直連規則，就會略過測試，不送出要求，因此無法驗證代理。測試不會跟隨重新導向。執行測試後，請分別查看三項結果。</p>
+<p>v1.4.5 若發現目標符合直連規則，就會略過測試，不送出要求，因此無法驗證代理。測試不會跟隨重新導向。執行測試後，請分別查看三項結果。</p>
 <ul>
 <li><strong>已套用設定</strong>表示 Chrome 已接受暫時的代理設定。</li>
 <li><strong>可連線至目標</strong>表示測試網址傳回成功的 HTTP 回應。單憑這項結果無法確認出口 IP。</li>

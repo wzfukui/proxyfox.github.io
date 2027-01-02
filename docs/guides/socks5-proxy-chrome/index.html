@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Chrome 怎么设置 SOCKS5 代理？为什么填了用户名和密码也没用？</h1>
 <p>Chrome 支持 SOCKS5 代理，但不支持 SOCKS5 用户名和密码认证。配置前，先确认 Chrome 要连接的那个端口是否要求登录。</p>
-<div class="article-meta"><span>ProxyFox</span><span>更新于 2027-01-02</span><span>技术指南 · 约 4 分钟</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>更新于 2027-01-03</span><span>技术指南 · 约 4 分钟</span></div>
 </div>
 </div>
 </section>
@@ -161,13 +161,13 @@
 <li>检查当前配置中不使用代理的规则。若勾选了<strong>使用全局白名单</strong>，命中全局规则的请求也会直连。</li>
 <li>按下文的方法测试。点击<strong>保存</strong>可留待以后使用，点击<strong>保存并使用</strong>则立即切换。</li>
 </ol>
-<div class="callout"><strong>请先核对版本</strong>Chrome 商店版 v1.4.3 选择 SOCKS 后仍显示认证输入框，请留空。候选版 v1.4.5 为 SOCKS4 和 SOCKS5 禁用了认证字段。候选版首次安装时提供本地 SOCKS5 1080 示例，不会自动启用。</div>
+<div class="callout"><strong>SOCKS 代理无需填写账号和密码</strong>Chrome 不支持 SOCKS4 和 SOCKS5 代理认证，选择这两种协议时，ProxyFox 会禁用认证字段。首次安装提供的本地 SOCKS5 示例使用 1080 端口，默认未启用。</div>
 <h2 id="auth">为什么 SOCKS5 用户名和密码不生效？</h2>
 <p>SOCKS5 协议本身允许认证，但 Chrome 没有实现 SOCKS5 代理认证，也不支持 SOCKS4 代理认证。可查阅 <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium 官方代理文档</a>中各协议的支持范围。</p>
 <p>如果代理服务器要求密码，请向服务商或管理员确认有没有支持认证的 HTTP 或 HTTPS 代理，再按实际协议和端口配置。只改下拉框里的协议，无法让 SOCKS5 专用端口接受 HTTP 代理请求。</p>
 <h2 id="verify">如何判断连接测试结果？</h2>
 <p>打开<strong>测试设置</strong>，选择你信任、可直接返回 200 或 204 等成功状态的 HTTPS 地址。避开登录页、跳转链接和已加入直连规则的地址。点击<strong>测试连接</strong>会短暂改变当前 Chrome 配置文件的代理设置，可能影响其他标签页，请避开重要操作。</p>
-<p>在 v1.4.3 中，即使测试请求成功，也可能是直连。候选版 v1.4.5 检测到目标命中直连规则时会跳过测试，不发送请求，也无法验证代理。测试时不跟随重定向。实际执行测试时，请分开看三项结果。</p>
+<p>v1.4.5 检测到目标命中直连规则时会跳过测试，不发送请求，也无法验证代理。测试时不跟随重定向。实际执行测试时，请分开看三项结果。</p>
 <ul>
 <li><strong>配置已应用</strong>表示 Chrome 已接受临时代理设置。</li>
 <li><strong>目标可达</strong>表示测试地址返回了成功的 HTTP 响应。仅凭此项无法确认出口 IP。</li>

@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -144,20 +144,19 @@
 <p>Confira a configuração ativa no cliente Clash. Por exemplo, a <a href="https://wiki.metacubex.one/en/config/inbound/port/">documentação oficial de portas do Mihomo</a> indica <code>port</code> para HTTP, <code>socks-port</code> para SOCKS e <code>mixed-port</code> para HTTP e SOCKS5 na mesma porta.</p>
 <p>Com <code>mixed-port: 7890</code>, o exemplo HTTP acima funciona. Com <code>socks-port: 7890</code>, selecione SOCKS5. Não use as portas do painel ou da API do aplicativo no perfil de proxy.</p>
 <h2 id="setup">Adicione e ative um perfil no ProxyFox</h2>
-<p class="locale-note">Os nomes dos botões em português usados a seguir correspondem à versão candidata v1.4.5. A v1.4.3 disponível na Chrome Web Store ainda não tem interface em português.</p>
 <ol>
-<li>Abra o ProxyFox e escolha “Gerenciar proxies”. Na versão v1.4.3 da Chrome Web Store, clique em “Adicionar proxy” para informar as configurações manualmente.</li>
+<li>Abra o ProxyFox e escolha “Gerenciar proxies”. Edite um exemplo ou clique em “Adicionar proxy” para inserir os dados manualmente.</li>
 <li>Dê ao perfil um nome fácil de reconhecer, como “Local HTTP 8080”. Escolha o protocolo e preencha o servidor e a porta em campos separados. Não inclua <code>http://</code> nem caminhos no campo do servidor.</li>
 <li>Informe as credenciais apenas se o serviço HTTP ou HTTPS local exigir autenticação. O Chrome não aceita autenticação em proxies SOCKS4 ou SOCKS5. Consulte <a href="/pt-br/guides/socks5-proxy-chrome/">Configuração e limitações do SOCKS5 no Chrome</a>.</li>
 <li>Clique em “Salvar” para guardar o perfil e testá-lo. Quando estiver pronto para usá-lo, selecione o perfil no painel da extensão. Volte ao modo anterior antes de fechar o aplicativo local.</li></ol>
-<div class="callout"><strong>Exemplos da versão candidata v1.4.5.</strong> Os três exemplos editáveis acima só aparecem em uma instalação nova sem perfis personalizados. Eles ficam inativos até você selecionar um deles. As atualizações não adicionam os exemplos e os que você excluir não voltam.</div>
+<div class="callout"><strong>Três exemplos na primeira instalação</strong> Os três exemplos editáveis acima só aparecem em uma instalação nova sem perfis personalizados. Eles ficam inativos até você selecionar um deles. As atualizações não adicionam os exemplos e os que você excluir não voltam.</div>
 <h2 id="verify">Como verificar se uma solicitação chegou ao proxy</h2>
 <p>Ao usar <code>127.0.0.1</code> como servidor proxy, você informa ao Chrome onde encontrar o proxy. Já ao abrir <code>http://127.0.0.1:8080/</code> em uma guia, você usa o próprio computador como destino. As <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">regras de proxy do Chromium</a> normalmente usam conexão direta para destinos de loopback. Acessar esse endereço não confirma o encaminhamento pelo proxy.</p>
 <ol>
 <li>Escolha uma URL HTTPS externa de confiança que responda sem redirecionamentos. Confira se ela está fora da <a href="/pt-br/guides/proxy-bypass-list/">lista de exceções do proxy</a> tanto nas configurações globais quanto no perfil.</li>
 <li>Clique em “Testar conexão”. O teste altera por alguns instantes as configurações de proxy do Chrome, o que pode afetar outras guias. Ao terminar, confira se as configurações anteriores foram restauradas.</li>
 <li>Procure o servidor de destino e o horário do teste no registro de conexões do aplicativo. Uma solicitação correspondente confirma que o tráfego chegou ao serviço local. As regras do aplicativo determinam a próxima etapa do percurso.</li></ol>
-<p>Só o acesso ao destino não comprova qual rota o Chrome usou. A v1.4.3 da loja pode indicar sucesso em uma conexão direta. A versão candidata v1.4.5 pula os destinos identificados como exceções sem enviar solicitações. O teste não segue redirecionamentos.</p>
+<p>Acessar o destino não comprova qual rota o Chrome usou. Ao identificar uma exceção, o ProxyFox pula o teste sem enviar nenhuma solicitação. O teste não segue redirecionamentos.</p>
 <h2 id="errors">O que verificar se a conexão falhar</h2>
 <ul>
 <li><strong><code>ERR_PROXY_CONNECTION_FAILED</code>.</strong> Confira se o aplicativo está em execução, aceita conexões em <code>127.0.0.1</code> e continua usando a mesma porta após reiniciar.</li>

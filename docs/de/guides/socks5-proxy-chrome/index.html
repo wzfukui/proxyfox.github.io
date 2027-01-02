@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>SOCKS5-Proxy in Chrome einrichten und Grenzen der Anmeldung verstehen</h1>
 <p>Chrome kann einen SOCKS5-Proxy verwenden, sich dort aber nicht mit Benutzername und Passwort anmelden. Prüfen Sie vor der Eingabe, welche Anforderungen der Server stellt, zu dem Chrome eine Verbindung aufbauen soll.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Aktualisiert am 2027-01-02</span><span>Technische Anleitung · 4 Min.</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Aktualisiert am 2027-01-03</span><span>Technische Anleitung · 4 Min.</span></div>
 </div>
 </div>
 </section>
@@ -155,20 +155,19 @@
 </tbody>
 </table>
 <h2 id="configure">Profil in Chrome einrichten</h2>
-<p class="locale-note">Die deutschen Schaltflächenbezeichnungen beziehen sich auf den Release Candidate v1.4.5. Die Version v1.4.3 im Chrome Web Store hat noch keine deutsche Oberfläche.</p>
 <ol>
 <li>Öffnen Sie ProxyFox und wählen Sie zuerst <strong>Proxys verwalten</strong>, dann <strong>Proxy hinzufügen</strong>. Geben Sie dem Profil einen eindeutigen Namen.</li>
 <li>Wählen Sie <strong>SOCKS5</strong>. Geben Sie nur den Hostnamen oder die IP-Adresse ein, ohne <code>socks5://</code> oder Port. Tragen Sie den Port in das eigene Feld ein.</li>
 <li>Prüfen Sie die Ausnahmeliste des Profils. Ist <strong>Globale Ausnahmen zusätzlich anwenden</strong> aktiviert, verbindet sich Chrome auch mit den passenden Hosts auf dieser Liste direkt.</li>
 <li>Testen Sie das Profil wie unten beschrieben. Wählen Sie <strong>Speichern</strong>, um es für später zu behalten, oder <strong>Speichern und aktivieren</strong>, um Chrome sofort umzustellen.</li>
 </ol>
-<div class="callout"><strong>Welche Version verwenden Sie?</strong>Die Version v1.4.3 aus dem Chrome Web Store zeigt auch für SOCKS Anmeldefelder an. Lassen Sie sie leer. Der Release Candidate v1.4.5 deaktiviert diese Felder für SOCKS4 und SOCKS5. Bei der Erstinstallation gehört ein lokales SOCKS5-Profil mit Port 1080 zu den Beispielen. Es bleibt inaktiv, bis Sie es auswählen.</div>
+<div class="callout"><strong>Anmeldedaten für SOCKS leer lassen</strong>Chrome unterstützt keine Authentifizierung für SOCKS4- oder SOCKS5-Proxys. Deshalb deaktiviert ProxyFox die Eingabefelder für beide Protokolle. Das lokale SOCKS5-Beispiel auf Port 1080 ist bei der Erstinstallation deaktiviert.</div>
 <h2 id="auth">Warum die SOCKS5-Anmeldung mit Benutzername und Passwort scheitert</h2>
 <p>SOCKS5 erlaubt eine Anmeldung, die SOCKS-Implementierung von Chrome unterstützt sie jedoch nicht. Diese Einschränkung gilt auch für SOCKS4. Die <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Proxydokumentation von Chromium</a> beschreibt die unterstützten Methoden für jedes Protokoll.</p>
 <p>Ist ein Passwort erforderlich, fragen Sie Ihren Anbieter oder Ihre IT-Administration nach einem HTTP- oder HTTPS-Proxy mit Anmeldung. Verwenden Sie genau das angegebene Protokoll und den zugehörigen Port. Allein durch die Auswahl eines anderen Protokolls im Menü wird ein SOCKS5-Server nicht zum HTTP-Proxy.</p>
 <h2 id="verify">Was sagt der Test aus?</h2>
 <p>Wählen Sie unter <strong>Testoptionen</strong> eine vertrauenswürdige HTTPS-Adresse, die direkt einen Erfolgscode wie 200 oder 204 zurückgibt. Vermeiden Sie Anmeldeseiten, Weiterleitungen und Adressen auf Ihren Ausnahmelisten. Wählen Sie <strong>Verbindung testen</strong>, wenn eine kurze Änderung der Proxyeinstellungen Ihres Chrome-Profils andere Tabs nicht stört.</p>
-<p>In v1.4.3 kann eine erfolgreiche Anfrage auch direkt ans Ziel gegangen sein. Der Release Candidate v1.4.5 überspringt die Anfrage bei einer erkannten Direktverbindung und folgt keinen Weiterleitungen. Beim Profiltest meldet er drei Ergebnisse getrennt.</p>
+<p>ProxyFox v1.4.5 überspringt die Anfrage bei einer erkannten Direktverbindung und folgt keinen Weiterleitungen. Beim Profiltest meldet er drei Ergebnisse getrennt.</p>
 <ul>
 <li><strong>Einstellungen angewendet</strong> bedeutet, dass Chrome die vorübergehenden Einstellungen übernommen hat.</li>
 <li><strong>Ziel erreichbar</strong> bedeutet, dass die Test-URL eine erfolgreiche HTTP-Antwort geliefert hat. Das allein bestätigt die Ausgangs-IP nicht.</li>

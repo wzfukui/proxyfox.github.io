@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">ProxyFox guide</p>
 <h1>Chrome proxy bypass list for local networks, domains and CIDR</h1>
 <p>Can you open an intranet site by IP address while its hostname still goes through the proxy? Check the host in the address bar. Chrome chooses a proxy before resolving the hostname to an IP address.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Published <time datetime="2026-08-30">2026-08-30</time></span><span>Updated <time datetime="2027-01-02">2027-01-02</time></span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Published <time datetime="2026-08-30">2026-08-30</time></span><span>Updated <time datetime="2027-01-03">2027-01-03</time></span></div>
 </div></div>
 </section>
 <div class="container article-layout">
@@ -178,9 +178,9 @@ wiki.example.com
 <li><strong>Choose two destinations.</strong> In an approved test environment, pick an intranet site that should go direct and a second site that should use the proxy. Check that the second site is outside both lists. Use services whose logs you have permission to inspect.</li>
 <li><strong>Compare the logs.</strong> Activate the profile and open both pages. Confirm that each server received a fresh request. The proxy should record the second destination. For the direct site, expect a matching record only on the destination server. A page loading or a missing log entry alone cannot establish the route.</li>
 <li><strong>Check redirects.</strong> If the intranet site redirects you to a separate sign-in host, Chrome evaluates that host separately. Confirm whether sign-in traffic should also go direct before adding a specific rule.</li></ol>
-<div class="callout"><strong>Store version v1.4.3 and release candidate v1.4.5</strong>
-<p>In the store version, a successful connection test can include a direct request. In the v1.4.5 release candidate, try temporarily setting the target to <code>http://localhost/</code> under “Test settings”. With Chrome’s default rules, ProxyFox should skip the test without changing proxy settings or sending a request. It cannot verify the proxy in this case. Restore your original test URL afterward.</p>
-<p>For targets outside the bypass rules, the candidate applies the profile temporarily and does not follow redirects. It reports settings applied, target reachable and settings restored separately. None of these results proves which exit IP was used.</p></div>
+<div class="callout"><strong>Check the bypass rules with localhost</strong>
+<p>In ProxyFox v1.4.5, try temporarily setting the target to <code>http://localhost/</code> under “Test settings”. With Chrome’s default rules, ProxyFox should skip the test without changing proxy settings or sending a request. It cannot verify the proxy in this case. Restore your original test URL afterward.</p>
+<p>For targets outside the bypass rules, ProxyFox applies the profile temporarily and does not follow redirects. It reports settings applied, target reachable and settings restored separately. None of these results proves which exit IP was used.</p></div>
 <h2 id="next">Related troubleshooting</h2>
 <p>Check your <a href="/en/guides/chrome-local-proxy/">local proxy address, protocol and port</a> or review <a href="/en/guides/socks5-proxy-chrome/">Chrome SOCKS5 setup and authentication limits</a>. If the second site also fails, <a href="/en/guides/chrome-proxy-not-working/">troubleshoot the Chrome proxy connection</a>. For HTTP 407, check <a href="/en/guides/chrome-proxy-authentication-407/">proxy authentication</a>.</p>
 <a class="all-guides" href="/en/#guides">← View all guides</a>

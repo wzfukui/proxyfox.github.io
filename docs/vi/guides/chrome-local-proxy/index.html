@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -144,20 +144,19 @@
 <p>Kiểm tra cấu hình đang dùng trong ứng dụng Clash. Chẳng hạn, <a href="https://wiki.metacubex.one/en/config/inbound/port/">tài liệu chính thức của Mihomo về cổng</a> ghi rõ <code>port</code> dành cho HTTP, <code>socks-port</code> dành cho SOCKS và <code>mixed-port</code> hỗ trợ cả HTTP lẫn SOCKS5.</p>
 <p>Nếu dùng <code>mixed-port: 7890</code>, bạn có thể làm theo ví dụ HTTP ở trên. Nếu dùng <code>socks-port: 7890</code>, hãy chọn SOCKS5. Đừng nhập cổng của bảng điều khiển hoặc API vào cấu hình proxy.</p>
 <h2 id="setup">Thêm và kích hoạt cấu hình trong ProxyFox</h2>
-<p class="locale-note">Tên các nút bằng tiếng Việt dưới đây là của bản ứng viên phát hành v1.4.5. Bản v1.4.3 trên Chrome Web Store chưa có giao diện tiếng Việt.</p>
 <ol>
-<li>Mở ProxyFox và chọn “Quản lý proxy” (Manage Proxy Settings). Với bản v1.4.3 trên Chrome Web Store, nhấp vào “Thêm proxy” (Add Proxy) để nhập cài đặt thủ công.</li>
+<li>Mở ProxyFox và chọn “Quản lý proxy”. Chỉnh sửa một cấu hình mẫu hoặc nhấp vào “Thêm proxy” để nhập thông số thủ công.</li>
 <li>Đặt tên dễ nhận biết như “HTTP cục bộ 8080”. Chọn giao thức rồi nhập địa chỉ máy chủ và cổng vào hai ô riêng. Không nhập <code>http://</code> hay đường dẫn vào ô địa chỉ.</li>
 <li>Chỉ nhập thông tin xác thực nếu ứng dụng cục bộ yêu cầu khi nhận kết nối HTTP hoặc HTTPS. Chrome không hỗ trợ xác thực proxy SOCKS4 hoặc SOCKS5. Xem <a href="/vi/guides/socks5-proxy-chrome/">cách thiết lập SOCKS5 và các giới hạn trên Chrome</a>.</li>
 <li>Nhấp vào “Lưu” để giữ cấu hình cho lần kiểm tra sau. Khi sẵn sàng, hãy chọn cấu hình đó trong cửa sổ bật lên của tiện ích. Chuyển về chế độ trước đó trước khi đóng ứng dụng trên máy.</li></ol>
-<div class="callout"><strong>Cấu hình mẫu trong bản v1.4.5 chờ duyệt.</strong> Ba cấu hình mẫu có thể chỉnh sửa ở trên chỉ xuất hiện khi bạn cài mới và chưa có cấu hình tùy chỉnh. Chúng chỉ hoạt động khi bạn chọn. Nâng cấp tiện ích sẽ không thêm mẫu và các mẫu đã xóa sẽ không xuất hiện lại.</div>
+<div class="callout"><strong>Ba cấu hình mẫu khi cài đặt lần đầu</strong> Ba cấu hình mẫu có thể chỉnh sửa ở trên chỉ xuất hiện khi bạn cài mới và chưa có cấu hình tùy chỉnh. Chúng chỉ hoạt động khi bạn chọn. Nâng cấp tiện ích sẽ không thêm mẫu và các mẫu đã xóa sẽ không xuất hiện lại.</div>
 <h2 id="verify">Cách kiểm tra yêu cầu đã đến proxy hay chưa</h2>
 <p>Khi bạn đặt địa chỉ máy chủ proxy là <code>127.0.0.1</code>, Chrome biết cần tìm proxy ở đâu. Khi bạn mở <code>http://127.0.0.1:8080/</code> trong một thẻ, chính máy tính của bạn lại là đích đến. Theo <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">quy tắc proxy của Chromium</a>, kết nối tới địa chỉ vòng lặp thường đi thẳng đến đích. Mở địa chỉ này không thể xác nhận proxy có chuyển tiếp yêu cầu hay không.</p>
 <ol>
 <li>Chọn URL HTTPS bên ngoài đáng tin cậy và phản hồi không qua chuyển hướng. Đảm bảo URL này không khớp với quy tắc nào trong <a href="/vi/guides/proxy-bypass-list/">danh sách ngoại lệ proxy</a> chung hay riêng của cấu hình.</li>
 <li>Nhấp vào “Kiểm tra”. Thao tác này tạm thay đổi cài đặt proxy của Chrome nên có thể ảnh hưởng đến các thẻ khác. Khi kiểm tra xong, hãy xác nhận cài đặt trước đó đã được khôi phục.</li>
 <li>Tìm tên máy chủ đích và thời điểm kiểm tra trong nhật ký kết nối của ứng dụng. Nếu có yêu cầu khớp, lưu lượng đã đến cổng nhận kết nối trên máy. Đường đi tiếp theo phụ thuộc vào quy tắc riêng của ứng dụng.</li></ol>
-<p>Kết nối được đến đích chưa đủ để xác định Chrome đã dùng tuyến nào. Bản v1.4.3 trên cửa hàng có thể báo thành công với kết nối trực tiếp. Bản v1.4.5 chờ duyệt bỏ qua các địa chỉ được nhận diện là ngoại lệ mà không gửi yêu cầu. Quá trình kiểm tra không đi theo chuyển hướng.</p>
+<p>Truy cập được địa chỉ đích chưa chứng minh rằng Chrome đã đi qua proxy. Nếu phát hiện đích thuộc diện kết nối trực tiếp, ProxyFox bỏ qua bước kiểm tra và không gửi yêu cầu. Quá trình kiểm tra không theo chuyển hướng.</p>
 <h2 id="errors">Cần kiểm tra gì khi kết nối thất bại?</h2>
 <ul>
 <li><strong><code>ERR_PROXY_CONNECTION_FAILED</code>.</strong> Kiểm tra xem ứng dụng có đang chạy, nhận kết nối tại <code>127.0.0.1</code> và vẫn dùng cổng cũ sau khi khởi động lại hay không.</li>

@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Penyiapan proksi SOCKS5 di Chrome dan batasan autentikasi</h1>
 <p>Chrome bisa menggunakan proksi SOCKS5, tetapi tidak bisa melakukan autentikasi dengan nama pengguna dan sandi pada proksi tersebut. Sebelum mengisi setelan, periksa persyaratan server yang akan dihubungi Chrome.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Diperbarui 2027-01-02</span><span>Panduan teknis · 4 menit</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Diperbarui 2027-01-03</span><span>Panduan teknis · 4 menit</span></div>
 </div>
 </div>
 </section>
@@ -155,20 +155,19 @@
 </tbody>
 </table>
 <h2 id="configure">Siapkan profil di Chrome</h2>
-<p class="locale-note">Nama tombol dalam bahasa Indonesia di bawah ini mengacu pada kandidat rilis v1.4.5. Versi v1.4.3 di Chrome Web Store belum memiliki antarmuka bahasa Indonesia.</p>
 <ol>
 <li>Buka ProxyFox, pilih <strong>Kelola proksi</strong>, lalu <strong>Tambah proksi</strong>. Beri nama profil yang mudah dikenali.</li>
 <li>Pilih <strong>SOCKS5</strong>. Masukkan host atau alamat IP saja, tanpa <code>socks5://</code> atau port. Masukkan port di kolom tersendiri.</li>
 <li>Tinjau daftar pengecualian profil. Jika opsi <strong>Gabungkan pengecualian global dengan aturan di bawah</strong> dicentang, Chrome juga terhubung langsung ke host yang cocok dengan daftar global.</li>
 <li>Uji profil seperti dijelaskan di bawah. Pilih <strong>Simpan</strong> untuk menggunakannya nanti atau <strong>Simpan dan aktifkan</strong> agar Chrome langsung beralih ke profil itu.</li>
 </ol>
-<div class="callout"><strong>Versi mana yang Anda gunakan?</strong>Di Chrome Web Store, v1.4.3 tetap menampilkan kolom kredensial untuk SOCKS. Kosongkan kolom tersebut. Kandidat rilis v1.4.5 menonaktifkan kolom itu untuk SOCKS4 dan SOCKS5. Contoh profil saat pemasangan pertama mencakup proksi SOCKS5 lokal di port 1080. Profil tersebut tetap nonaktif sampai dipilih.</div>
+<div class="callout"><strong>Kosongkan kolom kredensial SOCKS</strong>Chrome tidak mendukung autentikasi proksi SOCKS4 dan SOCKS5, sehingga ProxyFox menonaktifkan kolom kredensial untuk kedua protokol. Contoh profil SOCKS5 lokal di port 1080 tidak aktif saat pertama kali diinstal.</div>
 <h2 id="auth">Mengapa nama pengguna dan sandi SOCKS5 tidak berfungsi?</h2>
 <p>SOCKS5 memungkinkan autentikasi, tetapi implementasi SOCKS di Chrome tidak mendukungnya. Batasan ini juga berlaku untuk SOCKS4. <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Dokumentasi proksi Chromium</a> menjelaskan metode yang didukung untuk setiap protokol.</p>
 <p>Jika sandi wajib diisi, tanyakan kepada penyedia atau administrator apakah tersedia proksi HTTP atau HTTPS dengan autentikasi. Gunakan protokol dan port persis seperti yang ditentukan. Mengubah pilihan protokol di menu saja tidak akan mengubah server SOCKS5 menjadi proksi HTTP.</p>
 <h2 id="verify">Pahami apa yang dibuktikan oleh uji koneksi</h2>
 <p>Di <strong>Setelan uji koneksi</strong>, pilih alamat HTTPS tepercaya yang langsung merespons dengan status berhasil, misalnya 200 atau 204. Hindari halaman login, pengalihan, dan alamat dalam daftar pengecualian. Pilih <strong>Uji koneksi</strong> saat perubahan sementara pada setelan proksi profil Chrome Anda tidak akan mengganggu tab lain.</p>
-<p>Di v1.4.3, permintaan yang berhasil mungkin dikirim langsung ke tujuan. Kandidat rilis v1.4.5 tidak mengirim permintaan jika mendeteksi rute langsung dan tidak mengikuti pengalihan. Saat menguji profil, versi ini melaporkan tiga hasil terpisah.</p>
+<p>ProxyFox v1.4.5 tidak mengirim permintaan jika mendeteksi rute langsung dan tidak mengikuti pengalihan. Saat menguji profil, versi ini melaporkan tiga hasil terpisah.</p>
 <ul>
 <li><strong>Setelan diterapkan</strong> berarti Chrome menerima setelan sementara.</li>
 <li><strong>Tujuan dapat diakses</strong> berarti URL uji memberikan respons HTTP yang menandakan keberhasilan. Hasil ini saja belum membuktikan IP keluar yang digunakan.</li>

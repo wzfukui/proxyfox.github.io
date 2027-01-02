@@ -45,12 +45,12 @@
       "isPartOf": {
         "@id": "https://proxyfox.io/#site"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/#extension"
       },
       "mentions": {
-        "@id": "https://proxyfox.io/#candidate"
+        "@id": "https://proxyfox.io/#release"
       }
     },
     {
@@ -102,7 +102,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -119,12 +119,12 @@
     },
     {
       "@type": "MediaObject",
-      "@id": "https://proxyfox.io/#candidate",
-      "name": "下载 v1.4.5 候选版 ZIP",
+      "@id": "https://proxyfox.io/#release",
+      "name": "下载 v1.4.5 ZIP",
       "version": "1.4.5",
       "encodingFormat": "application/zip",
       "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
-      "description": "商店版 v1.4.3 · v1.4.5 审核中 v1.4.5 已提交审核，新增 7 种界面语言。首次安装时提供三个可编辑的本地示例，均不自动启用。导入前可以查看冲突，也可以取消，保留现有配置。",
+      "description": "Chrome Web Store · v1.4.5 v1.4.5 新增七种语言。首次安装时可直接修改三个本地代理示例，选中后才启用。导入前可预览冲突，取消导入会保留原设置。",
       "inLanguage": [
         "zh-CN",
         "en",
@@ -199,11 +199,11 @@
 <h1>在 Chrome 里一键切换代理</h1>
 <p class="hero-lead">用 ProxyFox 在桌面版 Chrome 中切换自己的 HTTP、HTTPS 和 SOCKS 代理。扩展免费开源，不提供代理服务，也不是防封锁浏览器。</p>
 <p class="mobile-install">正在用手机浏览？请用电脑上的 Chrome 打开 proxyfox.io 安装扩展。<span lang="id">ProxyFox bukan browser anti-blokir dan tidak menyediakan layanan proksi. <a href="/id/" hreflang="id">Bahasa Indonesia →</a></span></p>
-<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh">前往 Chrome 应用商店安装 v1.4.3 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">查看源代码</a></div>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh">前往 Chrome 应用商店安装 v1.4.5 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">查看源代码</a></div>
 <ul class="trust-strip">
 <li>免费开源</li>
 <li>无广告，不跟踪使用情况</li>
-<li>候选版支持 12 种语言</li>
+<li>支持 12 种语言</li>
 <li>配置留在本地</li></ul></div>
 <div aria-label="切换代理的步骤" class="control-panel">
 <div class="panel-head"><span>切换代理</span><span class="panel-status">已生效</span></div>
@@ -251,7 +251,7 @@
 <li>测试地址和超时时间都可以改</li>
 <li>默认导出不包含用户名和密码</li></ul></div>
 <figure class="product-frame">
-<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="ProxyFox 代理配置管理界面" height="800" src="/images/proxyfox-product-cn.png" width="1280"/><figcaption>图中是 v1.4.5 候选版首次安装时的三个示例。使用商店版 v1.4.3 时，请手动添加配置。</figcaption></figure></div>
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="ProxyFox 代理配置管理界面" height="800" src="/images/proxyfox-product-cn.png" width="1280"/><figcaption>首次安装 v1.4.5 时提供的三个示例，可编辑，默认均未启用。</figcaption></figure></div>
 </section>
 <section class="section" id="features">
 <div class="container">
@@ -265,7 +265,7 @@
 </article>
 <article class="feature-card"><span class="feature-mark">测试</span>
 <h3>保存前测试</h3>
-<p>v1.4.5 候选版会分别说明设置是否生效、目标是否可达、原设置是否已恢复。命中直连规则时会跳过测试。测试不会跟随重定向，也不能确认出口 IP。</p>
+<p>v1.4.5 会分别说明设置是否生效、目标是否可达、原设置是否已恢复。命中直连规则时会跳过测试。测试不会跟随重定向，也不能确认出口 IP。</p>
 </article>
 <article class="feature-card"><span class="feature-mark">直连</span>
 <h3>给直连规则加注释</h3>
@@ -280,7 +280,7 @@
 <p>使用 Service Worker，兼容 Chrome 114 及更高版本，不加载远程代码。</p>
 </article>
 <article class="feature-card"><span class="feature-mark">I18N</span>
-<h3>候选版支持 12 种语言</h3>
+<h3>支持 12 种语言</h3>
 <p>简体中文、繁体中文、英语、日语、韩语、西班牙语、葡萄牙语（巴西）、德语、法语、俄语、越南语和印度尼西亚语。</p>
 </article></div></div>
 </section>
@@ -371,10 +371,10 @@
 <div class="container cta-grid">
 <div>
 <h2>准备好代理地址了吗？</h2>
-<p class="version-status">商店版 v1.4.3 · v1.4.5 审核中</p>
-<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">下载 v1.4.5 候选版 ZIP</a> · 324,775 字节 · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
-<p class="release-note">v1.4.5 已提交审核，新增 7 种界面语言。首次安装时提供三个可编辑的本地示例，均不自动启用。导入前可以查看冲突，也可以取消，保留现有配置。</p></div>
-<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh">在电脑上安装商店版 v1.4.3 ↗</a></div></div>
+<p class="version-status">Chrome Web Store · v1.4.5</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">下载 v1.4.5 ZIP</a> · 324,775 字节 · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">v1.4.5 新增七种语言。首次安装时可直接修改三个本地代理示例，选中后才启用。导入前可预览冲突，取消导入会保留原设置。</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-zh">在电脑上安装商店版 v1.4.5 ↗</a></div></div>
 </section>
 </main>
 <footer class="site-footer">

@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Configurer un proxy SOCKS5 dans Chrome et comprendre les limites de l’authentification</h1>
 <p>Chrome peut utiliser un proxy SOCKS5, mais ne peut pas s’y authentifier avec un nom d’utilisateur et un mot de passe. Avant toute saisie, vérifiez les exigences du serveur auquel Chrome va se connecter.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Mis à jour le 2027-01-02</span><span>Guide technique · 4 min</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Mis à jour le 2027-01-03</span><span>Guide technique · 4 min</span></div>
 </div>
 </div>
 </section>
@@ -155,20 +155,19 @@
 </tbody>
 </table>
 <h2 id="configure">Configurer le profil dans Chrome</h2>
-<p class="locale-note">Les libellés des boutons en français correspondent à la version candidate v1.4.5. La version v1.4.3 du Chrome Web Store ne propose pas encore d’interface en français.</p>
 <ol>
 <li>Ouvrez ProxyFox, sélectionnez <strong>Gérer les proxys</strong>, puis <strong>Ajouter un proxy</strong>. Donnez au profil un nom facile à reconnaître.</li>
 <li>Choisissez <strong>SOCKS5</strong>. Saisissez uniquement le nom d’hôte ou l’adresse IP, sans <code>socks5://</code> ni numéro de port. Saisissez le port dans le champ prévu à cet effet.</li>
 <li>Vérifiez les exceptions du profil. Si la case <strong>Ajouter les exceptions globales aux règles ci-dessous</strong> est cochée, Chrome se connecte aussi directement aux hôtes correspondant à cette liste.</li>
 <li>Testez le profil comme indiqué ci-dessous. Choisissez <strong>Enregistrer</strong> pour le conserver ou <strong>Enregistrer et activer</strong> pour l’utiliser immédiatement dans Chrome.</li>
 </ol>
-<div class="callout"><strong>Quelle version utilisez-vous ?</strong>La v1.4.3 du Chrome Web Store affiche les champs d’identification même pour SOCKS. Laissez-les vides. La version candidate v1.4.5 désactive ces champs pour SOCKS4 et SOCKS5. Parmi les exemples proposés à la première installation figure un profil SOCKS5 local sur le port 1080. Il reste inactif tant que vous ne le sélectionnez pas.</div>
+<div class="callout"><strong>Laisser les champs d’identification SOCKS vides</strong>Chrome ne prend pas en charge l’authentification des proxys SOCKS4 et SOCKS5. ProxyFox désactive donc les champs d’identification pour les deux protocoles. L’exemple de proxy local SOCKS5 sur le port 1080 est désactivé à la première installation.</div>
 <h2 id="auth">Pourquoi les identifiants SOCKS5 ne fonctionnent-ils pas ?</h2>
 <p>SOCKS5 permet l’authentification, mais la mise en œuvre de SOCKS dans Chrome ne la prend pas en charge. Cette limite concerne aussi SOCKS4. La <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">documentation de Chromium sur les proxys</a> décrit les méthodes prises en charge pour chaque protocole.</p>
 <p>Si un mot de passe est obligatoire, demandez au fournisseur ou à l’administrateur s’il propose un proxy HTTP ou HTTPS avec authentification. Utilisez le protocole et le port exacts qu’il indique. Changer de protocole dans le menu déroulant ne transforme pas un serveur SOCKS5 en proxy HTTP.</p>
 <h2 id="verify">Ce que le test permet de vérifier</h2>
 <p>Dans <strong>Options du test</strong>, choisissez une URL HTTPS de confiance qui renvoie directement un code de succès, par exemple 200 ou 204. Évitez les pages de connexion, les redirections et les adresses figurant dans vos exceptions. Sélectionnez <strong>Tester</strong> à un moment où une brève modification des paramètres de proxy de votre profil Chrome ne perturbera pas les autres onglets.</p>
-<p>Dans la v1.4.3, une requête réussie peut avoir atteint la cible en connexion directe. La version candidate v1.4.5 n’envoie aucune requête si elle détecte une connexion directe et ne suit pas les redirections. Le test d’un profil affiche trois résultats distincts.</p>
+<p>La version 1.4.5 n’envoie aucune requête si elle détecte une connexion directe et ne suit pas les redirections. Le test d’un profil affiche trois résultats distincts.</p>
 <ul>
 <li><strong>Paramètres appliqués</strong> indique que Chrome a accepté les paramètres temporaires.</li>
 <li><strong>Cible accessible</strong> indique que l’URL de test a renvoyé un code HTTP de réussite. Cela ne suffit pas à vérifier l’IP de sortie.</li>

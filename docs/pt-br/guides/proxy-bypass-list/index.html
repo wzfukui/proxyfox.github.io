@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">Guia do ProxyFox</p>
 <h1>Lista de exceções do proxy no Chrome para redes locais, domínios e CIDR</h1>
 <p>Você consegue abrir um site da intranet pelo IP, mas o acesso pelo nome do servidor ainda passa pelo proxy? Confira o endereço na barra do navegador. O Chrome escolhe o proxy antes de resolver o nome do servidor para um endereço IP.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Publicado em <time datetime="2026-08-30">2026-08-30</time></span><span>Atualizado em <time datetime="2027-01-02">2027-01-02</time></span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Publicado em <time datetime="2026-08-30">2026-08-30</time></span><span>Atualizado em <time datetime="2027-01-03">2027-01-03</time></span></div>
 </div></div>
 </section>
 <div class="container article-layout">
@@ -171,7 +171,6 @@ wiki.example.com
 <p>O Chrome normalmente se conecta diretamente a destinos de loopback, como <code>localhost</code>, <code>127.0.0.1</code> e <code>[::1]</code>. Uma página de desenvolvimento local não serve para verificar o IP de saída do proxy. Mesmo que o <strong>servidor proxy</strong> esteja em <code>127.0.0.1:7890</code>, o Chrome verifica a <strong>URL de destino</strong> para decidir se deve usar conexão direta. Consulte as <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">notas do Chromium sobre exceções implícitas e faixas de IP</a>.</p>
 <p>A regra <code>&lt;local&gt;</code> corresponde a nomes simples de servidor sem pontos e que não sejam endereços IP. Inclui <code>printer</code>, mas deixa de fora <code>printer.example.com</code> e as faixas de IP da sua rede local. Para incluir só uma impressora, use o nome exato <code>printer</code> e limite a exceção a ela.</p>
 <h2 id="scope">Como combinar regras globais e regras do perfil?</h2>
-<p class="locale-note">Os nomes dos botões em português usados a seguir correspondem à versão candidata v1.4.5. A v1.4.3 disponível na Chrome Web Store ainda não tem interface em português.</p>
 <p>Suponha que você adicione <code>wiki.example.com</code> a Exceções globais e <code>build.example.com</code> ao perfil Escritório. Marque “Combinar as exceções globais com as deste perfil” para usar conexão direta nos dois sites com o perfil Escritório. Se desmarcar a opção, o perfil manterá apenas a regra para <code>build.example.com</code>.</p>
 <p id="limits">Se um site usar conexão direta sem que você espere, procure nas duas listas nomes exatos e curingas que se sobreponham. As exceções podem fazer um destino ficar fora do proxy ativo. Elas não permitem escolher outro perfil de proxy por site.</p>
 <h2 id="practice">Como confirmar que uma exceção funciona?</h2>
@@ -179,9 +178,9 @@ wiki.example.com
 <li><strong>Escolha dois destinos.</strong> Em um ambiente de testes autorizado, escolha um site da intranet que deva usar conexão direta e outro que deva passar pelo proxy. Verifique se o segundo está fora das duas listas. Use serviços cujos registros você tenha permissão para consultar.</li>
 <li><strong>Compare os registros.</strong> Ative o perfil e abra as duas páginas. Confirme que cada servidor recebeu uma nova solicitação. O proxy deve registrar o segundo destino. Para o site com conexão direta, o registro correspondente deve aparecer apenas no servidor de destino. Só o carregamento da página ou a ausência de um registro não comprova a rota usada.</li>
 <li><strong>Confira os redirecionamentos.</strong> Se o site da intranet redirecionar você para outro servidor de login, o Chrome avaliará esse servidor separadamente. Antes de adicionar uma regra específica, confirme se o tráfego de login também deve usar conexão direta.</li></ol>
-<div class="callout"><strong>Versão v1.4.3 da loja e versão candidata v1.4.5</strong>
-<p>Na versão da loja, uma solicitação direta pode gerar um resultado positivo no teste de conexão. Na versão candidata v1.4.5, experimente mudar temporariamente o destino para <code>http://localhost/</code> em “Opções do teste”. Com as regras padrão do Chrome, o ProxyFox deve pular o teste sem alterar as configurações de proxy nem enviar uma solicitação. Nesse caso, não é possível verificar o proxy. Depois, restaure a URL de teste original.</p>
-<p>Para destinos fora das regras de exceção, a versão candidata aplica o perfil temporariamente e não segue redirecionamentos. Ela informa separadamente se as configurações foram aplicadas, se o destino está acessível e se as configurações foram restauradas. Nenhum desses resultados comprova qual IP de saída foi usado.</p></div>
+<div class="callout"><strong>Confira as exceções com localhost</strong>
+<p>Na versão 1.4.5, experimente mudar temporariamente o destino para <code>http://localhost/</code> em “Opções do teste”. Com as regras padrão do Chrome, o ProxyFox deve pular o teste sem alterar as configurações de proxy nem enviar uma solicitação. Nesse caso, não é possível verificar o proxy. Depois, restaure a URL de teste original.</p>
+<p>Para destinos fora das regras de exceção, o ProxyFox aplica o perfil temporariamente e não segue redirecionamentos. Ela informa separadamente se as configurações foram aplicadas, se o destino está acessível e se as configurações foram restauradas. Nenhum desses resultados comprova qual IP de saída foi usado.</p></div>
 <h2 id="next">Outros problemas relacionados</h2>
 <p>Confira o <a href="/pt-br/guides/chrome-local-proxy/">endereço, o protocolo e a porta do proxy local</a> ou consulte <a href="/pt-br/guides/socks5-proxy-chrome/">Configuração do SOCKS5 no Chrome e limites de autenticação</a>. Se o segundo site também falhar, veja <a href="/pt-br/guides/chrome-proxy-not-working/">como resolver problemas de conexão com o proxy no Chrome</a>. Para o erro HTTP 407, confira a <a href="/pt-br/guides/chrome-proxy-authentication-407/">autenticação de proxy</a>.</p>
 <a class="all-guides" href="/pt-br/#guides">← Ver todos os guias</a>

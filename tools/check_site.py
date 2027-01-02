@@ -24,8 +24,8 @@ ROUTES = [
     "guides/http-https-socks5-vpn/", "guides/proxy-bypass-list/",
     "guides/socks5-proxy-chrome/",
 ]
-PUBLIC, CANDIDATE = "1.4.3", "1.4.5"
-ZIP = f"/download/proxyfox-v{CANDIDATE}.zip"
+PUBLIC = "1.4.5"
+ZIP = f"/download/proxyfox-v{PUBLIC}.zip"
 ERROR_PAGE = "404.html"
 READER = {"/gsc-reader/", "/gsc-reader/privacy/", "/gsc-reader/terms/"}
 ERRORS = []
@@ -82,7 +82,7 @@ class Page(HTMLParser):
                     yield tag, attrs, attrs[key]
 
 
-def check_page(pages, lang, route, checksum, store_locales):
+def check_page(pages, lang, route, checksum):
     here = path(lang, route)
     page = pages[here]
     tags = page.tags
@@ -150,18 +150,16 @@ def check_page(pages, lang, route, checksum, store_locales):
         require(graph.get("SoftwareApplication", {}).get("softwareVersion") == PUBLIC,
                 here, "public version")
         visible = " ".join(t for group in page.text.values() for t in group)
-        require(all("v" + v in visible for v in [PUBLIC, CANDIDATE]), here, "visible versions")
-    if route in ("guides/chrome-local-proxy/", "guides/chrome-proxy-switcher/",
-                 "guides/proxy-bypass-list/", "guides/socks5-proxy-chrome/"):
-        note = any("locale-note" in p.get("class", "").split() for p in tags["p"])
-        require(note == (lang not in store_locales), here, "check store language availability")
+        require("v" + PUBLIC in visible, here, "visible store version")
+    require(not any("locale-note" in p.get("class", "").split() for p in tags["p"]),
+            here, "obsolete store language warning")
     if not route:
         require({path(lang, r) for r in ROUTES} <= reachable, here, "unreachable page")
         require(any(a.get("href") == ZIP for a in tags["a"]) and
                 any(a.get("title") == checksum for a in tags["code"]), here, "ZIP / SHA-256")
         media = graph.get("MediaObject", {})
-        require(media.get("contentUrl") == ORIGIN + ZIP and media.get("version") == CANDIDATE
-                and media.get("sha256") == checksum, here, "candidate ZIP metadata")
+        require(media.get("contentUrl") == ORIGIN + ZIP and media.get("version") == PUBLIC
+                and media.get("sha256") == checksum, here, "release ZIP metadata")
         manifest = json.loads(local(path(lang, "site.webmanifest")).read_text(encoding="utf-8"))
         require(manifest.get("start_url") == here and manifest.get("lang") == lang,
                 here, "manifest")
@@ -229,11 +227,13 @@ def main():
             return {name.split("/")[1].replace("_", "-") for name in package.namelist()
                     if re.fullmatch(r"_locales/[^/]+/messages.json", name)}
 
-    public = locales(local(f"/download/proxyfox-v{PUBLIC}.zip"))
+    with ZipFile(local(ZIP)) as package:
+        require(json.loads(package.read("manifest.json"))["version"] == PUBLIC,
+                ZIP, "release ZIP manifest version")
     require(locales(local(ZIP)) == set(LANGS), ZIP, "extension locale set")
     for r in paths:
         for l in LANGS:
-            check_page(pages, l, r, sha, public)
+            check_page(pages, l, r, sha)
     check_reader(pages)
     check_sitemap()
     if args.since:

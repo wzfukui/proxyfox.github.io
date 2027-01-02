@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -144,20 +144,19 @@
 <p>Vérifiez la configuration active dans votre client Clash. Par exemple, la <a href="https://wiki.metacubex.one/en/config/inbound/port/">documentation officielle des ports de Mihomo</a> indique <code>port</code> pour HTTP, <code>socks-port</code> pour SOCKS et <code>mixed-port</code> pour HTTP et SOCKS5.</p>
 <p>Avec <code>mixed-port: 7890</code>, l’exemple HTTP ci-dessus fonctionne. Avec <code>socks-port: 7890</code>, choisissez SOCKS5. N’utilisez pas les ports du tableau de bord ou de l’API de l’application dans le profil de proxy.</p>
 <h2 id="setup">Ajouter et activer un profil dans ProxyFox</h2>
-<p class="locale-note">Les libellés des boutons en français correspondent à la version candidate v1.4.5. La version v1.4.3 du Chrome Web Store ne propose pas encore d’interface en français.</p>
 <ol>
-<li>Ouvrez ProxyFox et sélectionnez « Gérer les proxys » (« Manage Proxy Settings » en anglais). Dans la v1.4.3 du Chrome Web Store, cliquez sur « Add Proxy » pour saisir les paramètres manuellement.</li>
+<li>Ouvrez ProxyFox et sélectionnez « Gérer les proxys ». Modifiez un exemple ou cliquez sur « Ajouter un proxy » pour saisir les paramètres manuellement.</li>
 <li>Donnez au profil un nom facile à reconnaître, comme « HTTP local 8080 ». Choisissez le protocole et saisissez l’hôte et le port séparément. Dans le champ de l’hôte, omettez <code>http://</code> et tout chemin d’accès.</li>
 <li>Ne saisissez des identifiants que si le proxy HTTP ou HTTPS local les exige. Chrome ne prend pas en charge l’authentification SOCKS4 ou SOCKS5. Voir <a href="/fr/guides/socks5-proxy-chrome/">Configurer SOCKS5 dans Chrome et comprendre ses limites</a>.</li>
 <li>Cliquez sur « Enregistrer » pour conserver le profil et le tester. Lorsque vous êtes prêt, sélectionnez-le dans le menu de l’extension. Revenez au mode précédent avant de fermer l’application locale.</li></ol>
-<div class="callout"><strong>Exemples de la version candidate v1.4.5.</strong> Les trois exemples modifiables ci-dessus n’apparaissent qu’à la première installation, en l’absence de profil personnalisé. Ils restent inactifs tant que vous n’en sélectionnez aucun. Les mises à jour ne les ajoutent pas et les exemples supprimés ne réapparaissent pas.</div>
+<div class="callout"><strong>Trois exemples à la première installation</strong> Les trois exemples modifiables ci-dessus n’apparaissent qu’à la première installation, en l’absence de profil personnalisé. Ils restent inactifs tant que vous n’en sélectionnez aucun. Les mises à jour ne les ajoutent pas et les exemples supprimés ne réapparaissent pas.</div>
 <h2 id="verify">Vérifier si une requête a atteint le proxy</h2>
 <p>En indiquant <code>127.0.0.1</code> comme hôte du proxy, vous dites à Chrome où trouver le proxy. Si vous ouvrez <code>http://127.0.0.1:8080/</code> dans un onglet, votre ordinateur devient la destination. Les <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">règles de proxy de Chromium</a> prévoient normalement une connexion directe aux adresses de bouclage. Ouvrir cette adresse ne permet donc pas de vérifier le transfert des requêtes.</p>
 <ol>
 <li>Choisissez une URL HTTPS externe de confiance qui répond sans redirection. Vérifiez qu’elle ne figure dans aucune <a href="/fr/guides/proxy-bypass-list/">liste d’exceptions</a>, ni celle du profil ni la liste globale.</li>
 <li>Cliquez sur « Tester ». Le test modifie brièvement les paramètres de proxy de Chrome, ce qui peut affecter les autres onglets. Vérifiez que les paramètres précédents sont rétablis à la fin du test.</li>
 <li>Recherchez l’hôte de destination et l’heure du test dans le journal des connexions de l’application. Si une requête correspond, le trafic a atteint le port d’écoute local. Les règles de l’application déterminent ensuite son trajet.</li></ol>
-<p>Le fait d’atteindre la destination ne suffit pas à établir le trajet emprunté par Chrome. La v1.4.3 du Chrome Web Store peut signaler un succès en connexion directe. La version candidate v1.4.5 ignore les cibles pour lesquelles elle détecte une connexion directe, sans envoyer de requête. Son test ne suit pas les redirections.</p>
+<p>Si la cible répond, cela ne prouve pas que Chrome est passé par le proxy. Quand ProxyFox détecte une exception, il ignore le test sans envoyer de requête. Le test ne suit pas les redirections.</p>
 <h2 id="errors">Que vérifier en cas d’échec ?</h2>
 <ul>
 <li><strong><code>ERR_PROXY_CONNECTION_FAILED</code>.</strong> Vérifiez que l’application fonctionne, accepte les connexions sur <code>127.0.0.1</code> et utilise toujours le même port après un redémarrage.</li>

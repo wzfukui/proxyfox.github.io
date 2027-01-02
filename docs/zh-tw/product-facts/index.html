@@ -44,7 +44,7 @@
       "breadcrumb": {
         "@id": "https://proxyfox.io/zh-tw/product-facts/#breadcrumb"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/zh-tw/#extension"
       }
@@ -116,7 +116,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -149,7 +149,7 @@
 <p class="eyebrow">版本與功能</p>
 <h1>ProxyFox 產品說明</h1>
 <p>這裡列出各版本支援的功能、需要的權限和資料儲存方式。你可以對照原始碼、擴充功能的資訊清單和隱私權政策，逐項確認。</p>
-<div class="article-meta"><span>更新於 2027-01-02</span><span>維護者：ProxyFox</span><span>商店版 v1.4.3 · v1.4.5 審核中</span></div></div></div>
+<div class="article-meta"><span>更新於 2027-01-03</span><span>維護者：ProxyFox</span><span>Chrome Web Store · v1.4.5</span></div></div></div>
 </section>
 <div class="container article-layout">
 <article class="article-body">
@@ -157,13 +157,13 @@
 <p>ProxyFox 是採用 Manifest V3 的免費開源擴充功能，方便你在電腦版 Chrome 管理和切換自己的代理。它不販售代理服務，也無法當作 VPN 使用。</p></div>
 <h2 id="facts">功能一覽</h2><dl class="fact-ledger">
 <div class="fact-row"><dt>支援的模式</dt><dd>直連、使用系統代理，以及 HTTP、HTTPS、SOCKS4 和 SOCKS5 代理。Chrome 不支援 SOCKS4 或 SOCKS5 代理驗證。</dd></div>
-<div class="fact-row"><dt>首次安裝</dt><dd>首次安裝 v1.4.5 候選版且尚無自訂代理時，會提供三個 127.0.0.1 範例（HTTP 8080、SOCKS5 1080、HTTP 7890），都不會自動啟用。請依本機軟體實際使用的通訊協定和連接埠修改。升級時不會新增範例，刪除後也不會重新建立。</dd></div>
+<div class="fact-row"><dt>首次安裝</dt><dd>首次安裝 v1.4.5 且尚無自訂代理時，會提供三個 127.0.0.1 範例（HTTP 8080、SOCKS5 1080、HTTP 7890），都不會自動啟用。請依本機軟體實際使用的通訊協定和連接埠修改。升級時不會新增範例，刪除後也不會重新建立。</dd></div>
 <div class="fact-row"><dt>瀏覽器要求</dt><dd>電腦版 Chrome 114 以上版本，採用 Manifest V3 的 Service Worker。</dd></div>
 <div class="fact-row"><dt>授權與費用</dt><dd>採用 MIT 授權條款，免費開源。</dd></div>
 <div class="fact-row"><dt>資料位置</dt><dd>代理設定透過 <code>chrome.storage.local</code> 儲存在目前 Chrome 個人資料中。ProxyFox 不提供雲端帳號或同步服務。</dd></div>
 <div class="fact-row"><dt>外部程式碼</dt><dd>不載入遠端程式碼，不含廣告或分析指令碼。</dd></div>
-<div class="fact-row"><dt>匯入與匯出</dt><dd>ProxyFox 以標有版本號的 JSON 檔案備份設定。v1.4.5 候選版可先預覽衝突，再選擇合併、取代或取消，預設會保留目前的連線。代理的通訊協定、主機或連接埠變更時，不會沿用舊密碼。匯出時預設不含使用者名稱和密碼，只有勾選「匯出時包含認證資訊」才會以明文寫入。</dd></div>
-<div class="fact-row"><dt>候選版介面語言</dt><dd>共 12 種，包括簡體中文、繁體中文、英語、日語、韓語、西班牙語、葡萄牙語（巴西）、德語、法語、俄語、越南語和印尼語。</dd></div></dl>
+<div class="fact-row"><dt>匯入與匯出</dt><dd>ProxyFox 以標有版本號的 JSON 檔案備份設定。v1.4.5 可先預覽衝突，再選擇合併、取代或取消，預設會保留目前的連線。代理的通訊協定、主機或連接埠變更時，不會沿用舊密碼。匯出時預設不含使用者名稱和密碼，只有勾選「匯出時包含認證資訊」才會以明文寫入。</dd></div>
+<div class="fact-row"><dt>介面語言</dt><dd>共 12 種，包括簡體中文、繁體中文、英語、日語、韓語、西班牙語、葡萄牙語（巴西）、德語、法語、俄語、越南語和印尼語。</dd></div></dl>
 <h2 id="permissions">為什麼需要這些 Chrome 權限？</h2>
 <table class="comparison-table"><thead>
 <tr><th>權限</th><th>用途</th><th>不會用於</th></tr></thead><tbody>
@@ -181,7 +181,7 @@
 <h3>不適合</h3>
 <p>需要依網址自動選擇代理、執行 PAC 規則、購買代理服務、使用系統層級的 VPN，或為各分頁指定不同的代理。</p>
 </section></div>
-<p>v1.4.5 候選版若發現測試目標符合直連規則，就會略過測試，不送出要求，因此無法驗證代理。執行測試時會暫時套用待測的代理設定，結束後再嘗試還原先前的設定。測試不會跟隨重新導向，也不會略過 Chrome 的 TLS 憑證驗證。即使能連線至目標，也無法據此確認實際的代理出口。</p>
+<p>v1.4.5 若發現測試目標符合直連規則，就會略過測試，不送出要求，因此無法驗證代理。執行測試時會暫時套用待測的代理設定，結束後再嘗試還原先前的設定。測試不會跟隨重新導向，也不會略過 Chrome 的 TLS 憑證驗證。即使能連線至目標，也無法據此確認實際的代理出口。</p>
 <h2 id="official">官方來源</h2>
 <ul class="source-list">
 <li><a href="https://github.com/wzfukui/ProxyFox">GitHub 原始碼</a></li>

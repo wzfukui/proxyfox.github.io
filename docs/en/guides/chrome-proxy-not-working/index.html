@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -150,7 +150,7 @@
 <h2 id="modes">Direct, System, and a custom proxy</h2>
 <p>Direct connects without a proxy. System tells Chrome to follow your operating system’s settings. With a custom profile, ProxyFox tells Chrome to use the HTTP, HTTPS or SOCKS proxy you entered. You still need to check whether the proxy is reachable.</p>
 <h2 id="test">Use the connection test correctly</h2>
-<p>In the v1.4.5 candidate, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP. When a test runs, check whether the settings applied, the target responded and the previous settings were restored.</p>
+<p>In v1.4.5, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP. When a test runs, check whether the settings applied, the target responded and the previous settings were restored.</p>
 <div class="callout"><strong>A certificate error is not evidence that the proxy failed to apply.</strong>A proxy or enterprise gateway may be inspecting TLS. Ask an administrator to deploy a trusted certificate instead of bypassing Chrome warnings.</div>
 <h2 id="evidence">Collect evidence before asking for help</h2>
 <ul>

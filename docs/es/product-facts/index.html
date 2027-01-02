@@ -44,7 +44,7 @@
       "breadcrumb": {
         "@id": "https://proxyfox.io/es/product-facts/#breadcrumb"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/es/#extension"
       }
@@ -116,7 +116,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -149,7 +149,7 @@
 <p class="eyebrow">Datos verificables</p>
 <h1>Ficha técnica de ProxyFox</h1>
 <p>Comprueba las funciones, los permisos, el tratamiento de datos y los límites de ProxyFox en su código fuente público, el manifiesto de la extensión y la política de privacidad.</p>
-<div class="article-meta"><span>Actualizado el 2027-01-02</span><span>Mantenimiento a cargo de ProxyFox</span><span>Chrome Web Store v1.4.3 · v1.4.5 en revisión</span></div></div></div>
+<div class="article-meta"><span>Actualizado el 2027-01-03</span><span>Mantenimiento a cargo de ProxyFox</span><span>Chrome Web Store · v1.4.5</span></div></div></div>
 </section>
 <div class="container article-layout">
 <article class="article-body">
@@ -157,13 +157,13 @@
 <p>ProxyFox es una extensión gratuita y de código abierto para Chrome de escritorio. Usa Manifest V3 y permite configurar los servidores proxy que ya controlas y alternar entre ellos. No vende acceso a proxies ni es una VPN.</p></div>
 <h2 id="facts">Datos básicos</h2><dl class="fact-ledger">
 <div class="fact-row"><dt>Modos</dt><dd>Conexión directa, Proxy del sistema, HTTP, HTTPS, SOCKS4 y SOCKS5. Chrome no admite la autenticación con SOCKS4 ni SOCKS5.</dd></div>
-<div class="fact-row"><dt>Primera instalación</dt><dd>Si no hay perfiles personalizados, la versión candidata v1.4.5 añade tres ejemplos inactivos en 127.0.0.1 (HTTP 8080, SOCKS5 1080 y HTTP 7890). Ajusta el protocolo y el puerto según tu aplicación local. Los ejemplos no vuelven a añadirse al actualizar la extensión ni al eliminar perfiles.</dd></div>
+<div class="fact-row"><dt>Primera instalación</dt><dd>Si no hay perfiles personalizados, la versión 1.4.5 añade tres ejemplos inactivos en 127.0.0.1 (HTTP 8080, SOCKS5 1080 y HTTP 7890). Ajusta el protocolo y el puerto según tu aplicación local. Los ejemplos no vuelven a añadirse al actualizar la extensión ni al eliminar perfiles.</dd></div>
 <div class="fact-row"><dt>Requisitos del navegador</dt><dd>Chrome de escritorio 114 o posterior con un service worker de Manifest V3.</dd></div>
 <div class="fact-row"><dt>Licencia y precio</dt><dd>Licencia MIT, uso gratuito y código fuente público.</dd></div>
 <div class="fact-row"><dt>Ubicación de los datos</dt><dd>Los perfiles se guardan en <code>chrome.storage.local</code> en el perfil actual de Chrome. ProxyFox no ofrece cuentas en la nube ni servicios de sincronización.</dd></div>
 <div class="fact-row"><dt>Código externo</dt><dd>Sin código alojado en servidores remotos, publicidad ni scripts de analítica.</dd></div>
-<div class="fact-row"><dt>Importación y exportación</dt><dd>ProxyFox usa JSON con número de versión. En la versión candidata v1.4.5 puedes revisar los conflictos y elegir entre combinar, reemplazar o cancelar. Al importar se mantiene la conexión actual por defecto. Si cambia el servidor o el puerto, el perfil actualizado nunca hereda las credenciales anteriores. Las exportaciones omiten los nombres de usuario y las contraseñas salvo que elijas expresamente incluir las credenciales en texto plano.</dd></div>
-<div class="fact-row"><dt>Idiomas de la versión candidata</dt><dd>Los 12 idiomas de la interfaz son chino simplificado, chino tradicional, inglés, japonés, coreano, español, portugués de Brasil, alemán, francés, ruso, vietnamita e indonesio.</dd></div></dl>
+<div class="fact-row"><dt>Importación y exportación</dt><dd>ProxyFox usa JSON con número de versión. En la versión 1.4.5 puedes revisar los conflictos y elegir entre combinar, reemplazar o cancelar. Al importar se mantiene la conexión actual por defecto. Si cambia el servidor o el puerto, el perfil actualizado nunca hereda las credenciales anteriores. Las exportaciones omiten los nombres de usuario y las contraseñas salvo que elijas expresamente incluir las credenciales en texto plano.</dd></div>
+<div class="fact-row"><dt>Idiomas de la interfaz</dt><dd>Los 12 idiomas de la interfaz son chino simplificado, chino tradicional, inglés, japonés, coreano, español, portugués de Brasil, alemán, francés, ruso, vietnamita e indonesio.</dd></div></dl>
 <h2 id="permissions">Para qué se solicitan los permisos de Chrome</h2>
 <table class="comparison-table"><thead>
 <tr><th>Permiso</th><th>Se usa para</th><th>No se usa para</th></tr></thead><tbody>
@@ -181,7 +181,7 @@
 <h3>Cuándo necesitas otra solución</h3>
 <p>Si buscas cambiar automáticamente de proxy según la URL, usar un motor de reglas PAC, comprar acceso a un proxy, conectar todo el sistema a una VPN o asignar un proxy distinto a cada pestaña.</p>
 </section></div>
-<p>En la versión candidata v1.4.5, si la extensión detecta que el destino usa conexión directa, omite la prueba sin enviar ninguna solicitud y no puede verificar el proxy. Las pruebas no siguen redirecciones. Llegar al destino por sí solo no confirma la IP de salida. Durante la prueba, ProxyFox aplica los ajustes temporalmente e intenta restaurar los anteriores. Nunca omite la verificación de los certificados TLS.</p>
+<p>En la versión 1.4.5, si la extensión detecta que el destino usa conexión directa, omite la prueba sin enviar ninguna solicitud y no puede verificar el proxy. Las pruebas no siguen redirecciones. Llegar al destino por sí solo no confirma la IP de salida. Durante la prueba, ProxyFox aplica los ajustes temporalmente e intenta restaurar los anteriores. Nunca omite la verificación de los certificados TLS.</p>
 <h2 id="official">Fuentes oficiales</h2>
 <ul class="source-list">
 <li><a href="https://github.com/wzfukui/ProxyFox">Código fuente en GitHub</a></li>

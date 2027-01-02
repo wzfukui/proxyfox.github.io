@@ -44,7 +44,7 @@
       "breadcrumb": {
         "@id": "https://proxyfox.io/de/product-facts/#breadcrumb"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/de/#extension"
       }
@@ -116,7 +116,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -149,7 +149,7 @@
 <p class="eyebrow">Überprüfbare Produktangaben</p>
 <h1>ProxyFox im Detail</h1>
 <p>Angaben zu Funktionen, Berechtigungen, Datenverarbeitung und Einschränkungen können Sie im öffentlichen Quellcode, im Manifest der Erweiterung und in der Datenschutzerklärung nachprüfen.</p>
-<div class="article-meta"><span>Aktualisiert am 2027-01-02</span><span>Gepflegt von ProxyFox</span><span>Chrome Web Store v1.4.3 · v1.4.5 wird geprüft</span></div></div></div>
+<div class="article-meta"><span>Aktualisiert am 2027-01-03</span><span>Gepflegt von ProxyFox</span><span>Chrome Web Store · v1.4.5</span></div></div></div>
 </section>
 <div class="container article-layout">
 <article class="article-body">
@@ -157,13 +157,13 @@
 <p>ProxyFox ist eine kostenlose, quelloffene Erweiterung auf Basis von Manifest V3, mit der Sie in der Desktopversion von Chrome eigene Proxyserver konfigurieren und wechseln. ProxyFox verkauft keine Proxyzugänge und ist kein VPN.</p></div>
 <h2 id="facts">Das Wichtigste</h2><dl class="fact-ledger">
 <div class="fact-row"><dt>Verbindungsmodi</dt><dd>Direktverbindung, Systemproxy, HTTP, HTTPS, SOCKS4 und SOCKS5. Chrome unterstützt keine Anmeldung bei SOCKS4- oder SOCKS5-Proxys.</dd></div>
-<div class="fact-row"><dt>Erstinstallation</dt><dd>Sind noch keine eigenen Profile vorhanden, legt der Release Candidate v1.4.5 drei inaktive Beispiele für 127.0.0.1 an (HTTP 8080, SOCKS5 1080, HTTP 7890). Passen Sie Protokoll und Port an Ihre lokale Software an. Nach Updates oder dem Löschen von Profilen werden die Beispiele nicht erneut angelegt.</dd></div>
+<div class="fact-row"><dt>Erstinstallation</dt><dd>Sind noch keine eigenen Profile vorhanden, legt ProxyFox v1.4.5 drei inaktive Beispiele für 127.0.0.1 an (HTTP 8080, SOCKS5 1080, HTTP 7890). Passen Sie Protokoll und Port an Ihre lokale Software an. Nach Updates oder dem Löschen von Profilen werden die Beispiele nicht erneut angelegt.</dd></div>
 <div class="fact-row"><dt>Browservoraussetzungen</dt><dd>Desktopversion von Chrome ab Version 114 mit einem Service Worker für Manifest V3.</dd></div>
 <div class="fact-row"><dt>Lizenz und Preis</dt><dd>MIT-Lizenz, kostenlose Nutzung, öffentlicher Quellcode.</dd></div>
 <div class="fact-row"><dt>Speicherort</dt><dd>Profile liegen in <code>chrome.storage.local</code> im aktuellen Chrome-Profil. ProxyFox bietet weder Cloudkonten noch einen Synchronisierungsdienst an.</dd></div>
 <div class="fact-row"><dt>Externer Code</dt><dd>Kein extern nachgeladener Code, keine Werbung und keine Analyseskripte.</dd></div>
-<div class="fact-row"><dt>Import und Export</dt><dd>ProxyFox verwendet JSON mit Versionsangabe. Im Release Candidate v1.4.5 können Sie Konflikte prüfen, Profile zusammenführen oder ersetzen und den Import abbrechen. Die aktuelle Verbindung bleibt standardmäßig bestehen. Ändert sich bei einer Profilaktualisierung der Endpunkt, werden alte Anmeldedaten nie übernommen. Benutzernamen und Passwörter werden nur auf ausdrücklichen Wunsch im Klartext exportiert.</dd></div>
-<div class="fact-row"><dt>Sprachen im Release Candidate</dt><dd>Die Oberfläche ist in 12 Sprachen verfügbar. Dazu gehören vereinfachtes und traditionelles Chinesisch, Englisch, Japanisch, Koreanisch, Spanisch, brasilianisches Portugiesisch, Deutsch, Französisch, Russisch, Vietnamesisch und Indonesisch.</dd></div></dl>
+<div class="fact-row"><dt>Import und Export</dt><dd>ProxyFox verwendet JSON mit Versionsangabe. In Version 1.4.5 können Sie Konflikte prüfen, Profile zusammenführen oder ersetzen und den Import abbrechen. Die aktuelle Verbindung bleibt standardmäßig bestehen. Ändert sich bei einer Profilaktualisierung der Endpunkt, werden alte Anmeldedaten nie übernommen. Benutzernamen und Passwörter werden nur auf ausdrücklichen Wunsch im Klartext exportiert.</dd></div>
+<div class="fact-row"><dt>Sprachen der Benutzeroberfläche</dt><dd>Die Oberfläche ist in 12 Sprachen verfügbar. Dazu gehören vereinfachtes und traditionelles Chinesisch, Englisch, Japanisch, Koreanisch, Spanisch, brasilianisches Portugiesisch, Deutsch, Französisch, Russisch, Vietnamesisch und Indonesisch.</dd></div></dl>
 <h2 id="permissions">Wofür die Chrome-Berechtigungen benötigt werden</h2>
 <table class="comparison-table"><thead>
 <tr><th>Berechtigung</th><th>Verwendungszweck</th><th>Dafür wird sie nicht verwendet</th></tr></thead><tbody>
@@ -181,7 +181,7 @@
 <h3>Ungeeignet für</h3>
 <p>Automatische Wechsel je nach URL, PAC-Regeln, den Kauf von Proxyzugängen, ein systemweites VPN oder einen eigenen Proxy für jeden Tab.</p>
 </section></div>
-<p>Wenn der Release Candidate v1.4.5 erkennt, dass Chrome das Ziel direkt aufrufen würde, überspringt er den Test ohne Anfrage. Der Proxy lässt sich dann nicht prüfen. Tests folgen keinen Weiterleitungen. Die Erreichbarkeit des Ziels allein bestätigt die Ausgangs-IP nicht. Der Test wendet die zu prüfenden Einstellungen vorübergehend an und versucht anschließend, die vorherigen Einstellungen wiederherzustellen. TLS-Zertifikatsprüfungen werden nie umgangen.</p>
+<p>Wenn ProxyFox v1.4.5 erkennt, dass Chrome das Ziel direkt aufrufen würde, überspringt er den Test ohne Anfrage. Der Proxy lässt sich dann nicht prüfen. Tests folgen keinen Weiterleitungen. Die Erreichbarkeit des Ziels allein bestätigt die Ausgangs-IP nicht. Der Test wendet die zu prüfenden Einstellungen vorübergehend an und versucht anschließend, die vorherigen Einstellungen wiederherzustellen. TLS-Zertifikatsprüfungen werden nie umgangen.</p>
 <h2 id="official">Offizielle Quellen</h2>
 <ul class="source-list">
 <li><a href="https://github.com/wzfukui/ProxyFox">Quellcode auf GitHub</a></li>

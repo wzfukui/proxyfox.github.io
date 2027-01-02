@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Thiết lập proxy SOCKS5 trên Chrome và giới hạn xác thực</h1>
 <p>Chrome có thể dùng proxy SOCKS5 nhưng không thể xác thực với proxy đó bằng tên người dùng và mật khẩu. Trước khi nhập thông tin, hãy kiểm tra yêu cầu của máy chủ mà Chrome sẽ kết nối tới.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Cập nhật ngày 2027-01-02</span><span>Hướng dẫn kỹ thuật · 4 phút</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Cập nhật ngày 2027-01-03</span><span>Hướng dẫn kỹ thuật · 4 phút</span></div>
 </div>
 </div>
 </section>
@@ -155,20 +155,19 @@
 </tbody>
 </table>
 <h2 id="configure">Thiết lập cấu hình trên Chrome</h2>
-<p class="locale-note">Tên các nút bằng tiếng Việt dưới đây là của bản ứng viên phát hành v1.4.5. Bản v1.4.3 trên Chrome Web Store chưa có giao diện tiếng Việt.</p>
 <ol>
 <li>Mở ProxyFox, chọn <strong>Quản lý proxy</strong>, sau đó chọn <strong>Thêm proxy</strong>. Đặt tên dễ nhận biết cho cấu hình.</li>
 <li>Chọn <strong>SOCKS5</strong>. Chỉ nhập tên máy chủ hoặc địa chỉ IP, không kèm <code>socks5://</code> hay số cổng. Nhập cổng vào ô riêng.</li>
 <li>Xem lại danh sách ngoại lệ của cấu hình. Nếu bạn chọn <strong>Kết hợp ngoại lệ chung với các quy tắc bên dưới</strong>, Chrome cũng sẽ kết nối trực tiếp đến các máy chủ khớp với ngoại lệ chung.</li>
 <li>Kiểm tra cấu hình theo hướng dẫn bên dưới. Chọn <strong>Lưu</strong> để dùng sau hoặc <strong>Lưu và dùng</strong> để Chrome chuyển ngay sang cấu hình này.</li>
 </ol>
-<div class="callout"><strong>Bạn đang dùng phiên bản nào?</strong>Bản v1.4.3 trên Chrome Web Store vẫn hiển thị các ô thông tin xác thực ngay cả với SOCKS. Hãy để trống các ô này. Bản v1.4.5 chờ duyệt vô hiệu hóa các ô đó với SOCKS4 và SOCKS5. Các cấu hình mẫu khi cài lần đầu có một cấu hình SOCKS5 cục bộ dùng cổng 1080. Cấu hình này chỉ được kích hoạt khi bạn chọn.</div>
+<div class="callout"><strong>Để trống thông tin xác thực SOCKS</strong>Chrome không hỗ trợ xác thực proxy SOCKS4 và SOCKS5 nên ProxyFox vô hiệu hóa các trường xác thực cho cả hai giao thức. Cấu hình mẫu SOCKS5 cục bộ dùng cổng 1080 mặc định bị tắt khi cài đặt lần đầu.</div>
 <h2 id="auth">Vì sao tên người dùng và mật khẩu không dùng được với SOCKS5?</h2>
 <p>Giao thức SOCKS5 cho phép xác thực, nhưng Chrome không hỗ trợ tính năng này khi dùng SOCKS. Giới hạn này cũng áp dụng cho SOCKS4. <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Tài liệu proxy của Chromium</a> mô tả các phương thức được hỗ trợ cho từng giao thức.</p>
 <p>Nếu bắt buộc phải dùng mật khẩu, hãy hỏi nhà cung cấp hoặc quản trị viên xem họ có proxy HTTP hoặc HTTPS hỗ trợ xác thực hay không. Dùng đúng giao thức và cổng họ chỉ định. Chỉ đổi mục đã chọn trong danh sách giao thức không thể biến máy chủ SOCKS5 thành proxy HTTP.</p>
 <h2 id="verify">Kết quả kiểm tra cho biết điều gì?</h2>
 <p>Trong <strong>Cài đặt kiểm tra kết nối</strong>, chọn địa chỉ HTTPS đáng tin cậy trả ngay mã thành công như 200 hoặc 204. Tránh trang đăng nhập, chuyển hướng và các địa chỉ trong danh sách ngoại lệ. Chọn <strong>Kiểm tra</strong> khi việc tạm thay đổi cài đặt proxy của hồ sơ Chrome không làm gián đoạn các thẻ khác.</p>
-<p>Trong v1.4.3, yêu cầu thành công vẫn có thể đã đi thẳng đến đích. Bản v1.4.5 chờ duyệt không gửi yêu cầu nếu phát hiện tuyến trực tiếp và không đi theo chuyển hướng. Khi kiểm tra cấu hình, tiện ích báo ba kết quả riêng.</p>
+<p>Bản v1.4.5 không gửi yêu cầu nếu phát hiện tuyến trực tiếp và không đi theo chuyển hướng. Khi kiểm tra cấu hình, tiện ích báo ba kết quả riêng.</p>
 <ul>
 <li><strong>Đã áp dụng cài đặt</strong> nghĩa là Chrome đã chấp nhận cài đặt tạm thời.</li>
 <li><strong>Địa chỉ đích đã phản hồi</strong> nghĩa là URL kiểm tra trả về phản hồi HTTP thành công. Chỉ riêng kết quả này chưa xác minh được IP đầu ra.</li>

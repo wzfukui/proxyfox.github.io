@@ -47,7 +47,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -134,7 +134,6 @@
 <h3>Profil personnalisé</h3>
 <p>ProxyFox configure Chrome avec le protocole, l’hôte, le port et les éventuels identifiants que vous indiquez. Seul cet environnement Chrome est concerné. Les paramètres réseau du système restent inchangés.</p>
 <h2 id="create">Créer un premier profil</h2>
-<p class="locale-note">Les libellés des boutons en français correspondent à la version candidate v1.4.5. La version v1.4.3 du Chrome Web Store ne propose pas encore d’interface en français.</p>
 <p>Vous utilisez un client sur cet ordinateur ? Avant le test, <a href="/fr/guides/chrome-local-proxy/">vérifiez que le profil Chrome correspond au service local sur 127.0.0.1</a>. Le port 7890 seul ne permet pas de savoir quel protocole choisir.</p>
 <ol>
 <li>Ouvrez les paramètres de ProxyFox et choisissez « Ajouter un proxy ».</li>
@@ -145,7 +144,7 @@
 <li>Lancez le test de connexion, puis choisissez « Enregistrer et activer » pour utiliser le profil.</li></ol>
 <div class="callout"><strong>Ne collez pas d’URL complète dans le champ de l’hôte.</strong>Saisissez uniquement un nom d’hôte ou une adresse IP. Le protocole et le port ont leurs propres champs.</div>
 <h2 id="verify">Vérifier le résultat</h2>
-<p>Vérifiez le profil actif dans le menu de l’extension, puis ouvrez une URL de test de confiance. Le test avant enregistrement applique temporairement les paramètres à tester, puis tente de rétablir les précédents. Si la version candidate v1.4.5 détecte une connexion directe à la cible, elle ignore le test sans envoyer de requête et ne peut donc pas vérifier le proxy. Les tests ne suivent pas les redirections. Atteindre la cible ne suffit pas à vérifier l’IP de sortie.</p>
+<p>Vérifiez le profil actif dans le menu de l’extension, puis ouvrez une URL de test de confiance. Le test avant enregistrement applique temporairement les paramètres à tester, puis tente de rétablir les précédents. Si la version 1.4.5 détecte une connexion directe à la cible, elle ignore le test sans envoyer de requête et ne peut donc pas vérifier le proxy. Les tests ne suivent pas les redirections. Atteindre la cible ne suffit pas à vérifier l’IP de sortie.</p>
 <h2 id="auth">Proxys avec authentification</h2>
 <p>Les identifiants sont conservés dans <code>chrome.storage.local</code> dans le profil Chrome actuel. ProxyFox les transmet uniquement si l’hôte et le port de la demande correspondent exactement. Le stockage local n’est pas un coffre-fort chiffré. Évitez d’y enregistrer des identifiants sensibles si vous partagez votre compte sur l’ordinateur.</p>
 <h2 id="trouble">Ordre des vérifications</h2>

@@ -44,7 +44,7 @@
       "breadcrumb": {
         "@id": "https://proxyfox.io/ja/product-facts/#breadcrumb"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/ja/#extension"
       }
@@ -116,7 +116,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -149,7 +149,7 @@
 <p class="eyebrow">根拠を確認できる製品情報</p>
 <h1>ProxyFox の製品仕様</h1>
 <p>公開ソースコード、拡張機能のマニフェスト、プライバシーポリシーに基づき、機能、権限、データの取り扱い、対応範囲をまとめました。</p>
-<div class="article-meta"><span>更新日 2027-01-02</span><span>管理元　ProxyFox</span><span>Chrome ウェブストア版 v1.4.3 · v1.4.5 は審査中</span></div></div></div>
+<div class="article-meta"><span>更新日 2027-01-03</span><span>管理元　ProxyFox</span><span>Chrome Web Store · v1.4.5</span></div></div></div>
 </section>
 <div class="container article-layout">
 <article class="article-body">
@@ -157,13 +157,13 @@
 <p>ProxyFox は、ご自身で管理するプロキシサーバーを設定・切り替えできる、パソコン版 Chrome 向けの無料のオープンソース拡張機能です。Manifest V3 に対応しています。プロキシ接続サービスの販売は行っていません。VPN 機能もありません。</p></div>
 <h2 id="facts">基本情報</h2><dl class="fact-ledger">
 <div class="fact-row"><dt>接続モード</dt><dd>直接モード、システムプロキシ、HTTP、HTTPS、SOCKS4、SOCKS5。Chrome は SOCKS4・SOCKS5 認証に対応していません。</dd></div>
-<div class="fact-row"><dt>初回インストール</dt><dd>カスタムプロファイルがない場合、v1.4.5 候補版は 127.0.0.1 の設定例を 3 件（HTTP 8080、SOCKS5 1080、HTTP 7890）追加します。いずれも無効の状態です。お使いのローカルソフトに合わせてプロトコルとポートを編集してください。更新や削除をしても設定例は再追加されません。</dd></div>
+<div class="fact-row"><dt>初回インストール</dt><dd>カスタムプロファイルがない場合、v1.4.5は 127.0.0.1 の設定例を 3 件（HTTP 8080、SOCKS5 1080、HTTP 7890）追加します。いずれも無効の状態です。お使いのローカルソフトに合わせてプロトコルとポートを編集してください。更新や削除をしても設定例は再追加されません。</dd></div>
 <div class="fact-row"><dt>必要なブラウザ</dt><dd>パソコン版 Chrome 114 以降。Manifest V3 の Service Worker を使用します。</dd></div>
 <div class="fact-row"><dt>ライセンスと料金</dt><dd>MIT ライセンス。無料で利用でき、ソースコードも公開しています。</dd></div>
 <div class="fact-row"><dt>データの保存先</dt><dd>プロファイルは現在の Chrome プロファイルの <code>chrome.storage.local</code> に保存します。ProxyFox のクラウドアカウントや同期サービスはありません。</dd></div>
 <div class="fact-row"><dt>外部コード</dt><dd>リモートでホストされるコード、広告、アクセス解析スクリプトは使用しません。</dd></div>
-<div class="fact-row"><dt>インポートとエクスポート</dt><dd>ProxyFox はバージョン情報を含む JSON を使用します。v1.4.5 候補版では競合を確認し、統合、置き換え、キャンセルを選べます。初期設定ではインポート後も現在の接続を維持します。プロファイルの更新で接続先が変わる場合、以前の認証情報は引き継ぎません。平文の認証情報を含めるよう明示的に指定しない限り、ユーザー名とパスワードはエクスポートされません。</dd></div>
-<div class="fact-row"><dt>リリース候補版の対応言語</dt><dd>表示言語は中国語（簡体字・繁体字）、英語、日本語、韓国語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、ロシア語、ベトナム語、インドネシア語の 12 言語です。</dd></div></dl>
+<div class="fact-row"><dt>インポートとエクスポート</dt><dd>ProxyFox はバージョン情報を含む JSON を使用します。v1.4.5では競合を確認し、統合、置き換え、キャンセルを選べます。初期設定ではインポート後も現在の接続を維持します。プロファイルの更新で接続先が変わる場合、以前の認証情報は引き継ぎません。平文の認証情報を含めるよう明示的に指定しない限り、ユーザー名とパスワードはエクスポートされません。</dd></div>
+<div class="fact-row"><dt>表示言語</dt><dd>表示言語は中国語（簡体字・繁体字）、英語、日本語、韓国語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、ロシア語、ベトナム語、インドネシア語の 12 言語です。</dd></div></dl>
 <h2 id="permissions">Chrome の権限とその目的</h2>
 <table class="comparison-table"><thead>
 <tr><th>権限</th><th>使用する目的</th><th>使用しない目的</th></tr></thead><tbody>
@@ -181,7 +181,7 @@
 <h3>向いていない用途</h3>
 <p>URL による自動切り替え、PAC ルールの実行、プロキシサービスの購入、OS 全体を対象とする VPN、タブごとのプロキシ指定。</p>
 </section></div>
-<p>v1.4.5 候補版では、テスト先が直接接続の対象と判明した場合、リクエストを送信せずにテストを省略します。その場合、プロキシは検証できません。リダイレクトは追跡しません。テスト先に到達しただけでは出口 IP アドレスは確認できません。テスト中は対象の設定を一時的に適用し、終了後に元の設定への復元を試みます。TLS 証明書の検証を省略することはありません。</p>
+<p>v1.4.5では、テスト先が直接接続の対象と判明した場合、リクエストを送信せずにテストを省略します。その場合、プロキシは検証できません。リダイレクトは追跡しません。テスト先に到達しただけでは出口 IP アドレスは確認できません。テスト中は対象の設定を一時的に適用し、終了後に元の設定への復元を試みます。TLS 証明書の検証を省略することはありません。</p>
 <h2 id="official">公式情報</h2>
 <ul class="source-list">
 <li><a href="https://github.com/wzfukui/ProxyFox">GitHub のソースコード</a></li>

@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -144,20 +144,19 @@
 <p>Prüfen Sie die aktive Konfiguration Ihres Clash-Clients. Die <a href="https://wiki.metacubex.one/en/config/inbound/port/">offizielle Portübersicht von Mihomo</a> nennt beispielsweise <code>port</code> für HTTP, <code>socks-port</code> für SOCKS und <code>mixed-port</code> für HTTP und SOCKS5.</p>
 <p>Bei <code>mixed-port: 7890</code> funktioniert das HTTP-Beispiel oben. Wählen Sie bei <code>socks-port: 7890</code> stattdessen SOCKS5. Die Ports für Dashboard und API gehören nicht ins Proxyprofil.</p>
 <h2 id="setup">Profil in ProxyFox hinzufügen und aktivieren</h2>
-<p class="locale-note">Die deutschen Schaltflächenbezeichnungen beziehen sich auf den Release Candidate v1.4.5. Die Version v1.4.3 im Chrome Web Store hat noch keine deutsche Oberfläche.</p>
 <ol>
-<li>Öffnen Sie ProxyFox und wählen Sie „Proxys verwalten“. Klicken Sie in der Version v1.4.3 aus dem Chrome Web Store auf „Proxy hinzufügen“, um die Einstellungen manuell einzugeben.</li>
+<li>Öffnen Sie ProxyFox und wählen Sie „Proxys verwalten“. Bearbeiten Sie ein Beispiel oder klicken Sie auf „Proxy hinzufügen“, um die Einstellungen manuell einzugeben.</li>
 <li>Geben Sie dem Profil einen eindeutigen Namen wie „Lokal HTTP 8080“. Wählen Sie das Protokoll und geben Sie Host und Port getrennt ein. Lassen Sie im Hostfeld <code>http://</code> und den Pfad weg.</li>
 <li>Geben Sie Anmeldedaten nur an, wenn der lokale HTTP- oder HTTPS-Dienst sie benötigt. Chrome unterstützt keine Anmeldung bei SOCKS4- oder SOCKS5-Proxys. Siehe <a href="/de/guides/socks5-proxy-chrome/">SOCKS5 in Chrome einrichten und Einschränkungen beachten</a>.</li>
 <li>Klicken Sie auf „Speichern“, um das Profil für den Test zu behalten. Wenn Sie es verwenden möchten, wählen Sie es im Popup der Erweiterung aus. Wechseln Sie zum vorherigen Modus zurück, bevor Sie das lokale Programm schließen.</li></ol>
-<div class="callout"><strong>Beispiele im Release Candidate v1.4.5</strong> Die drei bearbeitbaren Beispiele oben erscheinen nur bei einer Erstinstallation ohne eigene Profile. Sie bleiben inaktiv, bis Sie eines auswählen. Bei Updates kommen keine Beispiele hinzu. Gelöschte Beispiele bleiben gelöscht.</div>
+<div class="callout"><strong>Drei Beispiele bei der Erstinstallation</strong> Die drei bearbeitbaren Beispiele oben erscheinen nur bei einer Erstinstallation ohne eigene Profile. Sie bleiben inaktiv, bis Sie eines auswählen. Bei Updates kommen keine Beispiele hinzu. Gelöschte Beispiele bleiben gelöscht.</div>
 <h2 id="verify">So prüfen Sie, ob eine Anfrage den Proxy erreicht hat</h2>
 <p>Mit <code>127.0.0.1</code> als Proxyhost teilen Sie Chrome mit, wo der Proxy läuft. Wenn Sie <code>http://127.0.0.1:8080/</code> in einem Tab öffnen, ist der eigene Computer das Ziel. Nach den <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Proxyregeln von Chromium</a> gehen Anfragen an Loopback-Adressen normalerweise direkt ans Ziel. Ein Aufruf dieser Adresse belegt daher keine Weiterleitung über den Proxy.</p>
 <ol>
 <li>Wählen Sie eine vertrauenswürdige externe HTTPS-URL, die ohne Weiterleitung antwortet. Prüfen Sie in der globalen und der profilspezifischen <a href="/de/guides/proxy-bypass-list/">Ausnahmeliste</a>, ob eine Regel greift. Für den Test darf keine zutreffen.</li>
 <li>Klicken Sie auf „Verbindung testen“. Der Test ändert kurzzeitig die Proxyeinstellungen von Chrome. Das kann andere Tabs betreffen. Prüfen Sie nach dem Test, ob die vorherigen Einstellungen wieder gelten.</li>
 <li>Suchen Sie im Verbindungsprotokoll Ihres Programms nach Zielhost und Testzeit. Eine passende Anfrage bestätigt, dass der lokale Dienst sie empfangen hat. Die Regeln des Programms bestimmen den weiteren Weg.</li></ol>
-<p>Dass das Ziel erreichbar ist, belegt allein noch nicht, welche Route Chrome verwendet hat. Die Store-Version v1.4.3 meldet unter Umständen auch bei einer Direktverbindung Erfolg. Der Release Candidate v1.4.5 überspringt erkannte Ausnahmen ohne Anfrage. Sein Test folgt keinen Weiterleitungen.</p>
+<p>Ein erreichbares Ziel belegt nicht, welche Route Chrome genutzt hat. Erkennt ProxyFox eine Ausnahme, überspringt es den Test, ohne eine Anfrage zu senden. Der Test folgt keinen Weiterleitungen.</p>
 <h2 id="errors">Was tun, wenn die Verbindung fehlschlägt?</h2>
 <ul>
 <li><strong><code>ERR_PROXY_CONNECTION_FAILED</code>.</strong> Prüfen Sie, ob das Programm läuft, unter <code>127.0.0.1</code> Verbindungen annimmt und nach einem Neustart noch denselben Port verwendet.</li>

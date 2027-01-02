@@ -44,7 +44,7 @@
       "breadcrumb": {
         "@id": "https://proxyfox.io/id/product-facts/#breadcrumb"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/id/#extension"
       }
@@ -116,7 +116,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -149,7 +149,7 @@
 <p class="eyebrow">Fakta produk yang bisa diverifikasi</p>
 <h1>Fakta produk ProxyFox</h1>
 <p>Periksa fitur, izin, pengelolaan data, dan batasan produk berdasarkan kode sumber publik, manifes ekstensi, dan kebijakan privasi.</p>
-<div class="article-meta"><span>Diperbarui 2027-01-02</span><span>Dikelola oleh ProxyFox</span><span>Chrome Web Store v1.4.3 · v1.4.5 sedang ditinjau</span></div></div></div>
+<div class="article-meta"><span>Diperbarui 2027-01-03</span><span>Dikelola oleh ProxyFox</span><span>Chrome Web Store · v1.4.5</span></div></div></div>
 </section>
 <div class="container article-layout">
 <article class="article-body">
@@ -157,13 +157,13 @@
 <p>ProxyFox adalah ekstensi Manifest V3 gratis dan bersumber terbuka untuk Chrome di komputer. Gunakan ProxyFox untuk mengatur dan mengganti server proksi yang Anda kendalikan. ProxyFox tidak menjual akses proksi dan bukan VPN.</p></div>
 <h2 id="facts">Fakta utama</h2><dl class="fact-ledger">
 <div class="fact-row"><dt>Mode</dt><dd>Koneksi langsung, Proksi sistem, HTTP, HTTPS, SOCKS4, dan SOCKS5. Chrome tidak mendukung autentikasi SOCKS4 atau SOCKS5.</dd></div>
-<div class="fact-row"><dt>Pemasangan pertama</dt><dd>Jika belum ada profil khusus, kandidat rilis v1.4.5 menambahkan tiga contoh profil 127.0.0.1 yang tidak aktif (HTTP 8080, SOCKS5 1080, HTTP 7890). Sesuaikan protokol dan port dengan aplikasi lokal Anda. Contoh tidak ditambahkan lagi saat Anda memperbarui ekstensi atau menghapus profil.</dd></div>
+<div class="fact-row"><dt>Pemasangan pertama</dt><dd>Jika belum ada profil khusus, ProxyFox v1.4.5 menambahkan tiga contoh profil 127.0.0.1 yang tidak aktif (HTTP 8080, SOCKS5 1080, HTTP 7890). Sesuaikan protokol dan port dengan aplikasi lokal Anda. Contoh tidak ditambahkan lagi saat Anda memperbarui ekstensi atau menghapus profil.</dd></div>
 <div class="fact-row"><dt>Persyaratan browser</dt><dd>Chrome 114 atau yang lebih baru di komputer, dengan service worker Manifest V3.</dd></div>
 <div class="fact-row"><dt>Lisensi dan harga</dt><dd>Lisensi MIT, gratis digunakan, dan kode sumber tersedia untuk umum.</dd></div>
 <div class="fact-row"><dt>Lokasi data</dt><dd>Profil disimpan di <code>chrome.storage.local</code> pada profil Chrome saat ini. ProxyFox tidak memiliki akun cloud atau layanan sinkronisasi.</dd></div>
 <div class="fact-row"><dt>Kode eksternal</dt><dd>Tidak ada kode yang dimuat dari server jarak jauh, iklan, atau skrip analitik.</dd></div>
-<div class="fact-row"><dt>Impor dan ekspor</dt><dd>ProxyFox menggunakan format JSON dengan nomor versi. Pada kandidat rilis v1.4.5, Anda bisa meninjau konflik, menggabungkan atau mengganti data, atau membatalkan impor. Secara default, impor mempertahankan koneksi saat ini. Jika alamat tujuan koneksi berubah, profil yang diperbarui tidak akan mewarisi kredensial lama. Ekspor tidak menyertakan nama pengguna dan sandi kecuali Anda secara eksplisit memilih untuk menyertakan kredensial sebagai teks biasa.</dd></div>
-<div class="fact-row"><dt>Bahasa di kandidat rilis</dt><dd>Antarmuka tersedia dalam 12 bahasa, yaitu Mandarin Sederhana, Mandarin Tradisional, Inggris, Jepang, Korea, Spanyol, Portugis Brasil, Jerman, Prancis, Rusia, Vietnam, dan Indonesia.</dd></div></dl>
+<div class="fact-row"><dt>Impor dan ekspor</dt><dd>ProxyFox menggunakan format JSON dengan nomor versi. Pada versi v1.4.5, Anda bisa meninjau konflik, menggabungkan atau mengganti data, atau membatalkan impor. Secara default, impor mempertahankan koneksi saat ini. Jika alamat tujuan koneksi berubah, profil yang diperbarui tidak akan mewarisi kredensial lama. Ekspor tidak menyertakan nama pengguna dan sandi kecuali Anda secara eksplisit memilih untuk menyertakan kredensial sebagai teks biasa.</dd></div>
+<div class="fact-row"><dt>Bahasa antarmuka</dt><dd>Antarmuka tersedia dalam 12 bahasa, yaitu Mandarin Sederhana, Mandarin Tradisional, Inggris, Jepang, Korea, Spanyol, Portugis Brasil, Jerman, Prancis, Rusia, Vietnam, dan Indonesia.</dd></div></dl>
 <h2 id="permissions">Alasan ProxyFox meminta izin Chrome</h2>
 <table class="comparison-table"><thead>
 <tr><th>Izin</th><th>Digunakan untuk</th><th>Tidak digunakan untuk</th></tr></thead><tbody>
@@ -181,7 +181,7 @@
 <h3>Tidak cocok untuk</h3>
 <p>Mengganti proksi otomatis berdasarkan URL, menjalankan aturan PAC, membeli akses proksi, menggunakan VPN untuk seluruh sistem operasi, atau menetapkan proksi berbeda untuk tiap tab.</p>
 </section></div>
-<p>Pada kandidat rilis v1.4.5, jika ProxyFox mendeteksi bahwa tujuan diakses tanpa proksi, pengujian dilewati tanpa mengirim permintaan sehingga proksi tidak bisa diverifikasi. Uji tidak mengikuti pengalihan. Keberhasilan mengakses tujuan saja belum membuktikan IP keluar yang digunakan. ProxyFox menerapkan setelan yang diuji untuk sementara, lalu mencoba memulihkan setelan sebelumnya. Pemeriksaan sertifikat TLS selalu dilakukan.</p>
+<p>Pada versi v1.4.5, jika ProxyFox mendeteksi bahwa tujuan diakses tanpa proksi, pengujian dilewati tanpa mengirim permintaan sehingga proksi tidak bisa diverifikasi. Uji tidak mengikuti pengalihan. Keberhasilan mengakses tujuan saja belum membuktikan IP keluar yang digunakan. ProxyFox menerapkan setelan yang diuji untuk sementara, lalu mencoba memulihkan setelan sebelumnya. Pemeriksaan sertifikat TLS selalu dilakukan.</p>
 <h2 id="official">Sumber resmi</h2>
 <ul class="source-list">
 <li><a href="https://github.com/wzfukui/ProxyFox">Kode sumber di GitHub</a></li>

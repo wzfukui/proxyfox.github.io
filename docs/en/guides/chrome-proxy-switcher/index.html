@@ -47,7 +47,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -144,7 +144,7 @@
 <li>Run the connection test, then choose Save and use to activate the profile.</li></ol>
 <div class="callout"><strong>Do not paste a full URL into the host field.</strong>Enter only a hostname or IP. Protocol and port have separate controls.</div>
 <h2 id="verify">Verify the result</h2>
-<p>Check the active profile shown in the popup, then visit a test endpoint you trust. The pre-save test temporarily applies the candidate settings and attempts to restore the previous settings. In the v1.4.5 candidate, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP.</p>
+<p>Check the active profile shown in the popup, then visit a test endpoint you trust. The pre-save test temporarily applies the settings being tested and attempts to restore the previous settings. In v1.4.5, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP.</p>
 <h2 id="auth">Authenticated proxies</h2>
 <p>Credentials use <code>chrome.storage.local</code> in the current Chrome profile. ProxyFox supplies them only when the challenge host and port strictly match. Local storage is not an encrypted vault; avoid sensitive credentials in a shared OS account.</p>
 <h2 id="trouble">What to check if something goes wrong</h2>

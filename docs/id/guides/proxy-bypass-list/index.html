@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">Panduan ProxyFox</p>
 <h1>Daftar pengecualian proksi Chrome untuk jaringan lokal, domain, dan CIDR</h1>
 <p>Bisa membuka situs intranet lewat alamat IP, tetapi koneksi lewat nama host masih melalui proksi? Periksa host di kolom alamat. Chrome memilih proksi sebelum menerjemahkan nama host menjadi alamat IP.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Diterbitkan <time datetime="2026-08-30">2026-08-30</time></span><span>Diperbarui <time datetime="2027-01-02">2027-01-02</time></span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Diterbitkan <time datetime="2026-08-30">2026-08-30</time></span><span>Diperbarui <time datetime="2027-01-03">2027-01-03</time></span></div>
 </div></div>
 </section>
 <div class="container article-layout">
@@ -171,7 +171,6 @@ wiki.example.com
 <p>Chrome biasanya terhubung langsung ke alamat loopback seperti <code>localhost</code>, <code>127.0.0.1</code>, dan <code>[::1]</code>. Halaman pengembangan lokal tidak bisa memverifikasi IP keluar proksi. Meski <strong>server proksi</strong> Anda berjalan di <code>127.0.0.1:7890</code>, Chrome memeriksa <strong>URL tujuan</strong> untuk menentukan apakah pengecualian berlaku. Lihat <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">catatan Chromium tentang aturan pengecualian implisit dan rentang IP</a>.</p>
 <p><code>&lt;local&gt;</code> cocok dengan nama host sederhana tanpa titik yang bukan alamat IP. Aturan ini mencakup <code>printer</code>, tetapi tidak mencakup <code>printer.example.com</code> atau rentang IP di LAN Anda. Jika hanya perlu mengakses satu printer, gunakan nama persisnya, <code>printer</code>, agar pengecualian tetap terbatas.</p>
 <h2 id="scope">Bagaimana aturan global dan profil digabungkan?</h2>
-<p class="locale-note">Nama tombol dalam bahasa Indonesia di bawah ini mengacu pada kandidat rilis v1.4.5. Versi v1.4.3 di Chrome Web Store belum memiliki antarmuka bahasa Indonesia.</p>
 <p>Misalnya, Anda memasukkan <code>wiki.example.com</code> ke Pengecualian global dan <code>build.example.com</code> ke profil Kantor. Centang “Gabungkan pengecualian global dengan aturan di bawah” agar profil Kantor mengakses kedua situs secara langsung. Jika centang dihapus, hanya aturan untuk <code>build.example.com</code> yang berlaku di profil Kantor.</p>
 <p id="limits">Jika situs tiba-tiba diakses langsung, periksa nama host yang sama persis dan pola karakter pengganti yang tumpang tindih di kedua daftar. Aturan pengecualian bisa membuat tujuan tertentu diakses tanpa proksi aktif. Aturan ini tidak bisa memilih profil proksi lain berdasarkan situs.</p>
 <h2 id="practice">Bagaimana cara memverifikasi pengecualian?</h2>
@@ -179,9 +178,9 @@ wiki.example.com
 <li><strong>Pilih dua tujuan.</strong> Di lingkungan uji yang disetujui, pilih satu situs intranet yang harus diakses langsung dan satu situs lain yang harus melalui proksi. Pastikan situs kedua tidak termasuk dalam kedua daftar. Gunakan layanan yang lognya boleh Anda periksa.</li>
 <li><strong>Bandingkan log.</strong> Aktifkan profil dan buka kedua halaman. Pastikan masing-masing server menerima permintaan baru. Log proksi seharusnya mencatat tujuan kedua. Untuk situs yang diakses langsung, permintaan seharusnya hanya tercatat di server tujuan. Halaman yang berhasil dimuat atau entri log yang tidak ditemukan saja belum cukup untuk memastikan rute.</li>
 <li><strong>Periksa pengalihan.</strong> Jika situs intranet mengalihkan Anda ke host login terpisah, Chrome mengevaluasi host itu secara terpisah. Sebelum menambahkan aturan khusus, pastikan apakah lalu lintas login juga harus terhubung langsung.</li></ol>
-<div class="callout"><strong>Versi toko v1.4.3 dan kandidat rilis v1.4.5</strong>
-<p>Di versi toko, uji koneksi bisa berhasil meski permintaan dikirim langsung. Di kandidat rilis v1.4.5, coba ubah tujuan untuk sementara menjadi <code>http://localhost/</code> di “Setelan uji koneksi”. Dengan aturan default Chrome, ProxyFox seharusnya melewati uji tanpa mengubah setelan proksi atau mengirim permintaan. Dalam kondisi ini, proksi tidak bisa diverifikasi. Setelah itu, kembalikan URL uji seperti semula.</p>
-<p>Untuk tujuan di luar aturan pengecualian, versi kandidat menerapkan profil untuk sementara dan tidak mengikuti pengalihan. Hasil penerapan setelan, akses ke tujuan, dan pemulihan setelan dilaporkan secara terpisah. Tidak satu pun dari ketiga hasil ini membuktikan IP keluar yang digunakan.</p></div>
+<div class="callout"><strong>Periksa aturan pengecualian dengan localhost</strong>
+<p>Di versi v1.4.5, coba ubah tujuan untuk sementara menjadi <code>http://localhost/</code> di “Setelan uji koneksi”. Dengan aturan default Chrome, ProxyFox seharusnya melewati uji tanpa mengubah setelan proksi atau mengirim permintaan. Dalam kondisi ini, proksi tidak bisa diverifikasi. Setelah itu, kembalikan URL uji seperti semula.</p>
+<p>Untuk tujuan di luar aturan pengecualian, ProxyFox menerapkan profil untuk sementara dan tidak mengikuti pengalihan. Hasil penerapan setelan, akses ke tujuan, dan pemulihan setelan dilaporkan secara terpisah. Tidak satu pun dari ketiga hasil ini membuktikan IP keluar yang digunakan.</p></div>
 <h2 id="next">Pemecahan masalah terkait</h2>
 <p>Periksa <a href="/id/guides/chrome-local-proxy/">alamat, protokol, dan port proksi lokal</a> atau baca <a href="/id/guides/socks5-proxy-chrome/">panduan penyiapan SOCKS5 di Chrome dan batasan autentikasi</a>. Jika situs kedua juga gagal diakses, <a href="/id/guides/chrome-proxy-not-working/">telusuri masalah koneksi proksi Chrome</a>. Untuk HTTP 407, periksa <a href="/id/guides/chrome-proxy-authentication-407/">autentikasi proksi</a>.</p>
 <a class="all-guides" href="/id/#guides">← Lihat semua panduan</a>

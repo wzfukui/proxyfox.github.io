@@ -45,12 +45,12 @@
       "isPartOf": {
         "@id": "https://proxyfox.io/#site"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/ja/#extension"
       },
       "mentions": {
-        "@id": "https://proxyfox.io/ja/#candidate"
+        "@id": "https://proxyfox.io/ja/#release"
       }
     },
     {
@@ -102,7 +102,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -119,12 +119,12 @@
     },
     {
       "@type": "MediaObject",
-      "@id": "https://proxyfox.io/ja/#candidate",
-      "name": "v1.4.5 リリース候補版の ZIP をダウンロード",
+      "@id": "https://proxyfox.io/ja/#release",
+      "name": "v1.4.5の ZIP をダウンロード",
       "version": "1.4.5",
       "encodingFormat": "application/zip",
       "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
-      "description": "Chrome ウェブストア版 v1.4.3 · v1.4.5 は審査中 v1.4.5 候補版では 7 言語を追加。初回インストール時に編集可能なローカル設定例が 3 件用意されます。自動で有効になることはありません。インポート前には競合を確認でき、何も変更せずにキャンセルすることもできます。",
+      "description": "Chrome Web Store · v1.4.5 v1.4.5 で 7 言語を追加しました。初回インストール時に用意される 3 つのローカルプロキシの設定例は、編集してから選択すると有効になります。インポート前に競合を確認し、設定を変えずにキャンセルできます。",
       "inLanguage": [
         "zh-CN",
         "en",
@@ -199,11 +199,11 @@
 <h1>パソコン版 Chrome でプロキシを切り替え</h1>
 <p class="hero-lead">ProxyFox はパソコン版 Chrome 向けのオープンソース拡張機能です。お手持ちの HTTP・HTTPS・SOCKS プロキシを切り替えられます。ブロック回避用のブラウザではなく、プロキシサービスも提供しません。</p>
 <p class="mobile-install">スマートフォンでご覧の方は、パソコンの Chrome で proxyfox.io/ja/ を開いてインストールしてください。</p>
-<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-ja">Chrome ウェブストアで v1.4.3 を見る <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">ソースコードを見る</a></div>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-ja">Chrome ウェブストアで v1.4.5 を見る <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">ソースコードを見る</a></div>
 <ul class="trust-strip">
 <li>無料・オープンソース</li>
 <li>広告・アクセス解析なし</li>
-<li>候補版は 12 言語に対応</li>
+<li>12 言語に対応</li>
 <li>設定はローカルに保存</li></ul></div>
 <div aria-label="プロキシ切り替えの流れ" class="control-panel">
 <div class="panel-head"><span>プロキシの切り替え処理</span><span class="panel-status">適用済み</span></div>
@@ -251,7 +251,7 @@
 <li>テスト先とタイムアウトを指定可能</li>
 <li>初期設定では認証情報を除いてエクスポート</li></ul></div>
 <figure class="product-frame">
-<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="ProxyFox のプロキシプロファイル管理画面" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>v1.4.5 候補版 · 初回インストール時の設定例です。ストア版 v1.4.3 では手動で追加してください。</figcaption></figure></div>
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="ProxyFox のプロキシプロファイル管理画面" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>v1.4.5 の初回インストール時に用意される 3 つの設定例。いずれも編集でき、初期状態では無効です。</figcaption></figure></div>
 </section>
 <section class="section" id="features">
 <div class="container">
@@ -265,7 +265,7 @@
 </article>
 <article class="feature-card"><span class="feature-mark">テスト</span>
 <h3>保存前に接続をテスト</h3>
-<p>v1.4.5 候補版では、設定の適用、テスト先への到達、元の設定への復元の結果を個別に表示します。直接接続の対象にはリクエストを送信しません。リダイレクトは追跡せず、出口 IP アドレスの確認も行いません。</p>
+<p>v1.4.5では、設定の適用、テスト先への到達、元の設定への復元の結果を個別に表示します。直接接続の対象にはリクエストを送信しません。リダイレクトは追跡せず、出口 IP アドレスの確認も行いません。</p>
 </article>
 <article class="feature-card"><span class="feature-mark">ルール</span>
 <h3>読みやすい直接接続ルール</h3>
@@ -280,7 +280,7 @@
 <p>Chrome 114 以降で Service Worker を使用して動作します。外部サーバーからコードを読み込むことはありません。</p>
 </article>
 <article class="feature-card"><span class="feature-mark">I18N</span>
-<h3>リリース候補版は 12 言語に対応</h3>
+<h3>12 言語に対応</h3>
 <p>中国語（簡体字・繁体字）、英語、日本語、韓国語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、ロシア語、ベトナム語、インドネシア語。</p>
 </article></div></div>
 </section>
@@ -371,10 +371,10 @@
 <div class="container cta-grid">
 <div>
 <h2>信頼できるプロファイルを選んで、切り替えを始めましょう。</h2>
-<p class="version-status">Chrome ウェブストア版 v1.4.3 · v1.4.5 は審査中</p>
-<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">v1.4.5 リリース候補版の ZIP をダウンロード</a> · 324,775 バイト · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
-<p class="release-note">v1.4.5 候補版では 7 言語を追加。初回インストール時に編集可能なローカル設定例が 3 件用意されます。自動で有効になることはありません。インポート前には競合を確認でき、何も変更せずにキャンセルすることもできます。</p></div>
-<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-ja">Chrome ウェブストアで v1.4.3 を見る ↗</a></div></div>
+<p class="version-status">Chrome Web Store · v1.4.5</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">v1.4.5の ZIP をダウンロード</a> · 324,775 バイト · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">v1.4.5 で 7 言語を追加しました。初回インストール時に用意される 3 つのローカルプロキシの設定例は、編集してから選択すると有効になります。インポート前に競合を確認し、設定を変えずにキャンセルできます。</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-ja">Chrome ウェブストアで v1.4.5 を見る ↗</a></div></div>
 </section>
 </main>
 <footer class="site-footer">

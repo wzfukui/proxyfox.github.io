@@ -47,7 +47,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -134,7 +134,6 @@
 <h3>Cấu hình tùy chỉnh</h3>
 <p>ProxyFox thiết lập Chrome theo giao thức, địa chỉ máy chủ và cổng bạn nhập, cùng thông tin xác thực nếu có. Cài đặt chỉ áp dụng trong môi trường Chrome này, không ảnh hưởng đến mạng của toàn hệ điều hành.</p>
 <h2 id="create">Tạo cấu hình đầu tiên</h2>
-<p class="locale-note">Tên các nút bằng tiếng Việt dưới đây là của bản ứng viên phát hành v1.4.5. Bản v1.4.3 trên Chrome Web Store chưa có giao diện tiếng Việt.</p>
 <p>Bạn đang dùng ứng dụng proxy trên máy tính này? Trước khi kiểm tra, hãy <a href="/vi/guides/chrome-local-proxy/">đặt cấu hình trên Chrome cho khớp với cổng và giao thức ứng dụng đang dùng tại 127.0.0.1</a>. Chỉ biết số cổng 7890 thì chưa thể chọn đúng giao thức.</p>
 <ol>
 <li>Mở cài đặt ProxyFox và chọn Thêm proxy.</li>
@@ -145,7 +144,7 @@
 <li>Kiểm tra kết nối, sau đó chọn Lưu và dùng để kích hoạt cấu hình.</li></ol>
 <div class="callout"><strong>Đừng dán URL đầy đủ vào ô địa chỉ máy chủ.</strong>Chỉ nhập tên máy chủ hoặc IP. Giao thức và cổng có ô riêng.</div>
 <h2 id="verify">Xác minh kết quả</h2>
-<p>Kiểm tra cấu hình đang dùng trong cửa sổ bật lên rồi truy cập địa chỉ kiểm tra đáng tin cậy. Khi kiểm tra trước khi lưu, tiện ích tạm áp dụng cấu hình cần thử rồi thử khôi phục cài đặt trước đó. Trong bản v1.4.5 chờ duyệt, nếu phát hiện địa chỉ đích không đi qua proxy, tiện ích sẽ bỏ qua bước kiểm tra, không gửi yêu cầu và không thể xác minh proxy. Quá trình kiểm tra không đi theo chuyển hướng. Chỉ kết nối được đến đích thì chưa thể xác minh IP đầu ra.</p>
+<p>Kiểm tra cấu hình đang dùng trong cửa sổ bật lên rồi truy cập địa chỉ kiểm tra đáng tin cậy. Khi kiểm tra trước khi lưu, tiện ích tạm áp dụng cấu hình cần thử rồi thử khôi phục cài đặt trước đó. Trong bản v1.4.5, nếu phát hiện địa chỉ đích không đi qua proxy, tiện ích sẽ bỏ qua bước kiểm tra, không gửi yêu cầu và không thể xác minh proxy. Quá trình kiểm tra không đi theo chuyển hướng. Chỉ kết nối được đến đích thì chưa thể xác minh IP đầu ra.</p>
 <h2 id="auth">Proxy yêu cầu xác thực</h2>
 <p>Thông tin xác thực được lưu trong <code>chrome.storage.local</code> của hồ sơ Chrome hiện tại. ProxyFox chỉ cung cấp thông tin này khi địa chỉ máy chủ và cổng trong yêu cầu xác thực khớp chính xác. Bộ nhớ cục bộ không phải là kho được mã hóa. Tránh lưu thông tin xác thực nhạy cảm khi dùng chung tài khoản hệ điều hành.</p>
 <h2 id="trouble">Thứ tự khắc phục sự cố</h2>

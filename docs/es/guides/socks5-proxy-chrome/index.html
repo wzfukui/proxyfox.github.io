@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Configuración del proxy SOCKS5 en Chrome y límites de autenticación</h1>
 <p>Chrome puede usar un proxy SOCKS5, pero no puede autenticarse con usuario y contraseña ante ese proxy. Antes de introducir datos, comprueba los requisitos del servidor al que se conectará Chrome.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Actualizado el 2027-01-02</span><span>Guía técnica · 4 min</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Actualizado el 2027-01-03</span><span>Guía técnica · 4 min</span></div>
 </div>
 </div>
 </section>
@@ -155,20 +155,19 @@
 </tbody>
 </table>
 <h2 id="configure">Configura el perfil en Chrome</h2>
-<p class="locale-note">Los nombres de los botones en español que verás a continuación corresponden a la versión candidata v1.4.5. La versión v1.4.3 disponible en Chrome Web Store aún no tiene interfaz en español.</p>
 <ol>
 <li>Abre ProxyFox, selecciona <strong>Gestionar proxies</strong> y después <strong>Añadir proxy</strong>. Dale al perfil un nombre fácil de reconocer.</li>
 <li>Elige <strong>SOCKS5</strong>. Introduce solo el nombre de host o la IP, sin <code>socks5://</code> ni puerto. Escribe el puerto en su propio campo.</li>
 <li>Revisa las excepciones del perfil. Si está marcada la opción <strong>Añadir las excepciones globales a las de este perfil</strong>, Chrome también se conectará directamente a los servidores que coincidan con las reglas globales.</li>
 <li>Prueba el perfil como se explica a continuación. Elige <strong>Guardar</strong> para conservarlo y usarlo más adelante o <strong>Guardar y activar</strong> para que Chrome empiece a usarlo ahora.</li>
 </ol>
-<div class="callout"><strong>¿Qué versión usas?</strong>La versión v1.4.3 de Chrome Web Store muestra los campos de credenciales incluso para SOCKS. Déjalos vacíos. La versión candidata v1.4.5 desactiva esos campos para SOCKS4 y SOCKS5. Entre los ejemplos de la primera instalación hay un perfil SOCKS5 local en el puerto 1080. Permanece inactivo hasta que lo seleccionas.</div>
+<div class="callout"><strong>Deja en blanco las credenciales de SOCKS</strong>Chrome no admite la autenticación de proxies SOCKS4 ni SOCKS5, por lo que ProxyFox desactiva los campos de credenciales para ambos protocolos. El ejemplo local de SOCKS5 del puerto 1080 está desactivado al instalar la extensión por primera vez.</div>
 <h2 id="auth">Por qué fallan el usuario y la contraseña con SOCKS5</h2>
 <p>SOCKS5 permite la autenticación, pero Chrome no la admite en su implementación de SOCKS. Esta limitación también afecta a SOCKS4. La <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">documentación de Chromium sobre proxies</a> describe los métodos compatibles con cada protocolo.</p>
 <p>Si es obligatorio usar contraseña, pregunta al proveedor o al administrador si ofrece un proxy HTTP o HTTPS con autenticación. Usa exactamente el protocolo y el puerto que te indiquen. Cambiar el protocolo en el menú desplegable no convierte un servidor SOCKS5 en un proxy HTTP.</p>
 <h2 id="verify">Qué demuestra la prueba</h2>
 <p>En <strong>Ajustes de prueba</strong>, elige una dirección HTTPS de confianza que responda directamente con un código de éxito, como 200 o 204. Evita páginas de inicio de sesión, redirecciones y direcciones incluidas en las listas de excepciones. Selecciona <strong>Probar conexión</strong> cuando un cambio breve en los ajustes de proxy del perfil de Chrome no vaya a interrumpir el trabajo en otras pestañas.</p>
-<p>En v1.4.3, una solicitud puede tener éxito aunque haya ido directamente al destino. La versión candidata v1.4.5 omite la solicitud si detecta una ruta directa y no sigue redirecciones. Al probar un perfil, muestra tres resultados por separado.</p>
+<p>La versión 1.4.5 omite la solicitud si detecta una ruta directa y no sigue redirecciones. Al probar un perfil, muestra tres resultados por separado.</p>
 <ul>
 <li><strong>Ajustes aplicados</strong> indica que Chrome aceptó los ajustes temporales.</li>
 <li><strong>Destino accesible</strong> indica que la URL de prueba devolvió una respuesta HTTP de éxito. Este resultado por sí solo no confirma la IP de salida.</li>

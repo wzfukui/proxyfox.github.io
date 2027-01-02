@@ -47,7 +47,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -134,7 +134,6 @@
 <h3>Profil khusus</h3>
 <p>ProxyFox mengatur Chrome sesuai protokol, host, port, dan kredensial opsional yang Anda masukkan. Setelan tersebut hanya berlaku di lingkungan Chrome ini dan tidak mengubah jaringan seluruh sistem operasi.</p>
 <h2 id="create">Buat profil pertama</h2>
-<p class="locale-note">Nama tombol dalam bahasa Indonesia di bawah ini mengacu pada kandidat rilis v1.4.5. Versi v1.4.3 di Chrome Web Store belum memiliki antarmuka bahasa Indonesia.</p>
 <p>Menggunakan klien di komputer ini? <a href="/id/guides/chrome-local-proxy/">Cocokkan profil Chrome dengan layanan lokal di 127.0.0.1</a> sebelum menguji. Nomor port 7890 saja tidak cukup untuk menentukan protokol.</p>
 <ol>
 <li>Buka setelan ProxyFox dan pilih Tambah proksi.</li>
@@ -145,7 +144,7 @@
 <li>Jalankan uji koneksi, lalu pilih “Simpan dan aktifkan” untuk langsung menggunakan profil.</li></ol>
 <div class="callout"><strong>Jangan tempel URL lengkap di kolom host.</strong>Masukkan nama host atau IP saja. Protokol dan port memiliki kolom tersendiri.</div>
 <h2 id="verify">Periksa hasilnya</h2>
-<p>Periksa profil aktif di menu pop-up, lalu kunjungi alamat uji tepercaya. Uji sebelum menyimpan menerapkan setelan baru untuk sementara, lalu mencoba memulihkan setelan sebelumnya. Pada kandidat rilis v1.4.5, jika ProxyFox mendeteksi bahwa tujuan diakses tanpa proksi, pengujian dilewati tanpa mengirim permintaan sehingga proksi tidak bisa diverifikasi. Uji tidak mengikuti pengalihan. Keberhasilan mengakses tujuan saja belum membuktikan IP keluar yang digunakan.</p>
+<p>Periksa profil aktif di menu pop-up, lalu kunjungi alamat uji tepercaya. Uji sebelum menyimpan menerapkan setelan baru untuk sementara, lalu mencoba memulihkan setelan sebelumnya. Pada versi v1.4.5, jika ProxyFox mendeteksi bahwa tujuan diakses tanpa proksi, pengujian dilewati tanpa mengirim permintaan sehingga proksi tidak bisa diverifikasi. Uji tidak mengikuti pengalihan. Keberhasilan mengakses tujuan saja belum membuktikan IP keluar yang digunakan.</p>
 <h2 id="auth">Proksi dengan autentikasi</h2>
 <p>Kredensial disimpan di <code>chrome.storage.local</code> pada profil Chrome saat ini. ProxyFox hanya memberikannya jika host dan port dalam permintaan autentikasi sama persis dengan setelan proksi. Penyimpanan lokal ini tidak berfungsi sebagai brankas terenkripsi. Hindari menyimpan kredensial sensitif di akun sistem operasi yang digunakan bersama.</p>
 <h2 id="trouble">Urutan pemecahan masalah</h2>

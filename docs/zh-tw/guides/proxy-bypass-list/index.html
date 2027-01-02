@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">ProxyFox 技術指南</p>
 <h1>Chrome 代理白名單怎麼設定？內網直連、網域和 CIDR 規則</h1>
 <p>同一台內網伺服器，用 IP 可以直連，換成網域卻經過代理？先看網址列裡的主機名稱。Chrome 判斷是否略過代理時，還沒透過 DNS 將網域解析成 IP。</p>
-<div class="article-meta"><span>ProxyFox</span><span>發布於 <time datetime="2026-08-30">2026-08-30</time></span><span>更新於 <time datetime="2027-01-02">2027-01-02</time></span></div>
+<div class="article-meta"><span>ProxyFox</span><span>發布於 <time datetime="2026-08-30">2026-08-30</time></span><span>更新於 <time datetime="2027-01-03">2027-01-03</time></span></div>
 </div></div>
 </section>
 <div class="container article-layout">
@@ -178,9 +178,9 @@ wiki.example.com
 <li><strong>選兩個網址。</strong>找一個應該直連的內部網站，再找一個應該經過代理的網站。確認後者不在兩份白名單中。請只測試你獲准存取且能查看記錄的服務。</li>
 <li><strong>比對連線記錄。</strong>啟用要測試的設定，分別開啟兩個網頁，並確認伺服器收到新的要求。代理記錄中應該看得到對照網站，直連網站則應只在目標伺服器留下對應記錄。單憑網頁能開啟或少了一筆記錄，都無法確認實際路徑。</li>
 <li><strong>檢查重新導向。</strong>如果開啟文件網站後，網頁重新導向另一台登入伺服器，Chrome 會重新比對新主機。請先確認登入服務是否也應直連，再決定是否需要為它新增一條精確的規則。</li></ol>
-<div class="callout"><strong>商店版 v1.4.3 與候選版 v1.4.5</strong>
-<p>商店版的連線測試即使成功，仍有可能是直連。使用 v1.4.5 候選版時，可以在「測試設定」中暫時將目標改成 <code>http://localhost/</code>。依預設規則，應會顯示已略過測試，不會切換代理或送出測試要求，因此無法驗證代理。試完請將測試網址改回原值。</p>
-<p>若目標不符合直連規則，候選版會暫時套用待測設定，測試時不會跟隨重新導向。請分別確認設定是否生效、能否連線至目標，以及是否已還原先前的設定。這三項結果都無法單獨證明要求是從哪個 IP 送出的。</p></div>
+<div class="callout"><strong>用 localhost 檢查直連規則</strong>
+<p>使用 v1.4.5 時，可以在「測試設定」中暫時將目標改成 <code>http://localhost/</code>。依預設規則，應會顯示已略過測試，不會切換代理或送出測試要求，因此無法驗證代理。試完請將測試網址改回原值。</p>
+<p>若目標不符合直連規則，ProxyFox 會暫時套用待測設定，測試時不會跟隨重新導向。請分別確認設定是否生效、能否連線至目標，以及是否已還原先前的設定。這三項結果都無法單獨證明要求是從哪個 IP 送出的。</p></div>
 <h2 id="next">相關疑難排解</h2>
 <p>先核對<a href="/zh-tw/guides/chrome-local-proxy/">本機代理的位址、通訊協定和連接埠</a>。使用 SOCKS 時，可參閱 <a href="/zh-tw/guides/socks5-proxy-chrome/">Chrome SOCKS5 設定與驗證限制</a>。如果連對照網站也無法開啟，請繼續<a href="/zh-tw/guides/chrome-proxy-not-working/">查明 Chrome 代理未生效的原因</a>。看到 407 時，請檢查<a href="/zh-tw/guides/chrome-proxy-authentication-407/">代理驗證</a>。</p>
 <a class="all-guides" href="/zh-tw/#guides">← 檢視全部指南</a>

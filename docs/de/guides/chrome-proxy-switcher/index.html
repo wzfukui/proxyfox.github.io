@@ -47,7 +47,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -134,7 +134,6 @@
 <h3>Eigenes Profil</h3>
 <p>ProxyFox richtet Chrome mit Ihren Angaben zu Protokoll, Host, Port und optionalen Anmeldedaten ein. Die Einstellungen gelten nur für diese Chrome-Umgebung. Die Netzwerkeinstellungen des Betriebssystems bleiben unverändert.</p>
 <h2 id="create">Erstes Profil erstellen</h2>
-<p class="locale-note">Die deutschen Schaltflächenbezeichnungen beziehen sich auf den Release Candidate v1.4.5. Die Version v1.4.3 im Chrome Web Store hat noch keine deutsche Oberfläche.</p>
 <p>Läuft der Client auf diesem Computer? <a href="/de/guides/chrome-local-proxy/">Stimmen Sie das Profil in Chrome auf den lokalen Dienst unter 127.0.0.1 ab</a>, bevor Sie testen. Port 7890 allein verrät noch nicht, welches Protokoll Sie wählen sollten.</p>
 <ol>
 <li>Öffnen Sie die ProxyFox-Einstellungen und wählen Sie „Proxy hinzufügen“.</li>
@@ -145,7 +144,7 @@
 <li>Testen Sie die Verbindung und wählen Sie dann „Speichern und aktivieren“, um das Profil zu verwenden.</li></ol>
 <div class="callout"><strong>Fügen Sie keine vollständige URL in das Hostfeld ein.</strong>Geben Sie nur einen Hostnamen oder eine IP-Adresse ein. Für Protokoll und Port gibt es eigene Felder.</div>
 <h2 id="verify">Ergebnis prüfen</h2>
-<p>Prüfen Sie im Popup, welches Profil aktiv ist, und rufen Sie ein vertrauenswürdiges Testziel auf. Der Test vor dem Speichern wendet die neuen Einstellungen kurzzeitig an und versucht danach, die vorherigen Einstellungen wiederherzustellen. Erkennt der Release Candidate v1.4.5, dass Chrome das Ziel direkt aufrufen würde, überspringt er den Test ohne Anfrage. Der Proxy lässt sich dann nicht prüfen. Tests folgen keinen Weiterleitungen. Die Erreichbarkeit des Ziels allein bestätigt die Ausgangs-IP nicht.</p>
+<p>Prüfen Sie im Popup, welches Profil aktiv ist, und rufen Sie ein vertrauenswürdiges Testziel auf. Der Test vor dem Speichern wendet die neuen Einstellungen kurzzeitig an und versucht danach, die vorherigen Einstellungen wiederherzustellen. Erkennt ProxyFox v1.4.5, dass Chrome das Ziel direkt aufrufen würde, überspringt er den Test ohne Anfrage. Der Proxy lässt sich dann nicht prüfen. Tests folgen keinen Weiterleitungen. Die Erreichbarkeit des Ziels allein bestätigt die Ausgangs-IP nicht.</p>
 <h2 id="auth">Proxys mit Anmeldung</h2>
 <p>Anmeldedaten liegen in <code>chrome.storage.local</code> im aktuellen Chrome-Profil. ProxyFox übermittelt sie nur, wenn Host und Port der Anmeldeanfrage exakt übereinstimmen. Der lokale Speicher ist kein verschlüsselter Tresor. Vermeiden Sie vertrauliche Anmeldedaten, wenn Sie das Benutzerkonto des Betriebssystems mit anderen teilen.</p>
 <h2 id="trouble">Reihenfolge für die Fehlersuche</h2>

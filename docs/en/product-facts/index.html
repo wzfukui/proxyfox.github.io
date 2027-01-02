@@ -44,7 +44,7 @@
       "breadcrumb": {
         "@id": "https://proxyfox.io/en/product-facts/#breadcrumb"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/en/#extension"
       }
@@ -116,7 +116,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -149,7 +149,7 @@
 <p class="eyebrow">Versions and features</p>
 <h1>ProxyFox product facts</h1>
 <p>Check these details against the source code, the extension manifest and the privacy policy linked below.</p>
-<div class="article-meta"><span>Updated 2027-01-02</span><span>Maintainer: ProxyFox</span><span>Chrome Web Store v1.4.3 · v1.4.5 under review</span></div></div></div>
+<div class="article-meta"><span>Updated 2027-01-03</span><span>Maintainer: ProxyFox</span><span>Chrome Web Store · v1.4.5</span></div></div></div>
 </section>
 <div class="container article-layout">
 <article class="article-body">
@@ -157,13 +157,13 @@
 <p>ProxyFox is a free, open-source Manifest V3 extension for desktop Chrome. It lets you configure and switch between your own proxies. It doesn’t provide proxy servers or act as a VPN.</p></div>
 <h2 id="facts">At a glance</h2><dl class="fact-ledger">
 <div class="fact-row"><dt>Modes</dt><dd>Direct, System, HTTP, HTTPS, SOCKS4, and SOCKS5. Chrome does not support SOCKS4 or SOCKS5 authentication.</dd></div>
-<div class="fact-row"><dt>First install</dt><dd>On first install, the v1.4.5 release candidate adds three disabled examples at 127.0.0.1 (HTTP 8080, SOCKS5 1080 and HTTP 7890) if you have no custom profiles. Adjust the protocol and port to match your local app. Updating the extension or deleting profiles won’t bring the examples back.</dd></div>
+<div class="fact-row"><dt>First install</dt><dd>On first install, ProxyFox v1.4.5 adds three disabled examples at 127.0.0.1 (HTTP 8080, SOCKS5 1080 and HTTP 7890) if you have no custom profiles. Adjust the protocol and port to match your local app. Updating the extension or deleting profiles won’t bring the examples back.</dd></div>
 <div class="fact-row"><dt>Browser requirement</dt><dd>Desktop Chrome 114 or newer; Manifest V3 service worker.</dd></div>
 <div class="fact-row"><dt>License and price</dt><dd>Free and open source under the MIT License.</dd></div>
 <div class="fact-row"><dt>Data location</dt><dd>Profiles use <code>chrome.storage.local</code> in the current Chrome profile. There is no ProxyFox cloud account or sync service.</dd></div>
 <div class="fact-row"><dt>External code</dt><dd>No remotely hosted code, advertising, or analytics scripts.</dd></div>
-<div class="fact-row"><dt>Import and export</dt><dd>ProxyFox uses versioned JSON. In the v1.4.5 candidate you can review conflicts, merge, replace or cancel. Imports keep the current connection by default. Updated profiles never inherit old credentials when an endpoint changes. Exports omit usernames and passwords unless you explicitly include plaintext credentials.</dd></div>
-<div class="fact-row"><dt>Release candidate languages</dt><dd>12 interface languages including Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, Brazilian Portuguese, German, French, Russian, Vietnamese and Indonesian.</dd></div></dl>
+<div class="fact-row"><dt>Import and export</dt><dd>ProxyFox uses versioned JSON. In v1.4.5 you can review conflicts, merge, replace or cancel. Imports keep the current connection by default. Updated profiles never inherit old credentials when an endpoint changes. Exports omit usernames and passwords unless you explicitly include plaintext credentials.</dd></div>
+<div class="fact-row"><dt>Interface languages</dt><dd>12 interface languages including Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, Brazilian Portuguese, German, French, Russian, Vietnamese and Indonesian.</dd></div></dl>
 <h2 id="permissions">Why ProxyFox needs these permissions</h2>
 <table class="comparison-table"><thead>
 <tr><th>Permission</th><th>Used for</th><th>Not used for</th></tr></thead><tbody>
@@ -181,7 +181,7 @@
 <h3>Not a fit</h3>
 <p>URL-based auto switching, a PAC rules engine, buying proxy access, an OS-wide VPN, or assigning a different proxy to each tab.</p>
 </section></div>
-<p>In the v1.4.5 candidate, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP. The test temporarily applies the candidate settings and attempts to restore the previous settings. It never bypasses TLS certificate checks.</p>
+<p>In v1.4.5, if the extension detects that the target bypasses the proxy, it skips the test without sending a request and cannot verify the proxy. Tests do not follow redirects. Reaching the target alone does not verify the exit IP. The test temporarily applies the settings being tested and attempts to restore the previous settings. It never bypasses TLS certificate checks.</p>
 <h2 id="official">Official sources</h2>
 <ul class="source-list">
 <li><a href="https://github.com/wzfukui/ProxyFox">GitHub source code</a></li>

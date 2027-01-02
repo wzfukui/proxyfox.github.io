@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -144,20 +144,19 @@
 <p>Periksa konfigurasi aktif di klien Clash Anda. Misalnya, <a href="https://wiki.metacubex.one/en/config/inbound/port/">referensi port resmi Mihomo</a> mencantumkan <code>port</code> untuk HTTP, <code>socks-port</code> untuk SOCKS, dan <code>mixed-port</code> untuk HTTP sekaligus SOCKS5.</p>
 <p>Jika setelannya <code>mixed-port: 7890</code>, Anda bisa menggunakan contoh HTTP di atas. Jika setelannya <code>socks-port: 7890</code>, pilih SOCKS5. Jangan masukkan port dasbor atau API aplikasi ke profil proksi.</p>
 <h2 id="setup">Menambahkan dan mengaktifkan profil di ProxyFox</h2>
-<p class="locale-note">Nama tombol dalam bahasa Indonesia di bawah ini mengacu pada kandidat rilis v1.4.5. Versi v1.4.3 di Chrome Web Store belum memiliki antarmuka bahasa Indonesia.</p>
 <ol>
-<li>Buka ProxyFox dan pilih “Kelola proksi”. Di v1.4.3 dari Chrome Web Store, klik “Tambah proksi” untuk memasukkan setelan secara manual.</li>
+<li>Buka ProxyFox dan pilih “Kelola proksi”. Edit salah satu contoh atau klik “Tambah proksi” untuk memasukkan setelan secara manual.</li>
 <li>Beri nama yang mudah dikenali, misalnya “HTTP Lokal 8080”. Pilih protokol, lalu masukkan host dan port secara terpisah. Jangan sertakan <code>http://</code> atau jalur URL di kolom host.</li>
 <li>Masukkan kredensial hanya jika proksi HTTP atau HTTPS lokal memerlukannya. Chrome tidak mendukung autentikasi proksi SOCKS4 atau SOCKS5. Lihat <a href="/id/guides/socks5-proxy-chrome/">penyiapan dan batasan SOCKS5 di Chrome</a>.</li>
 <li>Klik “Simpan” untuk menyimpan profil agar bisa diuji. Jika sudah siap, pilih profil di menu pop-up ekstensi. Kembali ke mode sebelumnya sebelum menutup aplikasi lokal.</li></ol>
-<div class="callout"><strong>Contoh di kandidat rilis v1.4.5.</strong> Ketiga contoh di atas bisa diedit dan hanya muncul saat pemasangan pertama jika belum ada profil khusus. Contoh tetap nonaktif sampai Anda memilihnya. Pembaruan tidak menambahkan contoh, dan contoh yang dihapus tidak muncul lagi.</div>
+<div class="callout"><strong>Tiga contoh saat instalasi pertama</strong> Ketiga contoh di atas bisa diedit dan hanya muncul saat pemasangan pertama jika belum ada profil khusus. Contoh tetap nonaktif sampai Anda memilihnya. Pembaruan tidak menambahkan contoh, dan contoh yang dihapus tidak muncul lagi.</div>
 <h2 id="verify">Cara memastikan permintaan sampai ke proksi</h2>
 <p>Jika Anda memasukkan <code>127.0.0.1</code> sebagai host proksi, Chrome akan mencari proksi di alamat itu. Jika Anda membuka <code>http://127.0.0.1:8080/</code> di tab, komputer lokal menjadi tujuan permintaan. <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Aturan proksi Chromium</a> biasanya mengarahkan permintaan ke alamat loopback secara langsung. Membuka alamat itu tidak membuktikan bahwa proksi meneruskan permintaan.</p>
 <ol>
 <li>Pilih URL HTTPS eksternal tepercaya yang merespons tanpa pengalihan. Pastikan URL tidak cocok dengan aturan dalam <a href="/id/guides/proxy-bypass-list/">daftar pengecualian proksi</a> global maupun profil.</li>
 <li>Klik “Uji koneksi”. Pengujian mengubah setelan proksi Chrome untuk sementara sehingga bisa memengaruhi tab lain. Setelah uji selesai, pastikan setelan sebelumnya sudah kembali.</li>
 <li>Cari host tujuan dan waktu pengujian di log koneksi aplikasi Anda. Permintaan yang cocok membuktikan bahwa lalu lintas sampai ke port lokal aplikasi. Aturan di aplikasi menentukan rute berikutnya.</li></ol>
-<p>Keberhasilan mengakses tujuan saja tidak membuktikan rute yang dipakai Chrome. Versi toko v1.4.3 bisa melaporkan uji berhasil meski koneksinya langsung. Kandidat rilis v1.4.5 melewati tujuan yang terdeteksi sebagai pengecualian tanpa mengirim permintaan. Uji ini tidak mengikuti pengalihan.</p>
+<p>Tujuan yang dapat diakses belum membuktikan bahwa Chrome menggunakan proksi. Jika mendeteksi koneksi langsung, ProxyFox melewati pengujian tanpa mengirim permintaan. Pengujian tidak mengikuti pengalihan.</p>
 <h2 id="errors">Yang perlu diperiksa jika koneksi gagal</h2>
 <ul>
 <li><strong><code>ERR_PROXY_CONNECTION_FAILED</code>.</strong> Pastikan aplikasi berjalan, menerima koneksi di <code>127.0.0.1</code>, dan masih menggunakan port yang sama setelah dimulai ulang.</li>

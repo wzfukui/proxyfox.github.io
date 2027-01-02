@@ -48,7 +48,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -150,7 +150,7 @@
 <h2 id="modes">直连、系统代理和自定义代理有什么区别？</h2>
 <p>选直连时，Chrome 不使用代理。选系统代理时，Chrome 跟随操作系统的设置。选自定义配置时，ProxyFox 会把你填写的 HTTP、HTTPS 或 SOCKS 代理应用到 Chrome。配置生效后，还需要确认代理能不能连上。</p>
 <h2 id="test">正确使用连接测试</h2>
-<p>候选版 v1.4.5 识别到测试目标命中直连规则时会跳过测试，不发送请求，也无法验证代理。其他测试不跟随重定向，目标可达不能证明实际代理出口。若测试已运行，请分别确认候选配置是否应用、目标是否可达、原设置是否恢复。</p>
+<p>v1.4.5 识别到测试目标命中直连规则时会跳过测试，不发送请求，也无法验证代理。其他测试不跟随重定向，目标可达不能证明实际代理出口。若测试已运行，请分别确认待测配置是否应用、目标是否可达、原设置是否恢复。</p>
 <div class="callout"><strong>看到证书警告，先别急着改代理设置。</strong>如果 HTTPS 页面出现证书警告，代理或企业网关可能在进行 TLS 检查。应由网络管理员部署可信证书，不要绕过 Chrome 警告。</div>
 <h2 id="evidence">联系支持时，请提供以下信息</h2>
 <ul>

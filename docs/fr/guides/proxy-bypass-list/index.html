@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">Guide ProxyFox</p>
 <h1>Exceptions de proxy dans Chrome pour les réseaux locaux, domaines et plages CIDR</h1>
 <p>Votre intranet est accessible directement par IP, mais la connexion passe par le proxy si vous utilisez le nom d’hôte ? Vérifiez l’hôte dans la barre d’adresse. Chrome choisit le proxy avant de résoudre le nom d’hôte en adresse IP.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Publié le <time datetime="2026-08-30">2026-08-30</time></span><span>Mis à jour le <time datetime="2027-01-02">2027-01-02</time></span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Publié le <time datetime="2026-08-30">2026-08-30</time></span><span>Mis à jour le <time datetime="2027-01-03">2027-01-03</time></span></div>
 </div></div>
 </section>
 <div class="container article-layout">
@@ -171,7 +171,6 @@ wiki.example.com
 <p>Chrome se connecte normalement en direct aux adresses de bouclage telles que <code>localhost</code>, <code>127.0.0.1</code> et <code>[::1]</code>. Une page de développement locale ne permet pas de vérifier l’IP de sortie du proxy. Même si votre <strong>serveur proxy</strong> écoute sur <code>127.0.0.1:7890</code>, Chrome examine l’<strong>URL de destination</strong> pour déterminer si une exception s’applique. Voir les <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">notes de Chromium sur les exceptions implicites et les plages IP</a>.</p>
 <p><code>&lt;local&gt;</code> correspond aux noms d’hôte simples, sans point, qui ne sont pas des adresses IP. Cette règle couvre <code>printer</code> mais exclut <code>printer.example.com</code> et les plages IP de votre réseau local. Pour une seule imprimante, utilisez le nom exact <code>printer</code> afin de limiter la portée de l’exception.</p>
 <h2 id="scope">Comment les règles globales et celles du profil se combinent-elles ?</h2>
-<p class="locale-note">Les libellés des boutons en français correspondent à la version candidate v1.4.5. La version v1.4.3 du Chrome Web Store ne propose pas encore d’interface en français.</p>
 <p>Supposons que vous ajoutiez <code>wiki.example.com</code> aux exceptions globales et <code>build.example.com</code> au profil Bureau. Cochez « Ajouter les exceptions globales aux règles ci-dessous » pour accéder aux deux sites en direct avec ce profil. Si vous décochez la case, seule la règle pour <code>build.example.com</code> s’applique au profil Bureau.</p>
 <p id="limits">Si Chrome se connecte directement à un site de manière inattendue, vérifiez les noms exacts et les caractères génériques qui se recoupent dans les deux listes. Les exceptions permettent d’exclure une destination du proxy actif. Elles ne peuvent pas sélectionner un autre profil selon le site.</p>
 <h2 id="practice">Comment vérifier une exception ?</h2>
@@ -179,9 +178,9 @@ wiki.example.com
 <li><strong>Choisissez deux destinations.</strong> Dans un environnement de test autorisé, choisissez un site intranet à joindre directement et un second site qui doit passer par le proxy. Vérifiez que le second ne figure dans aucune des deux listes. Utilisez des services dont vous êtes autorisé à consulter les journaux.</li>
 <li><strong>Comparez les journaux.</strong> Activez le profil et ouvrez les deux pages. Vérifiez que chaque serveur a reçu une nouvelle requête. Le journal du proxy devrait mentionner la seconde destination. Pour le site en connexion directe, seul le serveur de destination devrait enregistrer la requête. À eux seuls, le chargement d’une page ou l’absence d’une entrée dans un journal ne prouvent pas le trajet suivi.</li>
 <li><strong>Vérifiez les redirections.</strong> Si l’intranet vous redirige vers un autre hôte pour vous identifier, Chrome évalue cet hôte séparément. Avant d’ajouter une règle spécifique, vérifiez si l’authentification doit aussi se faire en connexion directe.</li></ol>
-<div class="callout"><strong>Version v1.4.3 du Chrome Web Store et version candidate v1.4.5</strong>
-<p>Avec la version du Chrome Web Store, un test réussi peut correspondre à une requête directe. Dans la version candidate v1.4.5, essayez de définir temporairement <code>http://localhost/</code> comme cible dans « Options du test ». Avec les règles par défaut de Chrome, ProxyFox devrait ignorer le test sans modifier les paramètres de proxy ni envoyer de requête. Il ne peut alors pas vérifier le proxy. Rétablissez ensuite votre URL de test initiale.</p>
-<p>Pour les cibles hors exceptions, la version candidate applique temporairement le profil et ne suit pas les redirections. Elle indique séparément si les paramètres ont été appliqués, si la cible est accessible et si les paramètres ont été rétablis. Aucun de ces résultats ne prouve quelle IP de sortie a été utilisée.</p></div>
+<div class="callout"><strong>Vérifier les exceptions avec localhost</strong>
+<p>Dans la version 1.4.5, essayez de définir temporairement <code>http://localhost/</code> comme cible dans « Options du test ». Avec les règles par défaut de Chrome, ProxyFox devrait ignorer le test sans modifier les paramètres de proxy ni envoyer de requête. Il ne peut alors pas vérifier le proxy. Rétablissez ensuite votre URL de test initiale.</p>
+<p>Pour les cibles hors exceptions, ProxyFox applique temporairement le profil et ne suit pas les redirections. Elle indique séparément si les paramètres ont été appliqués, si la cible est accessible et si les paramètres ont été rétablis. Aucun de ces résultats ne prouve quelle IP de sortie a été utilisée.</p></div>
 <h2 id="next">Autres pistes de dépannage</h2>
 <p>Vérifiez <a href="/fr/guides/chrome-local-proxy/">l’adresse, le protocole et le port de votre proxy local</a> ou consultez le guide sur <a href="/fr/guides/socks5-proxy-chrome/">SOCKS5 dans Chrome et les limites de l’authentification</a>. Si le second site ne se charge pas non plus, <a href="/fr/guides/chrome-proxy-not-working/">diagnostiquez la connexion au proxy dans Chrome</a>. En cas d’erreur HTTP 407, vérifiez <a href="/fr/guides/chrome-proxy-authentication-407/">l’authentification auprès du proxy</a>.</p>
 <a class="all-guides" href="/fr/#guides">← Voir tous les guides</a>

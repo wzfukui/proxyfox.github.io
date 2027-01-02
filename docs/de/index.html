@@ -45,12 +45,12 @@
       "isPartOf": {
         "@id": "https://proxyfox.io/#site"
       },
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "mainEntity": {
         "@id": "https://proxyfox.io/de/#extension"
       },
       "mentions": {
-        "@id": "https://proxyfox.io/de/#candidate"
+        "@id": "https://proxyfox.io/de/#release"
       }
     },
     {
@@ -102,7 +102,7 @@
       "sameAs": [
         "https://github.com/wzfukui/ProxyFox"
       ],
-      "softwareVersion": "1.4.3",
+      "softwareVersion": "1.4.5",
       "installUrl": "https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci",
       "offers": {
         "@type": "Offer",
@@ -119,12 +119,12 @@
     },
     {
       "@type": "MediaObject",
-      "@id": "https://proxyfox.io/de/#candidate",
-      "name": "Release Candidate v1.4.5 als ZIP herunterladen",
+      "@id": "https://proxyfox.io/de/#release",
+      "name": "v1.4.5 als ZIP herunterladen",
       "version": "1.4.5",
       "encodingFormat": "application/zip",
       "contentUrl": "https://proxyfox.io/download/proxyfox-v1.4.5.zip",
-      "description": "Chrome Web Store v1.4.3 · v1.4.5 wird geprüft Der Release Candidate v1.4.5 bietet 7 weitere Sprachen und bei der Erstinstallation drei bearbeitbare lokale Beispiele. Keines wird automatisch aktiviert. Vor dem Import können Sie Konflikte prüfen oder ohne Änderungen abbrechen.",
+      "description": "Chrome Web Store · v1.4.5 Version 1.4.5 bringt sieben weitere Sprachen und bei der Erstinstallation drei bearbeitbare Beispiele für lokale Proxys. Erst die Auswahl aktiviert ein Profil. Sie können Importkonflikte prüfen und den Import ohne Änderungen abbrechen.",
       "inLanguage": [
         "zh-CN",
         "en",
@@ -199,11 +199,11 @@
 <h1>Proxys in Chrome am Computer wechseln</h1>
 <p class="hero-lead">ProxyFox ist eine Open-Source-Erweiterung für die Desktopversion von Chrome. Wechseln Sie zwischen eigenen HTTP-, HTTPS- und SOCKS-Proxys. ProxyFox ist kein Browser zum Umgehen von Sperren und bietet keinen Proxydienst an.</p>
 <p class="mobile-install">Sie sind am Smartphone? Öffnen Sie zur Installation proxyfox.io/de/ in Chrome auf Ihrem Computer.</p>
-<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-de">v1.4.3 im Chrome Web Store ansehen <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">Quellcode ansehen</a></div>
+<div class="hero-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-de">v1.4.5 im Chrome Web Store ansehen <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/wzfukui/ProxyFox">Quellcode ansehen</a></div>
 <ul class="trust-strip">
 <li>Kostenlos und quelloffen</li>
 <li>Keine Werbung oder Analyseskripte</li>
-<li>12 Sprachen im Release Candidate</li>
+<li>12 Sprachen</li>
 <li>Lokale Einstellungen</li></ul></div>
 <div aria-label="Ablauf eines Proxywechsels" class="control-panel">
 <div class="panel-head"><span>Proxywechsel in vier Schritten</span><span class="panel-status">Angewendet</span></div>
@@ -251,7 +251,7 @@
 <li>Testziel und Zeitlimit frei wählbar</li>
 <li>Export standardmäßig ohne Anmeldedaten</li></ul></div>
 <figure class="product-frame">
-<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="Oberfläche zur Verwaltung von Proxyprofilen in ProxyFox" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>Release Candidate v1.4.5 · Beispiele bei der Erstinstallation. In der Store-Version v1.4.3 legen Sie diese Profile manuell an.</figcaption></figure></div>
+<div aria-hidden="true" class="frame-bar"><span></span><span></span><span></span></div><img alt="Oberfläche zur Verwaltung von Proxyprofilen in ProxyFox" height="800" src="/images/proxyfox-product-en.png" width="1280"/><figcaption>Drei bearbeitbare Beispiele bei der Erstinstallation von v1.4.5. Alle sind zunächst deaktiviert.</figcaption></figure></div>
 </section>
 <section class="section" id="features">
 <div class="container">
@@ -265,7 +265,7 @@
 </article>
 <article class="feature-card"><span class="feature-mark">TEST</span>
 <h3>Vor dem Speichern testen</h3>
-<p>Der Release Candidate v1.4.5 meldet getrennt, ob die Einstellungen angewendet wurden, das Ziel erreichbar war und die vorherigen Einstellungen wiederhergestellt wurden. Bei erkannten Ausnahmen entfällt die Anfrage. Der Test folgt keinen Weiterleitungen und prüft die Ausgangs-IP nicht.</p>
+<p>ProxyFox v1.4.5 meldet getrennt, ob die Einstellungen angewendet wurden, das Ziel erreichbar war und die vorherigen Einstellungen wiederhergestellt wurden. Bei erkannten Ausnahmen entfällt die Anfrage. Der Test folgt keinen Weiterleitungen und prüft die Ausgangs-IP nicht.</p>
 </article>
 <article class="feature-card"><span class="feature-mark">REGEL</span>
 <h3>Übersichtliche Ausnahmen</h3>
@@ -280,7 +280,7 @@
 <p>Läuft ab Chrome 114 mit einem Service Worker. Es wird kein externer Code nachgeladen.</p>
 </article>
 <article class="feature-card"><span class="feature-mark">I18N</span>
-<h3>12 Sprachen im Release Candidate</h3>
+<h3>12 Sprachen</h3>
 <p>Vereinfachtes und traditionelles Chinesisch, Englisch, Japanisch, Koreanisch, Spanisch, brasilianisches Portugiesisch, Deutsch, Französisch, Russisch, Vietnamesisch und Indonesisch.</p>
 </article></div></div>
 </section>
@@ -371,10 +371,10 @@
 <div class="container cta-grid">
 <div>
 <h2>Wählen Sie ein Profil, dem Sie vertrauen.</h2>
-<p class="version-status">Chrome Web Store v1.4.3 · v1.4.5 wird geprüft</p>
-<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">Release Candidate v1.4.5 als ZIP herunterladen</a> · 324.775 Byte · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
-<p class="release-note">Der Release Candidate v1.4.5 bietet 7 weitere Sprachen und bei der Erstinstallation drei bearbeitbare lokale Beispiele. Keines wird automatisch aktiviert. Vor dem Import können Sie Konflikte prüfen oder ohne Änderungen abbrechen.</p></div>
-<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-de">v1.4.3 im Chrome Web Store ansehen ↗</a></div></div>
+<p class="version-status">Chrome Web Store · v1.4.5</p>
+<p class="release-note"><a download="" href="/download/proxyfox-v1.4.5.zip">v1.4.5 als ZIP herunterladen</a> · 324.775 Byte · SHA-256 <code title="0af0b0e60168054bf0d0474cd00ba781d283ac259b5cad982029052828ef8e95">0af0b0e6…28ef8e95</code></p>
+<p class="release-note">Version 1.4.5 bringt sieben weitere Sprachen und bei der Erstinstallation drei bearbeitbare Beispiele für lokale Proxys. Erst die Auswahl aktiviert ein Profil. Sie können Importkonflikte prüfen und den Import ohne Änderungen abbrechen.</p></div>
+<div class="cta-actions"><a class="button" href="https://chromewebstore.google.com/detail/proxyfox/ejgcljmgjglpeacggbhccbhhojjmkjci?utm_source=proxyfox.io&amp;utm_medium=referral&amp;utm_campaign=home-de">v1.4.5 im Chrome Web Store ansehen ↗</a></div></div>
 </section>
 </main>
 <footer class="site-footer">

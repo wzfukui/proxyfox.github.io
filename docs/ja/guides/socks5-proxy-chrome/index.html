@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Chrome の SOCKS5 プロキシ設定と認証の制限</h1>
 <p>Chrome は SOCKS5 プロキシに接続できますが、ユーザー名とパスワードを使った認証には対応していません。設定を入力する前に、Chrome が接続するサーバーの要件を確認しましょう。</p>
-<div class="article-meta"><span>ProxyFox</span><span>更新日 2027-01-02</span><span>技術ガイド · 約 4 分</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>更新日 2027-01-03</span><span>技術ガイド · 約 4 分</span></div>
 </div>
 </div>
 </section>
@@ -161,13 +161,13 @@
 <li>プロファイルの除外リストを確認します。「<strong>グローバルホワイトリストを使用する</strong>」にチェックが入っていると、Chrome はそのリストに一致するホストにも直接接続します。</li>
 <li>次の手順でプロファイルをテストします。後で使う場合は「<strong>保存</strong>」、すぐに Chrome の接続を切り替える場合は「<strong>保存して使用</strong>」を選びます。</li>
 </ol>
-<div class="callout"><strong>お使いのバージョンは？</strong>Chrome ウェブストア版 v1.4.3 では SOCKS でも認証情報の入力欄が表示されますが、空欄にしてください。v1.4.5 リリース候補版では SOCKS4・SOCKS5 の認証情報欄は無効になります。初回インストール時の設定例には、ポート 1080 のローカル SOCKS5 プロファイルが含まれます。選択するまで有効になりません。</div>
+<div class="callout"><strong>SOCKS の認証情報は入力不要</strong>Chrome は SOCKS4 と SOCKS5 のプロキシ認証に対応していないため、ProxyFox では認証欄が無効になります。初回インストール時のローカル SOCKS5 の設定例はポート 1080 を使用し、初期状態では無効です。</div>
 <h2 id="auth">SOCKS5 のユーザー名とパスワードが使えない理由</h2>
 <p>SOCKS5 の仕様では認証が可能ですが、Chrome の SOCKS 実装は認証に対応していません。SOCKS4 にも同じ制限があります。各プロトコルの対応方式は <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">Chromium のプロキシ資料</a>で確認できます。</p>
 <p>パスワードが必須の場合は、認証付きの HTTP・HTTPS プロキシを利用できるか提供元や管理者に確認してください。指定されたプロトコルとポートを正確に使います。選択欄でプロトコルを変えるだけでは、SOCKS5 サーバーは HTTP プロキシとして動作しません。</p>
 <h2 id="verify">テストで確認できること</h2>
 <p>「<strong>テスト設定</strong>」で、200 や 204 などの成功ステータスを直接返す、信頼できる HTTPS アドレスを選びます。ログインページ、リダイレクト、除外リストに該当するアドレスは避けます。Chrome プロファイルのプロキシ設定を一時的に変更してもほかのタブに支障がないタイミングで「<strong>接続をテスト</strong>」を選びます。</p>
-<p>v1.4.3 ではリクエストに成功しても、テスト先に直接接続している場合があります。v1.4.5 候補版では直接接続と判定した場合にリクエストを省略し、リダイレクトも追跡しません。プロファイルのテストでは、次の 3 つの結果を個別に表示します。</p>
+<p>v1.4.5では直接接続と判定した場合にリクエストを省略し、リダイレクトも追跡しません。プロファイルのテストでは、次の 3 つの結果を個別に表示します。</p>
 <ul>
 <li>「<strong>設定を適用しました</strong>」は Chrome が一時的な設定を受け入れたことを示します。</li>
 <li>「<strong>接続先に到達しました</strong>」はテスト URL が成功を示す HTTP 応答を返したことを意味します。これだけでは出口 IP は確認できません。</li>

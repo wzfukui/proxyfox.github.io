@@ -55,7 +55,7 @@
         "@id": "https://proxyfox.io/#organization"
       },
       "image": "https://proxyfox.io/images/proxyfox-social-card.png",
-      "dateModified": "2027-01-02"
+      "dateModified": "2027-01-03"
     },
     {
       "@type": "WebSite",
@@ -133,7 +133,7 @@
 <p class="eyebrow">SOCKS5 / Chrome</p>
 <h1>Configuração do proxy SOCKS5 no Chrome e limites de autenticação</h1>
 <p>O Chrome pode usar um proxy SOCKS5, mas não consegue se autenticar nele com usuário e senha. Antes de preencher os campos, confira os requisitos do servidor ao qual o Chrome vai se conectar.</p>
-<div class="article-meta"><span>ProxyFox</span><span>Atualizado em 2027-01-02</span><span>Guia técnico · 4 min</span></div>
+<div class="article-meta"><span>ProxyFox</span><span>Atualizado em 2027-01-03</span><span>Guia técnico · 4 min</span></div>
 </div>
 </div>
 </section>
@@ -155,20 +155,19 @@
 </tbody>
 </table>
 <h2 id="configure">Configure o perfil no Chrome</h2>
-<p class="locale-note">Os nomes dos botões em português usados a seguir correspondem à versão candidata v1.4.5. A v1.4.3 disponível na Chrome Web Store ainda não tem interface em português.</p>
 <ol>
 <li>Abra o ProxyFox, selecione <strong>Gerenciar proxies</strong> e depois <strong>Adicionar proxy</strong>. Dê ao perfil um nome fácil de reconhecer.</li>
 <li>Escolha <strong>SOCKS5</strong>. Informe apenas o nome do servidor ou o endereço IP, sem <code>socks5://</code> nem porta. Preencha a porta no campo próprio.</li>
 <li>Revise a lista de exceções do perfil. Se a opção <strong>Combinar as exceções globais com as deste perfil</strong> estiver marcada, o Chrome também usará conexão direta para os servidores que correspondam às exceções globais.</li>
 <li>Teste o perfil como indicado abaixo. Escolha <strong>Salvar</strong> para usá-lo mais tarde ou <strong>Salvar e ativar</strong> para trocar o proxy do Chrome agora.</li>
 </ol>
-<div class="callout"><strong>Qual versão você usa?</strong>A v1.4.3 da Chrome Web Store exibe os campos de credenciais até para SOCKS. Deixe-os em branco. A versão candidata v1.4.5 desativa esses campos para SOCKS4 e SOCKS5. Os exemplos da primeira instalação incluem um perfil SOCKS5 local na porta 1080. Ele fica inativo até você selecioná-lo.</div>
+<div class="callout"><strong>Deixe as credenciais de SOCKS em branco</strong>Como o Chrome não oferece suporte à autenticação de proxies SOCKS4 e SOCKS5, o ProxyFox desativa os campos de credenciais para ambos. O exemplo local de SOCKS5 na porta 1080 vem desativado na primeira instalação.</div>
 <h2 id="auth">Por que usuário e senha não funcionam com SOCKS5</h2>
 <p>O SOCKS5 permite autenticação, mas a implementação do SOCKS no Chrome não oferece esse recurso. A limitação também vale para SOCKS4. A <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md">documentação de proxy do Chromium</a> descreve os métodos aceitos para cada protocolo.</p>
 <p>Se a senha for obrigatória, pergunte ao provedor ou administrador se há um proxy HTTP ou HTTPS com autenticação. Use exatamente o protocolo e a porta indicados. Só mudar o protocolo no menu não transforma um servidor SOCKS5 em um proxy HTTP.</p>
 <h2 id="verify">Entenda o que o teste comprova</h2>
 <p>Em <strong>Opções do teste</strong>, escolha um endereço HTTPS de confiança que responda diretamente com um código de sucesso, como 200 ou 204. Evite páginas de login, redirecionamentos e endereços nas listas de exceções. Selecione <strong>Testar conexão</strong> em um momento em que uma breve alteração nas configurações de proxy do seu perfil do Chrome não atrapalhe outras guias.</p>
-<p>Na v1.4.3, uma solicitação bem-sucedida pode ter chegado diretamente ao destino. A versão candidata v1.4.5 pula a solicitação se detectar uma rota direta e não segue redirecionamentos. Ao testar um perfil, ela apresenta três resultados separados.</p>
+<p>A versão 1.4.5 pula a solicitação se detectar uma rota direta e não segue redirecionamentos. Ao testar um perfil, ela apresenta três resultados separados.</p>
 <ul>
 <li><strong>Configurações aplicadas</strong> indica que o Chrome aceitou as configurações temporárias.</li>
 <li><strong>Destino acessível</strong> indica que a URL de teste retornou uma resposta HTTP de sucesso. Esse resultado, por si só, não confirma o IP de saída.</li>
